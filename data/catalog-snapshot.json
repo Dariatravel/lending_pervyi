@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T14:43:54.260614+00:00",
+  "generated_at": "2026-11-28T22:08:57.416939+00:00",
   "schema_version": 1,
   "source": "local-sync",
   "listings_total": 259,
@@ -6756,18 +6756,6 @@
         "prices": [
           {
             "kind": "price",
-            "text": "4000₽ - май, июнь"
-          },
-          {
-            "kind": "price",
-            "text": "6000₽ - июль, август, сентябрь, октябрь"
-          },
-          {
-            "kind": "price",
-            "text": "2000₽ - с ноября по апрель (30 000₽ - месяц)"
-          },
-          {
-            "kind": "price",
             "text": "Бронирование от 7 дней."
           }
         ],
@@ -6913,14 +6901,13 @@
           "media_role": "gallery",
           "sort_order": 10,
           "mime_type": "video/mp4",
-          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/greys-kvartira-1564/video-01.mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/greys-kvartira-1564/video-01-source.mp4",
           "storage_bucket": "abhazbereg-media",
-          "storage_path": "videos/kvartira/greys-kvartira-1564/video-01.mp4",
-          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/greys-kvartira-1564/video-01.mp4",
+          "storage_path": "videos/kvartira/greys-kvartira-1564/video-01-source.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/greys-kvartira-1564/video-01-source.mp4",
           "details": {
             "telegram_post": "abhkvartira/1573",
-            "telegram_url": "https://t.me/abhkvartira/1573",
-            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/greys-kvartira-1564/video-01-poster.jpg"
+            "telegram_url": "https://t.me/abhkvartira/1573"
           }
         }
       ]
@@ -7885,11 +7872,11 @@
         "prices": [
           {
             "kind": "price",
-            "text": "4000₽ - май, июнь, июль, август, сентябрь, октябрь"
+            "text": "3000₽ - с ноября по апрель"
           },
           {
             "kind": "price",
-            "text": "3000₽ - с ноября по май"
+            "text": "4000₽ - май, июнь, июль, август, сентябрь, октябрь"
           }
         ],
         "page_path": "/home/runner/work/lending_pervyi/lending_pervyi/kvartira/ladariya-kvartira-1k-1542/index.html",
@@ -37155,6 +37142,18 @@
         ],
         "prices": [
           {
+            "kind": "note",
+            "text": "(БРОНИРОВАНИЕ 2027)"
+          },
+          {
+            "kind": "price",
+            "text": "2000₽/сутки - с ноября по май"
+          },
+          {
+            "kind": "price",
+            "text": "3500₽/сутки - июнь"
+          },
+          {
             "kind": "price",
             "text": "4000₽/сутки - июль, август"
           },
@@ -50140,14 +50139,13 @@
           "media_role": "gallery",
           "sort_order": 10,
           "mime_type": "video/mp4",
-          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/mimi-domiki-s-vidom-na-gory-2869/video-01.mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/mimi-domiki-s-vidom-na-gory-2869/video-01-source.mp4",
           "storage_bucket": "abhazbereg-media",
-          "storage_path": "videos/hotels/mimi-domiki-s-vidom-na-gory-2869/video-01.mp4",
-          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/mimi-domiki-s-vidom-na-gory-2869/video-01.mp4",
+          "storage_path": "videos/hotels/mimi-domiki-s-vidom-na-gory-2869/video-01-source.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/mimi-domiki-s-vidom-na-gory-2869/video-01-source.mp4",
           "details": {
             "telegram_post": "abhazbooking/2878",
-            "telegram_url": "https://t.me/abhazbooking/2878",
-            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/mimi-domiki-s-vidom-na-gory-2869/video-01-poster.jpg"
+            "telegram_url": "https://t.me/abhazbooking/2878"
           }
         }
       ]
@@ -59803,6 +59801,21 @@
               "До оборудованного галечного пляжа пять минут пешком. Широкий пляж, обзорный вид на горы. Есть прокат сапбордов.",
               "В шаговой доступности различные магазины, сувенирные лавки."
             ]
+          },
+          {
+            "label": "✔️РАННЕЕ БРОНИРОВАНИЕ (2027):",
+            "lines": [
+              "Цены указаны в формате: без питания / завтраки / 3-разовое питание.",
+              "Домик (до 4 чел.)",
+              "Номер люкс (до 4 чел.)",
+              "Расширенный люкс (до 6 чел.)",
+              "Двухкомнатный люкс (до 8 чел.)",
+              "Все цены указаны за сутки.",
+              "Размещение детей до 5 лет бесплатно без предоставления отдельного места.",
+              "По бронированию и наличию номеров пишите в сообщения @abhazbooking_online",
+              "(будьте внимательны ⚠️только этот контакт для брони)",
+              "Я на связи WhatsApp/MAX: +7940-900-33-40"
+            ]
           }
         ],
         "prices": [
@@ -59812,87 +59825,87 @@
           },
           {
             "kind": "price",
-            "text": "Домик до 4 человек"
+            "text": "Домик (до 4 чел.)"
           },
           {
             "kind": "price",
-            "text": "С ноября по май"
+            "text": "Ноябрь–май — 5000₽"
           },
           {
             "kind": "price",
-            "text": "5000₽ - без питания"
+            "text": "29.12–08.01 — 15000₽🌲"
           },
           {
             "kind": "price",
-            "text": "С 29 декабря по 8 января🌲"
+            "text": "Номер люкс (до 4 чел.)"
           },
           {
             "kind": "price",
-            "text": "15000₽ - без питания"
+            "text": "Ноябрь–май — 7000₽"
           },
           {
             "kind": "price",
-            "text": "Номер люкс до 4 человек"
+            "text": "29.12–08.01 — 17000₽🌲"
           },
           {
             "kind": "price",
-            "text": "С ноября по май"
+            "text": "Расширенный люкс (до 6 чел.)"
           },
           {
             "kind": "price",
-            "text": "7000₽ - без питания"
+            "text": "Ноябрь–май — 10000₽"
           },
           {
             "kind": "price",
-            "text": "С 29 декабря по 8 января🌲"
+            "text": "29.12–08.01 — 20000₽🌲"
           },
           {
             "kind": "price",
-            "text": "17000₽ - без питания"
+            "text": "Двухкомнатный люкс (до 8 чел.)"
           },
           {
             "kind": "price",
-            "text": "Расширенный номер люкс до 6 человек"
+            "text": "Ноябрь–май — 13000₽"
           },
           {
             "kind": "price",
-            "text": "С ноября по май"
+            "text": "29.12–08.01 — 25000₽🌲"
           },
           {
             "kind": "price",
-            "text": "10000₽ - без питания"
+            "text": "Без питания. Дети до 5 лет размещаются бесплатно без отдельного места."
           },
           {
             "kind": "price",
-            "text": "С 29 декабря по 8 января🌲"
+            "text": "Июнь, сентябрь (до 12) — 14000 / 16000 / 18000₽"
           },
           {
             "kind": "price",
-            "text": "20000₽ - без питания"
+            "text": "Июль, август — 15000 / 17000 / 19000₽"
           },
           {
             "kind": "price",
-            "text": "Двухкомнатный номер люкс до 8 человек"
+            "text": "Июнь, сентябрь (до 12) — 16000 / 18000 / 20000₽"
           },
           {
             "kind": "price",
-            "text": "С ноября по май"
+            "text": "Июль, август — 17000 / 19000 / 21000₽"
           },
           {
             "kind": "price",
-            "text": "13000₽ - без питания"
+            "text": "Июнь, сентябрь (до 12) — 20000 / 22000 / 24000₽"
           },
           {
             "kind": "price",
-            "text": "С 29 декабря по 8 января🌲"
+            "text": "Июль, август — 21000 / 23000 / 25000₽"
           },
           {
             "kind": "price",
-            "text": "25000₽ - без питания"
+            "text": "Июнь, сентябрь (до 12) — 22000 / 24000 / 26000₽"
           },
           {
             "kind": "price",
-            "text": "Размещение детей до 5 лет бесплатно без предоставления отдельного места."
+            "text": "Июль, август — 23000 / 25000 / 27000₽"
           }
         ],
         "page_path": "/home/runner/work/lending_pervyi/lending_pervyi/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/index.html",
@@ -60042,14 +60055,13 @@
           "media_role": "gallery",
           "sort_order": 10,
           "mime_type": "video/mp4",
-          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/video-01.mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/video-01-source.mp4",
           "storage_bucket": "abhazbereg-media",
-          "storage_path": "videos/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/video-01.mp4",
-          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/video-01.mp4",
+          "storage_path": "videos/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/video-01-source.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/video-01-source.mp4",
           "details": {
             "telegram_post": "abhazbooking/4838",
-            "telegram_url": "https://t.me/abhazbooking/4838",
-            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/video-01-poster.jpg"
+            "telegram_url": "https://t.me/abhazbooking/4838"
           }
         }
       ]
