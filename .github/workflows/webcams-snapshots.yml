@@ -36,7 +36,11 @@ jobs:
       - name: Установить зависимости
         run: |
           pip install --quiet boto3 pyjwt cryptography
-          sudo apt-get -yq install ffmpeg >/dev/null 2>&1
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version
 
       - name: Снять и залить снимки
         env:
