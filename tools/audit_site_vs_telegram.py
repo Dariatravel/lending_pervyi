@@ -51,6 +51,20 @@ REPORT_PATH = ROOT / "output" / "site-vs-telegram-report.txt"
 FINDINGS_PATH = ROOT / "output" / "site-vs-telegram-findings.txt"
 
 
+# Живые цены этих страниц приходят из PMS, а не из прайса Telegram.
+LIVE_PRICE_SLUGS = frozenset({
+    "gega-otel-s-basseynom-i-zavtrakami-5510",
+    "shambala-eko-otel-na-beregu-morya-s-basseynom-5520",
+})
+
+
+def notification_mismatch_parts(row: dict | None, telegram_text: str) -> list[str]:
+    parts = site_mismatch_parts(row, telegram_text)
+    if row and row.get("source_kind") == "hotel" and row.get("slug") in LIVE_PRICE_SLUGS:
+        return [part for part in parts if part != "цены сайта"]
+    return parts
+
+
 def tariff_summary(current: list[str], expected: list[str]) -> str:
     """Сравниваем тарифные строки целиком, не образуя пары по позиции."""
     def groups(lines):
@@ -161,7 +175,7 @@ async def run(limit: int) -> int:
                         else:
                             orphaned.append(f"{label} — пост удалён, замены нет (объект на сайте висит)")
                         continue
-                    parts = site_mismatch_parts(rows.get(item.key), message.message or "")
+                    parts = notification_mismatch_parts(rows.get(item.key), message.message or "")
                     if parts:
                         # Пост правили только что — часовой автосинк ещё не успел.
                         # Такое не расхождение, а очередь: иначе утренний отчёт
