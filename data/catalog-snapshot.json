@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T22:08:57.416939+00:00",
+  "generated_at": "2026-11-30T14:34:35.160444+00:00",
   "schema_version": 1,
   "source": "local-sync",
   "listings_total": 259,
@@ -15854,6 +15854,18 @@
             ]
           },
           {
+            "label": "✔️ДОМИКИ:",
+            "lines": [
+              "Отдельный объект на соседней территории.",
+              "Четыре современных комфортабельных домика, располагаются рядом, через забор от отеля.",
+              "Двуспальная кровать и диван-тахта на одного человека, прикроватные тумбочки. Размещение до 3 человек.",
+              "Сан узел с душем.",
+              "Оснащение: кондиционер, TV, Wi-Fi, мини-холодильник, фен.",
+              "У каждого домика веранда со столиком и стульями.",
+              "У домиков на территории есть общая кухня для самостоятельного приготовления и стиральная машина."
+            ]
+          },
+          {
             "label": "✔️РЯДОМ:",
             "lines": [
               "Ровная дорога до моря без спусков и подъемов.",
@@ -15870,7 +15882,7 @@
           },
           {
             "kind": "price",
-            "text": "Двухместный"
+            "text": "Двухместный номер"
           },
           {
             "kind": "price",
@@ -15898,7 +15910,11 @@
           },
           {
             "kind": "price",
-            "text": "Четырёхместный"
+            "text": "Четырёхместный номер,"
+          },
+          {
+            "kind": "price",
+            "text": "Домик (за трехместное размещение)"
           },
           {
             "kind": "price",
@@ -16046,14 +16062,13 @@
           "media_role": "gallery",
           "sort_order": 8,
           "mime_type": "video/mp4",
-          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/sozvezdie-mini-otel-3933/video-01.mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/sozvezdie-mini-otel-3933/video-01-source.mp4",
           "storage_bucket": "abhazbereg-media",
-          "storage_path": "videos/hotels/sozvezdie-mini-otel-3933/video-01.mp4",
-          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/sozvezdie-mini-otel-3933/video-01.mp4",
+          "storage_path": "videos/hotels/sozvezdie-mini-otel-3933/video-01-source.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/sozvezdie-mini-otel-3933/video-01-source.mp4",
           "details": {
             "telegram_post": "abhazbooking/3940",
-            "telegram_url": "https://t.me/abhazbooking/3940",
-            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/sozvezdie-mini-otel-3933/video-01-poster.jpg"
+            "telegram_url": "https://t.me/abhazbooking/3940"
           }
         }
       ]
@@ -38255,7 +38270,7 @@
       "summary": "Лдзаа. пляж мелко-галечный в 1 минуте, размещение до 5 человек.",
       "excerpt": "Большой зеленый двор с насаждениями: плодовые и хвойные, цветы, кустарники. Заповедный уголок в минуте от пляжа",
       "city": "Лдзаа",
-      "location_text": "Лдзаа, ул. Речная 44",
+      "location_text": "Лдзаа, ул. Речная 44, координаты 43.174756, 40.387389",
       "distance_text": "пляж мелко-галечный в 1 минуте",
       "beach_text": "пляж мелко-галечный в 1 минуте",
       "capacity_text": "размещение до 5 человек",
@@ -38463,14 +38478,13 @@
           "media_role": "gallery",
           "sort_order": 9,
           "mime_type": "video/mp4",
-          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/heppi-lend-domiki-dvuhetazhnye-3313/video-01.mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/heppi-lend-domiki-dvuhetazhnye-3313/video-01-source.mp4",
           "storage_bucket": "abhazbereg-media",
-          "storage_path": "videos/hotels/heppi-lend-domiki-dvuhetazhnye-3313/video-01.mp4",
-          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/heppi-lend-domiki-dvuhetazhnye-3313/video-01.mp4",
+          "storage_path": "videos/hotels/heppi-lend-domiki-dvuhetazhnye-3313/video-01-source.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/heppi-lend-domiki-dvuhetazhnye-3313/video-01-source.mp4",
           "details": {
             "telegram_post": "abhazbooking/3321",
-            "telegram_url": "https://t.me/abhazbooking/3321",
-            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/heppi-lend-domiki-dvuhetazhnye-3313/video-01-poster.jpg"
+            "telegram_url": "https://t.me/abhazbooking/3321"
           }
         }
       ]
