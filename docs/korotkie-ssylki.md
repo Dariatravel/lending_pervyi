@@ -266,7 +266,7 @@
 | "ФЛОРА" частный домик | `abhazbereg.ru/flora` |
 | "ФУЛЛ ХАУС" домики с бассейном | `abhazbereg.ru/full-haus` |
 | "ФЬЮЖН" три домика с лаунж-зоной | `abhazbereg.ru/fyuzhn` |
-| "ХЭППИ ЛЭНД" домики двухэтажные | `abhazbereg.ru/heppi-lend` |
+| "ХЕППИ ЛЕНД" домики двухэтажные | `abhazbereg.ru/heppi-lend` |
 | "ЦАРСКОЕ СЕЛО АНХУА" коттеджи | `abhazbereg.ru/tsarskoe-selo-anhua` |
 | "ЦЕНТРАЛЬНЫЙ" дом под ключ | `abhazbereg.ru/tsentralnyy` |
 | “ЧЕГЕМ” гостевой дом | `abhazbereg.ru/chegem` |
