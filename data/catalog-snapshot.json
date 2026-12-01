@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T14:34:35.160444+00:00",
+  "generated_at": "2026-12-01T05:08:48.368555+00:00",
   "schema_version": 1,
   "source": "local-sync",
   "listings_total": 259,
@@ -21460,7 +21460,7 @@
             "lines": [
               "На территории есть бассейн размером 6 × 4,5 м, глубина 1,5 м, с красивой подсветкой (без подогрева).",
               "Также на территории расположена детская площадка, ведется видеонаблюдение.",
-              "Общая кухня-столовая для самостоятельного приготовления, оборудована всей необходимой техникой и кухонной утварью."
+              "Общая кухня-столовая для самостоятельного приготовления, оборудована всей необходимой техникой и кухонной утварью. Есть мангальная зона."
             ]
           },
           {
@@ -29256,15 +29256,23 @@
         "prices": [
           {
             "kind": "note",
+            "text": "(БРОНИРОВАНИЕ 2027)"
+          },
+          {
+            "kind": "note",
             "text": "(указаны до 5 человек)"
           },
           {
             "kind": "price",
-            "text": "4000₽/сутки - май"
+            "text": "4000₽/сутки - с декабря по апрель"
           },
           {
             "kind": "price",
-            "text": "7000₽/сутки - июнь"
+            "text": "5000₽/сутки - май"
+          },
+          {
+            "kind": "price",
+            "text": "6000₽/сутки - июнь"
           },
           {
             "kind": "price",
@@ -29273,10 +29281,6 @@
           {
             "kind": "price",
             "text": "9000₽/сутки - сентябрь"
-          },
-          {
-            "kind": "price",
-            "text": "4000₽/сутки - с октября по апрель"
           },
           {
             "kind": "price",
@@ -29421,14 +29425,13 @@
           "media_role": "gallery",
           "sort_order": 9,
           "mime_type": "video/mp4",
-          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/klassika-kvartira-3k-ldzaa-1303/video-01.mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/klassika-kvartira-3k-ldzaa-1303/video-01-source.mp4",
           "storage_bucket": "abhazbereg-media",
-          "storage_path": "videos/kvartira/klassika-kvartira-3k-ldzaa-1303/video-01.mp4",
-          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/klassika-kvartira-3k-ldzaa-1303/video-01.mp4",
+          "storage_path": "videos/kvartira/klassika-kvartira-3k-ldzaa-1303/video-01-source.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/klassika-kvartira-3k-ldzaa-1303/video-01-source.mp4",
           "details": {
             "telegram_post": "abhkvartira/1303",
-            "telegram_url": "https://t.me/abhkvartira/1303",
-            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/kvartira/klassika-kvartira-3k-ldzaa-1303/video-01-poster.jpg"
+            "telegram_url": "https://t.me/abhkvartira/1303"
           }
         }
       ]
