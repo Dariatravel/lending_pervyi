@@ -66,4 +66,9 @@ class GalleryV2Test(unittest.TestCase):
         soup = BeautifulSoup(page, "html.parser")
         self.assertEqual(len(soup.find_all("h2", string="Об объекте")), 1)
         self.assertNotIn("Старое", soup.select_one(".hotel-site-concept__detail-main").text)
-        self.assertFalse(any("рядом" == h.get_text(strip=True).strip("✔️: ").casefold() for h in soup.select("h2")))
+        self.assertEqual(len(soup.select("[data-crm-summary]")), 1)
+        # Отдельное поле пусто, но описание само содержит актуальный раздел «Рядом».
+        self.assertEqual(sum(h.get_text(strip=True).casefold() == "рядом"
+                             for h in soup.select("[data-crm-description] h2")), 1)
+        self.assertFalse(any(h.get_text(strip=True).strip("✔️: ").casefold() == "рядом"
+                             for h in soup.select("section:not([data-crm-description]) > article > h2")))

@@ -205,6 +205,54 @@ def guest_inline(line):
     return "".join(parts) + escape(line[pos:])
 
 
+DESCRIPTION_HEADINGS = {
+    "номера", "номер", "домики", "домик", "территория", "отель", "рядом",
+    "расположение", "пляж", "питание", "кухня", "апартаменты", "коттеджи",
+    "проживание", "условия проживания", "инфраструктура", "об объекте",
+}
+
+
+def description_sections(value):
+    """Заголовок на отдельной строке открывает блок; остальной текст не теряется."""
+    sections, title, lines = [], "Об объекте", []
+    for raw in value.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        heading = re.sub(r"^#{1,6}\s+", "", line)
+        markdown_heading = heading != line
+        heading = re.sub(r"^[✔✓✅☑]\ufe0f?\s*", "", heading)
+        heading = re.sub(r"^\*\*(.*?)\*\*(:?)$", r"\1\2", heading)
+        heading = heading.strip()
+        heading = re.sub(r"^[✔✓✅☑]\ufe0f?\s*", "", heading)
+        candidate = heading.rstrip(":").strip()
+        explicit = markdown_heading or heading.endswith(":")
+        is_heading = (0 < len(candidate) <= 100 and not re.search(r"[.!?;<>]", candidate)
+                      and (explicit or candidate.casefold() in DESCRIPTION_HEADINGS))
+        if is_heading:
+            if lines:
+                sections.append((title, lines))
+            title, lines = candidate, []
+        else:
+            lines.append(line)
+    if lines:
+        sections.append((title, lines))
+    return sections
+
+
+def render_description(value, nearby):
+    blocks = []
+    for title, lines in description_sections(value):
+        # Отдельное заполненное поле «Рядом» управляет своим блоком.
+        if title.casefold() == "рядом" and nearby and nearby.strip():
+            continue
+        body = "".join("<p>" + guest_inline(line) + "</p>" for line in lines)
+        blocks.append('<section class="section hotel-site-concept__detail-section" data-crm-description>'
+                      '<article class="card"><h2>' + escape(title) + '</h2><div class="paragraph-blocks">' +
+                      body + '</div></article></section>')
+    return "".join(blocks)
+
+
 def render_prices(doc):
     lines = ['<h2 class="price-card__heading">ЦЕНЫ:</h2>']
     if doc["description"]:
@@ -278,8 +326,8 @@ def apply_snapshot(page, data):
     frame_section = soup.select_one(".hotel-site-concept__detail-main > .hotel-media-section")
     source_summaries = [block for block in frame_section.find_previous_siblings()
                         if block.find("h2") and block.h2.get_text(strip=True).rstrip(":").casefold() == "об объекте"]
-    if data.get("guest_summary") is not None:
-        text = "".join("<p>" + guest_inline(line) + "</p>" for line in data["guest_summary"].splitlines() if line.strip())
+    if "guest_summary" in data:
+        text = "".join("<p>" + guest_inline(line) + "</p>" for line in (data["guest_summary"] or "").splitlines() if line.strip())
         html = '<article class="section card" data-crm-summary><h2>Об объекте</h2>' + text + '</article>' if text else ""
         if source_summaries:
             replacements.extend((block, html if i == 0 else "") for i,block in enumerate(source_summaries))
@@ -313,11 +361,15 @@ def apply_snapshot(page, data):
             if not heading or not block.select_one(".paragraph-blocks"):
                 continue
             title = heading.get_text(strip=True).strip("✔️: ").casefold()
-            if (title == "рядом" if key == "guest_nearby" else title not in ("важно", "рядом")):
+            generated_description = block.has_attr("data-crm-description")
+            if ((title == "рядом" and not generated_description) if key == "guest_nearby"
+                    else (generated_description or title not in ("важно", "рядом"))):
                 details.append(block)
         body = "".join("<p>" + guest_inline(line) + "</p>" for line in value.splitlines() if line.strip())
         html = ('<section class="section hotel-site-concept__detail-section"><article class="card"><h2>' +
                 label + '</h2><div class="paragraph-blocks">' + body + '</div></article></section>') if body else ""
+        if key == "guest_description":
+            html = render_description(value, data.get("guest_nearby"))
         if details:
             replacements.extend((detail, html if i == 0 else "") for i, detail in enumerate(details))
         elif html:
