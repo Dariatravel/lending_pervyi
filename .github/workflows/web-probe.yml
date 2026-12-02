@@ -25,4 +25,8 @@ jobs:
         with:
           ref: main
       - name: Пробить страницы
-        run: python3 tools/probe_public_pages.py ${{ inputs.urls }}
+        env:
+          INPUT_URLS: ${{ inputs.urls }}
+        run: |
+          read -r -a urls <<< "$INPUT_URLS"
+          python3 tools/probe_public_pages.py "${urls[@]}"

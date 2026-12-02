@@ -580,11 +580,12 @@ jobs:
       - name: dns-record-media — записи media и _acme-challenge.media в зоне .рф
         if: inputs.action == 'dns-record-media'
         env:
+          INPUT_ACME_VALUE: ${{ inputs.acme_value }}
           YC_SA_KEY_JSON: ${{ secrets.YC_SA_KEY_JSON }}
           YC_FOLDER_ID: ${{ secrets.YC_FOLDER_ID }}
           DNS_ZONE: xn--80aacbklan7f0b.xn--p1ai.
         run: |
-          if [ -z "${{ inputs.acme_value }}" ]; then
+          if [ -z "${INPUT_ACME_VALUE}" ]; then
             echo "::error::Передайте acme_value из вывода cert-request-media."; exit 1
           fi
           pip install --quiet pyjwt cryptography
@@ -592,7 +593,7 @@ jobs:
             RECORD_VALUE=062ff875d101b985.topology.gslb.yccdn.ru. \
             python3 tools/yc_dns_record.py
           RECORD_NAME=_acme-challenge.media RECORD_TYPE=CNAME \
-            RECORD_VALUE="${{ inputs.acme_value }}" \
+            RECORD_VALUE="${INPUT_ACME_VALUE}" \
             python3 tools/yc_dns_record.py
 
       - name: cdn-create-media — CDN-ресурс поверх бакета медиа
@@ -706,12 +707,13 @@ jobs:
       - name: reviews-clean — дочистить банки отзывов (шапки скринов, битые тексты)
         if: inputs.action == 'reviews-clean' || inputs.action == 'reviews-clean-dry'
         env:
+          INPUT_ACTION: ${{ inputs.action }}
           YC_SA_KEY_JSON: ${{ secrets.YC_SA_KEY_JSON }}
           YC_FOLDER_ID: ${{ secrets.YC_FOLDER_ID }}
           CDN_DOMAIN: media.xn--80aacbklan7f0b.xn--p1ai
         run: |
           pip install --quiet boto3 pyjwt cryptography
-          if [ "${{ inputs.action }}" = "reviews-clean-dry" ]; then
+          if [ "${INPUT_ACTION}" = "reviews-clean-dry" ]; then
             python3 tools/clean_cdn_review_banks.py --dry-run
             exit 0
           fi
@@ -769,9 +771,11 @@ jobs:
       # старые не трогаются. branding-webp-dry — только посчитать.
       - name: branding-webp — лёгкие копии иконок и обложки видео
         if: inputs.action == 'branding-webp' || inputs.action == 'branding-webp-dry'
+        env:
+          INPUT_ACTION: ${{ inputs.action }}
         run: |
           pip install --quiet boto3 pillow
-          if [ "${{ inputs.action }}" = "branding-webp-dry" ]; then
+          if [ "${INPUT_ACTION}" = "branding-webp-dry" ]; then
             python3 tools/optimize_branding_assets.py --dry-run
           else
             python3 tools/optimize_branding_assets.py

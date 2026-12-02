@@ -161,10 +161,13 @@ jobs:
       - name: Определить, есть ли изменения
         id: detect
         if: steps.gate.outputs.enabled == 'true'
+        env:
+          INPUT_FORCE_HOTEL_IDS: ${{ inputs.force_hotel_ids }}
+          INPUT_FORCE_KV_TOPICS: ${{ inputs.force_kv_topics }}
         run: |
           COUNT=$(python -c "import json;d=json.load(open('output/telegram-watch-changed-targets.json'));print(int(d.get('changed_total') or 0)+int(d.get('new_objects_total') or 0))" 2>/dev/null || echo 0)
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
-          FORCE="${{ inputs.force_hotel_ids }}${{ inputs.force_kv_topics }}"
+          FORCE="${INPUT_FORCE_HOTEL_IDS}${INPUT_FORCE_KV_TOPICS}"
           # Объекты из постов-подборок, которых ещё нет на сайте, — тоже повод синка.
           PENDING="${{ steps.collections.outputs.pending }}"
           if [ -n "$PENDING" ] && [ "$PENDING" != "0" ]; then
@@ -181,11 +184,14 @@ jobs:
       - name: Синк сайта из Telegram
         id: sync
         if: steps.gate.outputs.enabled == 'true' && steps.detect.outputs.changed == 'true' && env.SYNC_ENABLED == 'true'
+        env:
+          INPUT_FORCE_HOTEL_IDS: ${{ inputs.force_hotel_ids }}
+          INPUT_FORCE_KV_TOPICS: ${{ inputs.force_kv_topics }}
         run: |
           # Точечный синк по спискам из watch-отчёта; полный проход (--mode full,
           # ~2.5 часа: медиа скачиваются заново на чистом раннере) — только если
           # точечные цели собрать не удалось.
-          TARGET_ARGS=$(EXTRA_HOTEL_IDS="${{ inputs.force_hotel_ids }}" EXTRA_KV_TOPICS="${{ inputs.force_kv_topics }}" python tools/watch_targets_args.py)
+          TARGET_ARGS=$(EXTRA_HOTEL_IDS="${INPUT_FORCE_HOTEL_IDS}" EXTRA_KV_TOPICS="${INPUT_FORCE_KV_TOPICS}" python tools/watch_targets_args.py)
           echo "Аргументы синка: ${TARGET_ARGS:---mode full}"
           # --skip-filters убран: при наличии Google-ключа (секрет
           # GOOGLE_SERVICE_ACCOUNT_JSON) пайплайн применяет фильтры из таблицы
