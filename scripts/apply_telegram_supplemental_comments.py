@@ -678,6 +678,8 @@ async def apply_target(
 
     entity = await client.get_entity(target.channel)
     messages_by_id = await fetch_comment_messages(client, target)
+    if not messages_by_id:
+        return False, "empty Telegram response; preserving saved section"
     cover_note = await apply_cover_from_comments(client, target, messages_by_id, dry_run=dry_run)
     if cover_note:
         print(f"  {target.slug}: {cover_note}", flush=True)
