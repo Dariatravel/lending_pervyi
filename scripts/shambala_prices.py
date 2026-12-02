@@ -3,9 +3,11 @@ from bs4 import BeautifulSoup, NavigableString
 
 SLUG = 'shambala-eko-otel-na-beregu-morya-s-basseynom-5520'
 
+TRAVELLINE_SLUGS = {SLUG: 'shambala', 'ainlan-otel-s-basseynom-i-saunoy-5424': 'ainlan', 'komfort-otel-s-basseynom-i-zavtrakom-5487': 'comfort'}
 
 def apply_to_page_html(page_html, slug):
-    if slug != SLUG:
+    hotel = TRAVELLINE_SLUGS.get(slug)
+    if not hotel:
         return page_html
     soup = BeautifulSoup(page_html, 'html.parser')
     old = soup.select_one('#prices')
@@ -15,7 +17,7 @@ def apply_to_page_html(page_html, slug):
     source = old.select_one('[data-shambala-source]')
     original = source or old.select_one('.price-card')
     if not original:
-        raise ValueError('Не найден исходный прайс Шамбалы')
+        raise ValueError(f'Не найден исходный прайс {slug}')
     original.extract()
     original.attrs.pop('data-shambala-source', None)
     original.attrs.pop('hidden', None)
@@ -54,5 +56,11 @@ def apply_to_page_html(page_html, slug):
         soup.body.append(soup.new_tag('script', attrs={'src': '/assets/hotel-live-prices-v2.js',
                                                     'defer': '', 'data-shambala-live': ''}))
     from hotel_guest_controls import attach_controls
-    attach_controls(soup, section.select_one('.gega-live'), 'shambala')
+    live = section.select_one('.gega-live')
+    if hotel != 'shambala':
+        for field in ('night', 'meal'):
+            element = live.select_one(f'#shambala-{field}')
+            element['id'] = f'{hotel}-{field}'
+            live.select_one(f'label[for="shambala-{field}"]')['for'] = element['id']
+    attach_controls(soup, live, hotel)
     return str(soup)

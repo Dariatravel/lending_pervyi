@@ -3,6 +3,7 @@
   'use strict';
   const GEGA = 'https://bookonline24.ru/api/v1/';
   const TL = 'https://ab-ibe.tlintegration.com/ApiWebDistribution/BookingForm/';
+  const travelLineCodes = {shambala:'64223', ainlan:'65784', comfort:'52616'};
   const sorted = values => [...values].sort((a,b) => a-b);
   const ageLabel = age => age === 0 ? 'до 1 года' : `${age} ${age === 1 ? 'год' : age >= 2 && age <= 4 ? 'года' : 'лет'}`;
   const equalAges = (a,b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
@@ -26,8 +27,8 @@
         value.roubles < 0 || value.copecks < 0 || value.copecks > 99) throw Error('Неизвестный формат цены отеля.');
     return amount(value.roubles + value.copecks / 100);
   }
-  function categories(entities, idKey) {
-    if (!Array.isArray(entities) || entities.length !== 9 || new Set(entities.map(c => c[idKey])).size !== 9 ||
+  function categories(entities, idKey, expected = 9) {
+    if (!Array.isArray(entities) || entities.length !== expected || new Set(entities.map(c => c[idKey])).size !== expected ||
         entities.some(c => !c[idKey] || typeof c.name !== 'string')) throw Error('Категории отеля требуют проверки.');
     return entities.map(c => ({id:c[idKey],category:c.name,available:0,tariffs:[]}));
   }
@@ -72,16 +73,16 @@
     }
     return result;
   }
-  function shambalaParams(q) {
+  function shambalaParams(q, code = travelLineCodes.shambala) {
     validateQuery(q);
-    return {'criterions[0].hotels[0].code':'64223','criterions[0].dates':q.night+';'+endNight(q.night),
+    return {'criterions[0].hotels[0].code':code,'criterions[0].dates':q.night+';'+endNight(q.night),
       'criterions[0].adults':String(q.adults),'criterions[0].children':q.ages.join(';'),
       include_rates:'true',include_all_placements:'false',include_promo_restricted:'false',language:'ru-ru'};
   }
-  function normalizeShambala(hotel, data, q) {
+  function normalizeShambala(hotel, data, q, code = travelLineCodes.shambala) {
     validateQuery(q);
-    if (hotel.code !== '64223' || !Array.isArray(data.room_stays)) throw Error('Неизвестный ответ Шамбалы.');
-    const result = categories(hotel.room_types,'code');
+    if (hotel.code !== code || !Array.isArray(data.room_stays)) throw Error('Неизвестный ответ системы бронирования.');
+    const result = categories(hotel.room_types,'code', {64223:9, 65784:6, 52616:4}[code]);
     const rates = new Map(hotel.rate_plans.map(r => [r.code,r.name]));
     const quotas = new Map((data.room_type_quotas || []).map(r => [r.rph,r.quantity]));
     const mealCodes = new Map((hotel.services || []).filter(s => s.kind === 'meal').map(s => [s.code,s.meal_plan_type]));
@@ -104,12 +105,12 @@
       }
       for (const room of stay.room_types || []) {
         const category = result.find(c => c.id === room.code);
-        if (!category) throw Error('Неизвестная категория Шамбалы.');
+        if (!category) throw Error('Неизвестная категория номера.');
         const count = quotas.get(room.room_type_quota_rph) ?? room.limited_inventory_count;
         if (!Number.isInteger(count) || count <= 0) continue;
         for (const rate of stay.rate_plans || []) {
           const name = rates.get(rate.code);
-          if (!name) throw Error('Неизвестный тариф Шамбалы.');
+          if (!name) throw Error('Неизвестный тариф отеля.');
           const lower = name.toLowerCase();
           const meal = meals.includes('breakfast') ? 'Завтрак включён' :
             lower.includes('без питания') ? 'Без питания' : lower.includes('без завтрака') ? 'Без завтрака' : 'Питание уточняется';
@@ -131,14 +132,14 @@
     if (!metadata[hotel] || Date.now()-metadata[hotel].at > 600000) {
       const value = hotel === 'gega' ? await Promise.all([
         json(GEGA+'daily/hotel-gega/entities',signal),json(GEGA+'daily/hotel-gega/rates',signal),json(GEGA+'hotelInfo/hotel-gega',signal)
-      ]) : await json(TL+'hotel_info?'+new URLSearchParams({'hotels[0].code':'64223',language:'ru-ru'}),signal);
+      ]) : await json(TL+'hotel_info?'+new URLSearchParams({'hotels[0].code':travelLineCodes[hotel],language:'ru-ru'}),signal);
       metadata[hotel] = {at:Date.now(),value};
     }
     return metadata[hotel].value;
   }
   async function getPrices(hotel, q, signal) {
     validateQuery(q);
-    if (!['gega','shambala'].includes(hotel)) throw Error('Неизвестный отель.');
+    if (hotel !== 'gega' && !Object.hasOwn(travelLineCodes, hotel)) throw Error('Неизвестный отель.');
     const meta = await getMetadata(hotel,signal);
     let result;
     if (hotel === 'gega') {
@@ -149,10 +150,10 @@
         {dateFrom:q.night,dateTo:endNight(q.night),adultsCount:q.adults,children:q.ages.map(age => ({age})),roomCategoryId:entities[0].id});
       result = normalizeGega(entities,rates,offers,q);
     } else {
-      const hotelInfo = meta.hotels?.find(h => h.code === '64223');
-      if (!hotelInfo) throw Error('Не найден справочник Шамбалы.');
-      const data = await json(TL+'hotel_availability?'+new URLSearchParams(shambalaParams(q)),signal);
-      result = normalizeShambala(hotelInfo,data,q);
+      const hotelInfo = meta.hotels?.find(h => h.code === travelLineCodes[hotel]);
+      if (!hotelInfo) throw Error('Не найден справочник отеля.');
+      const data = await json(TL+'hotel_availability?'+new URLSearchParams(shambalaParams(q, travelLineCodes[hotel])),signal);
+      result = normalizeShambala(hotelInfo,data,q,travelLineCodes[hotel]);
     }
     return {categories:result,checked_at:new Date().toISOString()};
   }

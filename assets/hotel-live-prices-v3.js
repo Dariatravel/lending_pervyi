@@ -4,7 +4,8 @@
   const source = window.HotelGuestPrices;
   if (!root || !source) return;
   const hotel = root.dataset.hotel;
-  if (!['gega','shambala'].includes(hotel)) return;
+  const hasSnapshot = ['gega','shambala'].includes(hotel);
+  if (!hasSnapshot && !['ainlan','comfort'].includes(hotel)) return;
   const form = root.querySelector('[data-guest-form]');
   const night = form.querySelector('input[type="date"]');
   const adults = form.querySelector('[data-guest-adults]');
@@ -119,7 +120,7 @@
     try {
       const mealsRequest = hotel === 'gega' ? loadGegaMeals(current.signal) : null;
       let data;
-      if (snapshot && q.adults===2 && q.ages.length===0) {
+      if (hasSnapshot && snapshot && q.adults===2 && q.ages.length===0) {
         const response=await fetch(`https://storage.yandexcloud.net/abhazbereg-media/media/${hotel}-live-prices/v1.json`,{signal:current.signal,cache:'no-store',credentials:'omit'});
         if (!response.ok) throw Error('Не удалось загрузить цены. Нажмите «Показать цены».');
         const saved=await response.json();
