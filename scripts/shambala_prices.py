@@ -4,6 +4,7 @@ from bs4 import BeautifulSoup, NavigableString
 SLUG = 'shambala-eko-otel-na-beregu-morya-s-basseynom-5520'
 
 TRAVELLINE_SLUGS = {SLUG: 'shambala', 'ainlan-otel-s-basseynom-i-saunoy-5424': 'ainlan', 'komfort-otel-s-basseynom-i-zavtrakom-5487': 'comfort'}
+TRAVELLINE_SLUGS['stolitsa-otel-s-basseynom-i-zavtrakami-5466'] = 'stolitsa'
 
 def apply_to_page_html(page_html, slug):
     hotel = TRAVELLINE_SLUGS.get(slug)
@@ -63,4 +64,9 @@ def apply_to_page_html(page_html, slug):
             element['id'] = f'{hotel}-{field}'
             live.select_one(f'label[for="shambala-{field}"]')['for'] = element['id']
     attach_controls(soup, live, hotel)
+    if hotel == 'stolitsa':
+        live.find('p').string = 'Стоимость за одну ночь для двух взрослых без детей. Для другого состава гостей уточните цену у менеджера.'
+        live.select_one('.hotel-guest-grid')['hidden'] = ''
+        live.select_one('.hotel-guest-grid')['style'] = 'display:none'
+        live.select_one('.gega-price-note').string = 'Питание указано, когда оно подтверждается названием тарифа.'
     return str(soup)

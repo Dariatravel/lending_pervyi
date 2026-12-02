@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.rental-ai.stolitsa-public-prices</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/bereg/dev/travel_time-cron/gega/.venv-public-prices/bin/python</string>
+        <string>/Users/bereg/dev/travel_time-cron/stolitsa/scripts/export_stolitsa_live_prices.py</string>
+        <string>--publish</string>
+    </array>
+    <key>RunAtLoad</key><true/>
+    <key>StartInterval</key><integer>300</integer>
+    <key>StandardOutPath</key><string>/Users/bereg/backups/chessmate-cron/stolitsa-public.log</string>
+    <key>StandardErrorPath</key><string>/Users/bereg/backups/chessmate-cron/stolitsa-public-errors.log</string>
+</dict>
+</plist>
