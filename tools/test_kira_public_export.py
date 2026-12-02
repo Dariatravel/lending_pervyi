@@ -71,7 +71,7 @@ class SnapshotTest(unittest.TestCase):
                 "guest_nearby":"Рынок через дорогу"}
         result = k.apply_snapshot(self.page, data)
         soup = BeautifulSoup(result, "html.parser")
-        block = soup.find("h2", string="Об объекте").parent
+        block = soup.select_one("section[data-crm-description] article")
         self.assertEqual(block.strong.text, "Вид")
         self.assertEqual(block.em.text, "на море")
         self.assertEqual(block.u.text, "курорт")

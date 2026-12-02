@@ -46,7 +46,8 @@
 .hotel-site-concept .price-card__tariff-group + .price-card__tariff-group {
   margin-top: .875rem;
 }
-.hotel-site-concept .price-card__tariff-group > .price-card__group {
+.hotel-site-concept .price-card__tariff-group > .price-card__group,
+.hotel-site-concept .price-card__tariff-group > .price-card__group-header {
   display: grid;
   align-content: center;
   box-sizing: border-box;
@@ -66,6 +67,21 @@
   letter-spacing: normal;
   text-transform: none;
   overflow-wrap: anywhere;
+}
+.hotel-site-concept .price-card__group-header > .price-card__group {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+.hotel-site-concept .price-card__group-header > .price-card__group-note {
+  margin: .25rem 0 0;
+  color: inherit;
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: pre-wrap;
 }
 .hotel-site-concept .price-card__season-line { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
