@@ -78,19 +78,8 @@
     }
   }
 
-  let listingShortUrlsPromise = null;
-
   async function getListingShortUrl(slug, sourceKind) {
-    if (!listingShortUrlsPromise) {
-      listingShortUrlsPromise = fetch("/data/catalog-index.json", { cache: "no-cache" })
-        .then((response) => {
-          if (!response.ok) throw new Error(`catalog-index: ${response.status}`);
-          return response.json();
-        })
-        .then((payload) => Array.isArray(payload?.listings) ? payload.listings : [])
-        .catch(() => []);
-    }
-    const listings = await listingShortUrlsPromise;
+    const listings = await loadCatalogIndex().catch(() => []);
     const item = listings.find((row) => row?.slug === slug && row?.source_kind === sourceKind);
     const shortUrl = String(item?.short_url || "").trim();
     return /^https:\/\/abhazbereg\.(?:ru|com)\/[a-z0-9-]+\/?$/.test(shortUrl)
@@ -5825,15 +5814,8 @@
       return m ? m[2] : "";
     }
 
-    let favIndexPromise = null;
     function loadFavCatalogIndex() {
-      if (!favIndexPromise) {
-        favIndexPromise = fetch(CATALOG_INDEX_URL)
-          .then((r) => (r.ok ? r.json() : {}))
-          .then((d) => (Array.isArray(d?.listings) ? d.listings : []))
-          .catch(() => []);
-      }
-      return favIndexPromise;
+      return loadCatalogIndex().catch(() => []);
     }
 
     let toastEl = null;
