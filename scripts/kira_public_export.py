@@ -265,9 +265,10 @@ def render_prices(doc):
                 return re.sub(r"\s+", "", text).replace("–", "-").replace("—", "-")
             original = {price_key(line): (note, extra) for line, note, extra in rows}
             rows = [(line, *original.get(price_key(line), ("", False))) for line in group["freeText"].splitlines()]
-        title = '<h3 class="price-card__group">' + escape(group["title"]) + '</h3>'
-        note = '<p>' + escape(group["note"]) + '</p>' if group["note"] else ""
-        lines.append('<div class="price-card__tariff-group">' + title + note + '<ul class="price-card__seasons">' +
+        title = '<h3 class="price-card__group">' + escape(group["title"]) + '</h3>' if group["title"].strip() else ""
+        note = '<p class="price-card__group-note">' + escape(group["note"]) + '</p>' if group["note"].strip() else ""
+        header = '<div class="price-card__group-header">' + title + note + '</div>' if title or note else ""
+        lines.append('<div class="price-card__tariff-group">' + header + '<ul class="price-card__seasons">' +
                      "".join('<li class="price-card__season-line' + (' price-card__extra' if extra else '') +
                              '">' + escape(v) + (' · ' + escape(n) if n else '') + '</li>'
                              for v, n, extra in rows if v.strip()) + '</ul></div>')
@@ -413,7 +414,7 @@ def apply_snapshot(page, data):
         page = page[:start] + summary_html + page[end:]
     page = page.replace('<main class="hotel-site-concept">', '<main class="hotel-site-concept" data-kira-guest>')
     page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
-                  'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-4"', page)
+                  'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
     return page
 
 
