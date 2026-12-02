@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> int:
     source = (ROOT / "scripts.js").read_text(encoding="utf-8")
-    assert 'fetch("/data/catalog-index.json"' in source
+    assert 'await loadCatalogIndex().catch(() => [])' in source
+    assert 'fetch(CATALOG_INDEX_URL,' in source
+    assert '/data/catalog-index.json?v=' in source
     assert 'row?.slug === slug && row?.source_kind === sourceKind' in source
     assert "btn.disabled = true;" in source
     assert "if (shortUrl) listingShareUrl = shortUrl;" in source
