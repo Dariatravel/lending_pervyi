@@ -47,11 +47,13 @@ jobs:
           python-version: "3.11"
 
       - name: Проверить секреты
+        env:
+          INPUT_PUBLISH: ${{ inputs.publish }}
         run: |
           if [ -z "$TG_STRING_SESSION" ]; then
             echo "::error::Нет TG_STRING_SESSION — блог читать нечем."; exit 1
           fi
-          if [ "${{ inputs.publish }}" = "true" ] && [ -z "$YANDEX_S3_ACCESS_KEY_ID" ]; then
+          if [ "${INPUT_PUBLISH}" = "true" ] && [ -z "$YANDEX_S3_ACCESS_KEY_ID" ]; then
             echo "::error::Нет ключей YANDEX_S3_* — обложки заливать нечем."; exit 1
           fi
 

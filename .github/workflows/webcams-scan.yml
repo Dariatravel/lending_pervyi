@@ -31,8 +31,10 @@ jobs:
           python-version: "3.11"
 
       - name: Обойти источники и проверить потоки
+        env:
+          INPUT_DUMP_HTML: ${{ inputs.dump_html }}
         run: |
-          if [ "${{ inputs.dump_html }}" = "true" ]; then
+          if [ "${INPUT_DUMP_HTML}" = "true" ]; then
             python3 tools/scan_webcams.py --dump-html
           else
             python3 tools/scan_webcams.py
