@@ -102,12 +102,15 @@ class GegaPricesTests(unittest.TestCase):
         panel=BeautifulSoup(output[0],'html.parser').select_one('[data-gega-period="0"]')
         self.assertIn('3\u202f999',panel.get_text())
 
-    def test_price_block_replacement_restores_new_ui_and_summer_from_manifest(self):
+    def test_price_block_replacement_preserves_live_calendar_and_winter_reference(self):
         from sync_prices_from_telegram import replace_prices_block
         source=BeautifulSoup(self.original,'html.parser').select_one('#prices')
         result=replace_prices_block(self.output,str(source).replace('3000₽','3999₽'),SLUG)
         parsed=BeautifulSoup(result,'html.parser')
-        self.assertEqual(len(parsed.select('[data-gega-period]')),14)
+        self.assertIsNotNone(parsed.select_one('[data-gega-live-table]'))
+        script = parsed.select_one('script[data-gega-live]')['src']
+        self.assertRegex(script, r'^/assets/hotel-live-prices-v\d+\.js$')
+        self.assertTrue((ROOT / script.lstrip('/')).is_file())
         self.assertIn('3\u202f999',parsed.select_one('[data-gega-period="0"]').get_text())
 
     def test_removed_summer_source_does_not_leave_old_tariffs_or_image(self):
