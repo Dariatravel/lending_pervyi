@@ -248,7 +248,7 @@ def render_description(value, nearby):
             continue
         body = "".join("<p>" + guest_inline(line) + "</p>" for line in lines)
         blocks.append('<section class="section hotel-site-concept__detail-section" data-crm-description>'
-                      '<article class="card"><h2>' + escape(title) + '</h2><div class="paragraph-blocks">' +
+                      '<article class="card"><h2>✔️ ' + escape(title) + '</h2><div class="paragraph-blocks">' +
                       body + '</div></article></section>')
     return "".join(blocks)
 

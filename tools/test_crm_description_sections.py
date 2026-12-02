@@ -21,7 +21,15 @@ class DescriptionSectionsTest(unittest.TestCase):
 
     def titles(self, page):
         soup = BeautifulSoup(page, "html.parser")
-        return [s.h2.get_text() for s in soup.select("section[data-crm-description]")]
+        return [s.h2.get_text().removeprefix("✔️ ") for s in soup.select("section[data-crm-description]")]
+
+    def test_each_block_has_one_checkmark_after_repeated_export(self):
+        page, data = self.apply("✔️НОМЕРА:\nКровать.\n✅ **Домики:**\nДва домика.\nТЕРРИТОРИЯ:\nСад.")
+        expected = ["✔️ НОМЕРА", "✔️ Домики", "✔️ ТЕРРИТОРИЯ"]
+        for _ in range(3):
+            soup = BeautifulSoup(page, "html.parser")
+            self.assertEqual([h.get_text() for h in soup.select("[data-crm-description] h2")], expected)
+            page = export.apply_snapshot(page, data)
 
     def test_kira_sections_and_dedicated_nearby(self):
         page, data = self.apply(self.data["guest_description"])
