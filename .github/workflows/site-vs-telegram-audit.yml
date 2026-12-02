@@ -20,6 +20,9 @@ concurrency:
   group: site-vs-telegram-audit
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   audit:
     runs-on: ubuntu-latest
