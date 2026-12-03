@@ -1145,6 +1145,12 @@ def select_guest_facts(sections, slug=''):
     return benefits[:3], (conditions + features)[:3]
 
 
+def render_booking_pause_notice(source_kind: str, slug: str) -> str:
+    if source_kind == "hotel" and slug == "royal-rivera-otel-s-basseynom-i-pitaniem-5296":
+        return '<p id="booking-pause"><strong>Новые бронирования на период с 1 июня по 1 ноября 2027 года временно не принимаем.</strong> По датам до 1 июня напишите менеджеру.</p>'
+    return ""
+
+
 def render_detail_page(source_kind: str, slug: str, telegram_url: str, date_text: str, parsed: dict[str, Any], media_items: list[dict[str, Any]], page_href: str) -> str:
     _ = date_text
     # Рекламный хвост из поста («РАННЕЕ БРОНИРОВАНИЕ 2027», «скидка 10%…») в
@@ -1325,6 +1331,7 @@ def render_detail_page(source_kind: str, slug: str, telegram_url: str, date_text
             </article>
           </div>
 
+          {render_booking_pause_notice(source_kind, slug)}
           <div class="hotel-card__footer">
             <div class="hotel-card__actions">
               <a class="button button--booking" href="#contacts">Забронировать</a>
