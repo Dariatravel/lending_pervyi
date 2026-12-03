@@ -417,7 +417,11 @@ def pick_cover_card(selected: list[Card], used_images: set[str]) -> Card | None:
     return selected[0]
 
 
-def render_card(card: Card, rank: int) -> str:
+def render_card(card: Card, rank: int, collection_slug: str = "") -> str:
+    price_html = card.price_html
+    # Для новогодней подборки показываем тариф на праздники, а не минимум месяца.
+    if collection_slug == "novyy-god-2027" and href_slug(card.href) == "gega-otel-s-basseynom-i-zavtrakami-5510":
+        price_html = '<p class="catalog-card__price">Цена от <strong>6 000 ₽</strong>/сутки с 26 декабря по 10 января</p>'
     if card.image:
         srcset = responsive_srcset(card.image)
         srcset_attr = f' srcset="{html.escape(srcset)}" sizes="(max-width: 520px) 104px, (max-width: 1180px) 45vw, 320px"' if srcset else ""
@@ -429,7 +433,7 @@ def render_card(card: Card, rank: int) -> str:
         f'<div class="catalog-card__media-wrap">'
         f'<span class="catalog-card__badge catalog-card__badge--rank" aria-label="Место в подборке — {rank}">{rank}</span>'
         f"{media_inner}</div><h3>{html.escape(card.title)}</h3>"
-        f'<p class="catalog-card__facts">{card.summary or " "}</p>{card.price_html}</a>'
+        f'<p class="catalog-card__facts">{card.summary or " "}</p>{price_html}</a>'
     )
 
 
@@ -446,7 +450,7 @@ def render_page(selection: Selection, cards: list[Card], meta: dict[str, dict[st
             parts.append('        <div class="catalog-grid podborki-catalog-grid">')
             for card in group_cards:
                 rank += 1
-                parts.append(render_card(card, rank))
+                parts.append(render_card(card, rank, selection.slug))
             parts.append("        </div>")
     elif selection.group_by_city:
         grouped: dict[str, list[Card]] = {}
@@ -460,13 +464,13 @@ def render_page(selection: Selection, cards: list[Card], meta: dict[str, dict[st
             parts.append('        <div class="catalog-grid podborki-catalog-grid">')
             for card in group_cards:
                 rank += 1
-                parts.append(render_card(card, rank))
+                parts.append(render_card(card, rank, selection.slug))
             parts.append("        </div>")
     else:
         parts.append('        <div class="catalog-grid podborki-catalog-grid">')
         for card in cards:
             rank += 1
-            parts.append(render_card(card, rank))
+            parts.append(render_card(card, rank, selection.slug))
         parts.append("        </div>")
     body_html = "\n".join(parts)
     # Картинка для превью в поиске и мессенджерах: фото первого объекта
