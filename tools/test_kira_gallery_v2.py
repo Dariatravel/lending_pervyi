@@ -56,17 +56,23 @@ class GalleryV2Test(unittest.TestCase):
     def test_regeneration_replaces_generated_summary_and_clears_stale_nearby(self):
         data = json.loads(export.SNAPSHOT.read_text())
         data["conditions"]["Уборка"] = None
+        # Данные CRM меняются: нужный для сценария раздел задаём явно.
         data.update(guest_summary="Новая сводка", guest_highlights=None, guest_nearby=None,
+                    guest_description="Тихий двор.\n\n✔️ Рядом\nНовый ориентир.",
                     media=[], groups=[])
         source = export.PAGE.read_text().replace('<section class="section hotel-media-section',
             '<section class="section hotel-site-concept__detail-section"><article><h2>Об объекте</h2>'
             '<div class="paragraph-blocks">Старое</div></article></section>'
+            '<section class="section hotel-site-concept__detail-section"><article><h2>✔️ Рядом</h2>'
+            '<div class="paragraph-blocks">Устаревший ориентир.</div></article></section>'
             '<section class="section hotel-media-section', 1)
         page = export.apply_snapshot(source, data)
         soup = BeautifulSoup(page, "html.parser")
         self.assertEqual(len(soup.find_all("h2", string="Об объекте")), 1)
         self.assertNotIn("Старое", soup.select_one(".hotel-site-concept__detail-main").text)
         self.assertEqual(len(soup.select("[data-crm-summary]")), 1)
+        self.assertIn("Новый ориентир.", soup.get_text())
+        self.assertNotIn("Устаревший ориентир.", soup.get_text())
         # Отдельное поле пусто, но описание само содержит актуальный раздел «Рядом».
         self.assertEqual(sum(h.get_text(strip=True).strip("✔️: ").casefold() == "рядом"
                              for h in soup.select("[data-crm-description] h2")), 1)
