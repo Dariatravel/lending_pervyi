@@ -7,6 +7,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Callable
 
@@ -68,6 +70,68 @@ NEW_YEAR_EXTRA_SLUGS: set[str] = set()
 # tools/sync_telegram_collections.py в этот файл; если поста или файла нет,
 # подборка собирается по своему обычному правилу.
 TELEGRAM_COLLECTIONS_PATH = ROOT / "data" / "telegram-collections.json"
+
+# Пока ссылка остаётся в посте Telegram, исключаем квартиру только из
+# «Межсезона» и его темы «Квартиры», не из каталога.
+OFFSEASON_EXCLUDED = {
+    "mezhsezon": {"/kvartira/greys-kvartira-1564/"},
+    "mezhsezon-5542": {"/kvartira/greys-kvartira-1564/"},
+}
+
+# Условные декабрьские цены берём из тех же строк карточки, которые видит
+# гость. Если исходный тариф или его условия изменятся, старую подпись
+# не показываем. Тарифы и общий минимум каталога здесь не меняются.
+OFFSEASON_DECEMBER_OFFERS = {
+    "villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716": (
+        {"С НОЯБРЯ ПО АПРЕЛЬ, КРОМЕ НОВОГОДНИХ ПРАЗДНИКОВ",
+         "При бронировании до 7 дней:", "3500₽ - номер Комфорт"},
+        "от 3 500 ₽/сутки в декабре при брони до 7 дней, кроме новогодних дат",
+    ),
+    "belyy-dom-domiki-i-apartamenty-4081": (
+        {"Домики двухкомнатные до 4 человек",
+         "3000₽ - октябрь, ноябрь, декабрь до 25",
+         "4000₽ - с 25 декабря по 15 января"},
+        "от 3 000 ₽/сутки за домик до 4 гостей по 24 декабря",
+    ),
+}
+
+
+@lru_cache(maxsize=1)
+def offseason_price_rows() -> dict[str, set[str]]:
+    payload = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    return {
+        row["slug"]: {
+            str(item.get("text", "") if isinstance(item, dict) else item).strip()
+            for item in (row.get("details") or {}).get("prices", [])
+        }
+        for row in payload.get("listings", [])
+        if row.get("slug") in OFFSEASON_DECEMBER_OFFERS and row.get("is_active", True)
+    }
+
+
+def offseason_members(collection_slug: str, hrefs: list[str], cards_by_href: dict[str, Card]) -> list[Card]:
+    excluded = OFFSEASON_EXCLUDED.get(collection_slug, set())
+    return [cards_by_href[href] for href in hrefs if href in cards_by_href and href not in excluded]
+
+
+def offseason_offer_html(collection_slug: str, slug: str, today: date | None = None) -> str:
+    if collection_slug != "mezhsezon" and not collection_slug.startswith("mezhsezon-"):
+        return ""
+    today = today or datetime.now(timezone(timedelta(hours=3))).date()
+    if (today.year, today.month) != (2026, 12):
+        return ""
+    offer = OFFSEASON_DECEMBER_OFFERS.get(slug)
+    if not offer:
+        return ""
+    required, label = offer
+    if slug == "belyy-dom-domiki-i-apartamenty-4081" and today.day >= 25:
+        label = "от 4 000 ₽/сутки за домик до 4 гостей с 25 декабря по 15 января"
+    if slug == "villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716" and today.day >= 30:
+        required = {"С 30 ДЕКАБРЯ ПО 10 ЯНВАРЯ", "5000₽ - номер Комфорт"}
+        label = "от 5 000 ₽/сутки с 30 декабря по 10 января"
+    if not required <= offseason_price_rows().get(slug, set()):
+        return ""
+    return f'<p class="catalog-card__price">{html.escape(label)}</p>'
 
 
 def load_telegram_collections() -> dict[str, list[tuple[str, list[str]]]]:
@@ -419,6 +483,8 @@ def pick_cover_card(selected: list[Card], used_images: set[str]) -> Card | None:
 
 def render_card(card: Card, rank: int, collection_slug: str = "") -> str:
     price_html = card.price_html
+    if not re.search(r"<strong>[\d ]+ ₽</strong>", price_html):
+        price_html = offseason_offer_html(collection_slug, href_slug(card.href)) + price_html
     # Для новогодней подборки показываем тариф на праздники, а не минимум месяца.
     if collection_slug == "novyy-god-2027" and href_slug(card.href) == "gega-otel-s-basseynom-i-zavtrakami-5510":
         price_html = '<p class="catalog-card__price">Цена от <strong>6 000 ₽</strong>/сутки с 26 декабря по 10 января</p>'
@@ -873,7 +939,7 @@ def main() -> int:
         if post_groups:
             groups: list[tuple[str, tuple[Card, ...]]] = []
             for label, hrefs in post_groups:
-                found = tuple(cards_by_href[h] for h in hrefs if h in cards_by_href)
+                found = tuple(offseason_members(selection.slug, hrefs, cards_by_href))
                 lost = [h for h in hrefs if h not in cards_by_href]
                 if lost:
                     # Объект из поста не в каталоге (снят/ещё не синхронизирован) —
@@ -903,7 +969,7 @@ def main() -> int:
                     continue  # Новогодняя страница уже входит в общий каталог.
                 slug = "mezhsezon-" + theme["id"]
                 title = theme["label"]
-                members = [cards_by_href[href] for href in theme["hrefs"] if href in cards_by_href]
+                members = offseason_members(slug, theme["hrefs"], cards_by_href)
                 target = PODBORKI_DIR / slug
                 target.mkdir(exist_ok=True)
                 page = Selection(slug, title, selection.predicate, group_by_city=False)
