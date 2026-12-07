@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:44:35.385580+03:00",
+  "generated_at": "2026-12-07T23:03:53.071113+03:00",
   "month": 12,
   "month_label": "в декабре",
   "prices": {
@@ -17,6 +17,7 @@
     "bagripsh-domiki-na-beregu-s-pitaniem-4399": 3000,
     "belaya-loshad-glemping-s-basseynom-3650": 5000,
     "belaya-rechka-gostevoy-dom-s-kafe-3517": 3000,
+    "belyy-dom-domiki-i-apartamenty-4081": 3000,
     "biosfera-domiki-u-kyndygskogo-istochnika-5197": 6900,
     "biryuza-etazh-pod-klyuch-gagra-1367": 4500,
     "bonzhur-mini-otel-2542": 3500,
@@ -35,6 +36,7 @@
     "dzhanat-otel-s-basseynom-i-zavtrakom-5436": 2000,
     "edem-domiki-4409": 2500,
     "esma-domiki-s-basseynom-v-tsentre-4032": 1500,
+    "fazenda-dvuhetazhnye-kottedzhi-s-basseynom-i-pitaniem-3219": 5000,
     "gega-otel-s-basseynom-i-zavtrakami-5510": 3000,
     "grafit-haus-gostevoy-dom-s-basseynom-3707": 1500,
     "grass-otel-kottedzhi-v-gorah-abhazii-s-basseynom-2928": 5280,
@@ -47,6 +49,7 @@
     "krylya-domiki-vidovye-dvuhkomnatnye-2765": 4700,
     "kurortnaya-kvartira-2k-bagripsh-gagra-998": 3000,
     "ladariya-kvartira-1k-1542": 3000,
+    "laym-mini-otel-s-basseynom-u-zapovednika-3554": 3500,
     "lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414": 3500,
     "lazurnyy-bereg-butik-otel-s-pitaniem-2592": 5000,
     "liliya-uyutnyy-otel-s-zavtrakami-3832": 3000,
@@ -109,12 +112,14 @@
     "tsarskoe-selo-anhua-kottedzhi-3871": 4000,
     "tsentralnyy-dom-suhum-1220": 10000,
     "villa-leona-otel-s-basseynom-pitaniem-i-sobstvennym-plyazhem-2755": 8400,
+    "villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716": 3500,
     "villa-suhum-959": 6000,
     "vista-mare-otdelnyy-dom-pod-klyuch-s-basseynom-5382": 10000,
     "vista-mare-pervyy-etazh-doma-pod-klyuch-s-basseynom-5336": 10000,
     "vista-mare-vtoroy-etazh-doma-pod-klyuch-s-basseynom-5360": 8000,
     "yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109": 3000,
     "yuzhnoe-utro-apartamenty-na-6-spalnyh-mest-s-vidom-na-more-ldzaa-1152": 6000,
+    "zhasmin-mini-otel-3736": 1700,
     "zhemchuzhina-gostevoy-dom-4113": 2000
   },
   "early_bookings": {
@@ -172,6 +177,7 @@
     "kiaraz-rezort-gostevoy-kompleks-s-basseynom-4459": 2027,
     "kira-gostevoy-kompleks-2725": 2027,
     "klassika-kvartira-3k-ldzaa-1303": 2027,
+    "krylya-domiki-vidovye-dvuhkomnatnye-2765": 2027,
     "kurortnaya-kvartira-2k-bagripsh-gagra-998": 2027,
     "kvarts-domiki-4449": 2027,
     "ladariya-kvartira-1k-1542": 2027,
