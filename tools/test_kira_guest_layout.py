@@ -50,3 +50,48 @@ class GuestPageTest(unittest.TestCase):
         soup = self.page("drugoy-obekt")
         self.assertIsNone(soup.select_one(".guest-conditions, .media-group-frame"))
         self.assertEqual(len(soup.select(".media-grid img")), 2)
+
+    def test_samshit_snapshot_survives_telegram_render(self):
+        slug = export.SAMSHIT_SLUG
+        conditions = dict.fromkeys((*export.PUBLIC_CONDITIONS, "Уборка"))
+        conditions["Заезд с"] = "14"
+        sample = dict(
+            hotel_id=export.SAMSHIT_HOTEL, slug=slug, guest_title="Самшит — демо CRM",
+            guest_address="Пицунда, ул. Гицба, 1", guest_description="✔️ ДОМИКИ:\nОписание из кабинета.",
+            guest_nearby="Две минуты до пляжа.", guest_summary=None,
+            guest_highlights="Небольшая зелёная территория.",
+            media=[{"id": "00000000-0000-4000-8000-000000000001",
+                    "key": f"media/hotels/{slug}/photo-01.jpg", "kind": "photo", "group": "Домик"}],
+            groups=[{"title": "Домик", "badge": "Из CRM"}], conditions=conditions,
+            prices={"description": "Сезон 2027 · демо", "groups": [{"title": "Домик", "note": "",
+                "mode": "rows", "freeText": "", "rows": [{"amount": "4500", "period": "июнь", "note": ""}]}]},
+        )
+        parsed = {"title": "Самшит · Telegram", "sections": [
+            {"label": "Домики", "lines": ["Описание из Telegram."]},
+        ], "prices": ["9900₽ - июнь"]}
+        media = [{"kind": "photo", "source_url": "https://example.org/one.jpg"}]
+        with TemporaryDirectory() as folder, patch.object(export, "SNAPSHOT", Path(folder, export.SLUG + ".json")):
+            def render():
+                return render_detail_page("hotel", slug, "", "", parsed, media, "/hotels/" + slug + "/")
+            self.assertIn("Описание из Telegram.", render())
+            export.snapshot_path(slug).write_text(json.dumps(sample))
+            page = render()
+            self.assertNotIn("Описание из Telegram.", page)
+            self.assertNotIn("9900", page)
+            self.assertIn("Описание из кабинета.", page)
+            self.assertIn("4500", page)
+            self.assertIn("14:00", page)
+            gallery = BeautifulSoup(page, "html.parser").select_one(".hotel-media-section")
+            self.assertIn("Из CRM", gallery.get_text())
+            self.assertEqual([image["src"].split("/")[-1] for image in gallery.select("img")], ["photo-01.jpg"])
+            self.assertEqual(export.apply_snapshot(page, sample, slug), page)
+            other = render_detail_page("hotel", "other-hotel", "", "", parsed, media, "/hotels/other-hotel/")
+            self.assertIn("Описание из Telegram.", other)
+
+            current = (ROOT / "hotels" / slug / "index.html").read_text(encoding="utf-8")
+            preview = export.apply_snapshot(current, sample, slug)
+            self.assertIn("Самшит — демо CRM", preview)
+            self.assertIn("Описание из кабинета.", preview)
+            self.assertIn("14:00", preview)
+            self.assertIn("Отзывы гостей", preview)
+            self.assertEqual(export.apply_snapshot(preview, sample, slug), preview)
