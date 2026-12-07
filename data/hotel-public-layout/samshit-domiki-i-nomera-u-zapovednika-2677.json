@@ -1,0 +1,319 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Мангал, небольшой кухонный уголок",
+    "Место для курения": null,
+    "Минимум ночей": 7,
+    "Парковка": "Во дворе",
+    "Питание": "Да, собственное кафе",
+    "Правила проживания": null,
+    "С питомцами": "можно с маленькими собачками и кошечками",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Обзор домика",
+      "title": "Домик"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Номер"
+    },
+    {
+      "badge": "",
+      "title": ""
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️ДОМИКИ: \n \nТри отдельных домика, площадью 30 кв.м. Размещение до 4 человек.\nДве двуспальные кровати, шкаф, прикроватные тумбочки, стол, вешалка, зеркало. Сан узел с душем.\nОснащение: кондиционер, телевизор, спутниковое ТВ, интернет, мини-холодильник, фен. \n \n✔️НОМЕРА: \n \nТри стандартных номера на первом этаже площадью 24 кв.м. \nДве двуспальные кровати, шкаф, стулья, прикроватные тумбочки, стол, вешалка, зеркало. Санузел с душем.\nОснащение: сплит-система, Wi-Fi, телевизор, спутниковое ТВ, интернет, мини-холодильник, фен. \n \n✔️ТЕРРИТОРИЯ: \n \nНебольшая зеленая территория. \nСобственное кафе с приятными ценами и разнообразным меню на каждый день, крытая веранда со столиками.\nЗона отдыха. \nМангал.\nПарковка. \n\n🍳 В летнем сезоне 2027 года появится небольшой кухонный уголок для самостоятельного приготовления еды.",
+  "guest_highlights": "Небольшая зеленая территория.\nСобственное кафе с приятными ценами и разнообразным меню на каждый день, крытая веранда со столиками.\nМангал.",
+  "guest_nearby": "До галечного пляжа всего 2 минуты через густую самшитовую рощу. Воздух свежий, птицы поют. Пляж дикий, просторный, людей не много.\nМагазин в 5 минутах, до центра города 15-20 минут прогулочным шагом.",
+  "guest_summary": null,
+  "guest_title": "\"САМШИТ\" домики и номера у заповедника",
+  "hotel_id": "7c74d505-ef99-438e-92e8-1d5f99d0a771",
+  "media": [
+    {
+      "group": "Домик",
+      "id": "ed99006e-77a1-44b0-85c6-4b547ef0644b",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "1132026a-5a6f-4bfb-ac39-48462e23a6db",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "e0ace26f-ab34-4a04-a4cc-686b3aa72967",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "818ab57d-3001-46a8-994e-bc645310e7d2",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "eb4b0260-8c6d-4bce-b3c4-b4e0295b0b2e",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/b7edf96ca3e6be09630fc3ae9573aef79891b4f895a651ae2317ebd204116c03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "05ea5ff6-6478-414d-9a7b-d3c1a30c272d",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/997b954ddc3be8510f6d692abfbf2cf204e05c90a34957c594d3011adb175bc4.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "63a26734-be85-4295-b18f-694bb8e7c54a",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/6216722fe45654f809f1d60a3c9012aad210a5d8e721e0193ca07bd57f6d2dac.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер",
+      "id": "b5b93878-be32-4699-8c6d-63db301c7c02",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер",
+      "id": "d9d1abd2-a305-4258-b54d-bc4b799f74e5",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер",
+      "id": "b6f72e1b-1385-4ac1-bd95-6575c930ba66",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер",
+      "id": "2b198e63-fa3e-4faf-a86b-40bdf405cb4d",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/07f7fdcf62e1e35dd6cb6cebe5c22d9568aad05480d5468907e2c5aa0467399a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "a201bd34-b3e2-4c55-b987-179be3761554",
+      "key": "media/videos/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "f0c6f063-11c4-4e20-a8ee-e4d91a1216ec",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/bac926491f2c0d2a18efbd7e0683392c7924a48a26ba070ad7e3bd3a9ecf47be.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "5fc1c3c2-f439-4293-ab27-ded243fb274f",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-08.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "Домики:\n3000₽ - с декабря по май\nНомера:\n2500₽ - с декабря по май",
+        "mode": "text",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Домик"
+          },
+          {
+            "amount": "3000",
+            "extra": false,
+            "note": "",
+            "period": "с ноября по май"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Номер"
+          },
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "с октября по май"
+          }
+        ],
+        "title": "2026-2027 МЕЖСЕЗОНЬЕ"
+      },
+      {
+        "freeText": "",
+        "mode": "text",
+        "note": "",
+        "rows": [
+          {
+            "amount": "3000",
+            "extra": false,
+            "note": "",
+            "period": "с ноября по май"
+          },
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "с октября по май"
+          },
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          }
+        ],
+        "title": "РАННЕЕ БРОНИРОВАНИЕ 2027"
+      },
+      {
+        "freeText": "4500₽ - июнь \n7000₽ - июль\n6000₽ - август\n5000₽ - сентябрь \n3500₽ - октябрь ",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          }
+        ],
+        "title": "Домики:"
+      },
+      {
+        "freeText": "4000₽ - июнь \n6000₽ - июль\n5000₽ -  август\n4000₽ - сентябрь \n2500₽ - сентябрь ",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          }
+        ],
+        "title": "Номера:"
+      }
+    ]
+  },
+  "slug": "samshit-domiki-i-nomera-u-zapovednika-2677"
+}
