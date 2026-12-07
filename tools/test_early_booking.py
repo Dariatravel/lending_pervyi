@@ -26,6 +26,28 @@ class EarlyBookingTests(unittest.TestCase):
     def test_future_summer_only(self):
         self.assertEqual(self.year('Отель – РАННЕЕ БРОНИРОВАНИЕ 2027',['Май','8000₽ – номер']),2027)
 
+    def test_booking_condition_does_not_end_current_price_block(self):
+        from early_booking import current_prices_before_campaign
+        today = date(2026, 12, 7)
+        raw = ["(2026)", "Акция октябрь-май: при бронировании от 5 дней + 1 день в подарок",
+               "3000₽ – октябрь, ноябрь, декабрь до 25",
+               "Раннее бронирование 2027", "Декабрь", "2000₽ – номер"]
+        self.assertEqual(monthly_min_prices(current_prices_before_campaign(raw, today), today)[12], 3000)
+
+    def test_opening_winter_of_new_year_price_list(self):
+        from early_booking import current_prices_before_campaign
+        today = date(2026, 12, 7)
+        raw = ["(2027)", "С ноября по апрель, кроме новогодних праздников",
+               "При бронировании до 7 дней:", "3500₽ – номер",
+               "При бронировании от 7 суток + 1 день в подарок:", "2500₽ – номер",
+               "Проживание на месяц:", "35000₽ – номер", "Новый год",
+               "С 30 декабря по 10 января", "5000₽ – номер",
+               "Июнь", "7000₽ – номер", "С ноября по апрель", "1500₽ – номер"]
+        self.assertFalse(current_prices_before_campaign(raw, today))
+        current = current_prices_before_campaign(raw, today, winter_heading_is_end_year=True)
+        self.assertEqual(monthly_min_prices(current, today)[12], 3500)
+        self.assertFalse(current_prices_before_campaign(["(2027)", "Декабрь", "2500₽"], today))
+
     def test_current_month_before_future_block_is_retained(self):
         self.assertIsNone(self.year('Отель',['Ноябрь','5000₽ – номер','РАННЕЕ БРОНИРОВАНИЕ 2027','Июнь','6000₽ – номер']))
 

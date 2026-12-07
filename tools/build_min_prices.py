@@ -177,8 +177,11 @@ def monthly_min_prices(price_rows: list, today: date | None = None) -> dict[int,
             continue
         line_months = months_in(text)
         has_month_context = has_month_context or bool(line_months)
+        if re.search(r"^\s*(?:проживание\s+на\s+месяц|при\s+бронировании\s+от\s+\d+\s+(?:дн|сут|ноч))", text, re.I) and not has_money(text):
+            blocked_context = True
+            continue
         if re.search(r"сторонних\s+гостей|посещени[яе]\s+vip|(?:₽|руб\.?)\s*(?:в\s+|/\s*)час|"
-                     r"при\s+бронировании\s+от\s+\d+\s+(?:дн|сут|ноч)", text, re.I):
+                     r"бронировани[еи]\s+от\s+\d+\s+(?:дн|сут|ноч)", text, re.I):
             continue
         price = extract_price(text)
         if price is None:
@@ -234,7 +237,11 @@ def main() -> int:
             continue
         advertised = advertised_year(row, supplements.get(row["slug"], {}).get("section_html", ""), today, extract_price)
         if advertised:
-            raw = current_prices_before_campaign(raw, today)
+            # У «Виллы Любовь» первый зимний блок подписан годом окончания зимы.
+            raw = current_prices_before_campaign(
+                raw, today,
+                winter_heading_is_end_year=row["slug"] == "villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716",
+            )
         monthly = monthly_min_prices(raw, today)
         value = monthly.get(month)
         if value is None:

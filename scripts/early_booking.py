@@ -71,20 +71,37 @@ def advertised_year(row, supplemental, today, extract_price):
             return target
     return None
 
-def current_prices_before_campaign(prices, today):
+def current_prices_before_campaign(prices, today, *, winter_heading_is_end_year=False):
     """Для сезонной карточки сохраняем цену только в явно указанном текущем периоде."""
     current = []
     period = False
+    winter_end_year = None
     for item in prices:
         text = str(item.get("text", "") if isinstance(item, dict) else item)
         years = [int(y) for y in re.findall(r"\b20\d{2}\b", text)]
-        months = any(re.search(r"\b" + month, text, re.I) for month in MONTHS)
-        if re.search(r"бронировани|цены.{0,12}2027|сезон.{0,12}2027", text, re.I):
-            if today.year != 2027:
-                break
-        if years and today.year not in years:
+        months = sorted(
+            (match.start(), number)
+            for number, stem in enumerate(MONTHS, 1)
+            for match in re.finditer(r"\b" + stem, text, re.I)
+        )
+        if re.search(r"ранн?е[а-яё]*\s+бронировани|(?:цены|сезон|бронирование)\s*(?:на\s+)?2027\b", text, re.I) and today.year != 2027:
             break
+        if years and today.year not in years:
+            if (winter_heading_is_end_year and not current and years == [today.year + 1]
+                    and re.fullmatch(r"\s*\(?20\d{2}\)?\s*", text)):
+                # Начальный зимний блок прайса с подписью года окончания зимы.
+                winter_end_year = years[0]
+                continue
+            if marker_year(text, today.month) != today.year:
+                break
         if months:
+            if winter_end_year and not (
+                len(months) >= 2
+                and months[0][1] > months[-1][1]
+                and today.month >= months[0][1]
+                and re.search(r"\bпо\b", text, re.I)
+            ):
+                break
             period = True
         if period:
             current.append(item)
