@@ -58,6 +58,8 @@ class EarlyBookingTests(unittest.TestCase):
         self.assertEqual(monthly_min_prices(current_prices_before_campaign(raw, today), today)[12], 12000)
         self.assertIsNone(extract_price("20000₽/месяц – с октября по май"))
         self.assertEqual(extract_price("2500₽ – декабрь (долгосрочно – 30тыс/месяц)"), 2500)
+        raw = ["Декабрь", "3000₽", "2027 – зимний сезон", "Декабрь", "1500₽"]
+        self.assertEqual(monthly_min_prices(current_prices_before_campaign(raw, today), today)[12], 3000)
 
     def test_current_month_before_future_block_is_retained(self):
         self.assertIsNone(self.year('Отель',['Ноябрь','5000₽ – номер','РАННЕЕ БРОНИРОВАНИЕ 2027','Июнь','6000₽ – номер']))
