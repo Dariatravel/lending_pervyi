@@ -85,6 +85,12 @@ class GuestPageTest(unittest.TestCase):
             self.assertIn("Из CRM", gallery.get_text())
             self.assertEqual([image["src"].split("/")[-1] for image in gallery.select("img")], ["photo-01.jpg"])
             self.assertEqual(export.apply_snapshot(page, sample, slug), page)
+            partial = dict(sample, guest_title=None, guest_address=None, prices=None, media=[], groups=[])
+            restored = export.keep_last_published_fields(partial, sample)
+            self.assertEqual(restored, sample)
+            self.assertEqual(export.apply_snapshot(page, restored, slug), page)
+            export.snapshot_path(slug).write_text(json.dumps(restored))
+            self.assertEqual(render(), page)
             other = render_detail_page("hotel", "other-hotel", "", "", parsed, media, "/hotels/other-hotel/")
             self.assertIn("Описание из Telegram.", other)
 

@@ -475,6 +475,18 @@ def apply_snapshot(page, data, slug=SLUG):
     return page
 
 
+def keep_last_published_fields(current, previous):
+    """Пустые необязательные поля не затирают значения прежней публикации."""
+    result = dict(current)
+    for key in ("guest_title", "guest_address", "prices"):
+        if result[key] is None:
+            result[key] = previous[key]
+    if not result["media"]:
+        result["media"] = previous["media"]
+        result["groups"] = previous["groups"]
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
@@ -498,6 +510,9 @@ def main():
                 print("У «Самшита» пока нет разрешённой к публикации карточки")
                 return
             raise
+        if samshit and snapshot.is_file():
+            previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
+            data = keep_last_published_fields(data, previous)
     if "guest_summary" not in data:
         raise ValueError("Рабочая CRM ещё не отдаёт вторую версию публичного среза")
     html = apply_snapshot(page.read_text(encoding="utf-8"), data, slug)
