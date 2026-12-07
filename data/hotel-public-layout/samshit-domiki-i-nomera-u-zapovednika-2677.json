@@ -17,16 +17,16 @@
   },
   "groups": [
     {
+      "badge": "",
+      "title": ""
+    },
+    {
       "badge": "Обзор домика",
       "title": "Домик"
     },
     {
       "badge": "Обзор номера",
       "title": "Номер"
-    },
-    {
-      "badge": "",
-      "title": ""
     }
   ],
   "guest_address": null,
@@ -37,6 +37,24 @@
   "guest_title": "\"САМШИТ\" домики и номера у заповедника",
   "hotel_id": "7c74d505-ef99-438e-92e8-1d5f99d0a771",
   "media": [
+    {
+      "group": "",
+      "id": "a201bd34-b3e2-4c55-b987-179be3761554",
+      "key": "media/videos/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "f0c6f063-11c4-4e20-a8ee-e4d91a1216ec",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/bac926491f2c0d2a18efbd7e0683392c7924a48a26ba070ad7e3bd3a9ecf47be.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "5fc1c3c2-f439-4293-ab27-ded243fb274f",
+      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-08.jpg",
+      "kind": "photo"
+    },
     {
       "group": "Домик",
       "id": "ed99006e-77a1-44b0-85c6-4b547ef0644b",
@@ -101,24 +119,6 @@
       "group": "Номер",
       "id": "2b198e63-fa3e-4faf-a86b-40bdf405cb4d",
       "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/07f7fdcf62e1e35dd6cb6cebe5c22d9568aad05480d5468907e2c5aa0467399a.jpg",
-      "kind": "photo"
-    },
-    {
-      "group": "",
-      "id": "a201bd34-b3e2-4c55-b987-179be3761554",
-      "key": "media/videos/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/video-01.mp4",
-      "kind": "video"
-    },
-    {
-      "group": "",
-      "id": "f0c6f063-11c4-4e20-a8ee-e4d91a1216ec",
-      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/bac926491f2c0d2a18efbd7e0683392c7924a48a26ba070ad7e3bd3a9ecf47be.jpg",
-      "kind": "photo"
-    },
-    {
-      "group": "",
-      "id": "5fc1c3c2-f439-4293-ab27-ded243fb274f",
-      "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-08.jpg",
       "kind": "photo"
     }
   ],
