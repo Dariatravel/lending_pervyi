@@ -109,7 +109,7 @@ def months_in(text: str) -> set[int]:
 
 
 def extract_price(text: str) -> int | None:
-    if STOP_WORDS.search(text):
+    if STOP_WORDS.search(text) or re.match(r"^\s*\d[\d\s]*(?:₽|руб\.?|р\.)?\s*/\s*месяц", text, re.I):
         return None
     cleaned = text.replace(" ", " ")
     m = PRICE_WITH_CURRENCY.search(cleaned)

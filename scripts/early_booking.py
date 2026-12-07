@@ -78,7 +78,9 @@ def current_prices_before_campaign(prices, today, *, winter_heading_is_end_year=
     winter_end_year = None
     for item in prices:
         text = str(item.get("text", "") if isinstance(item, dict) else item)
-        years = [int(y) for y in re.findall(r"\b20\d{2}\b", text)]
+        years = [int(match[0]) for match in re.finditer(r"\b20\d{2}\b", text)
+                 if not re.match(r"\s*(?:₽|руб|р\.|/\s*сутки)", text[match.end():], re.I)
+                 and not (not text[:match.start()].strip() and re.match(r"\s*[-–—]", text[match.end():]))]
         months = sorted(
             (match.start(), number)
             for number, stem in enumerate(MONTHS, 1)
@@ -102,6 +104,8 @@ def current_prices_before_campaign(prices, today, *, winter_heading_is_end_year=
                 and re.search(r"\bпо\b", text, re.I)
             ):
                 break
+            period = True
+        elif not winter_end_year and re.search(r"круглый\s+год|любой\s+месяц|весь\s+год|всесезонн|в\s+любое\s+время", text, re.I):
             period = True
         if period:
             current.append(item)
