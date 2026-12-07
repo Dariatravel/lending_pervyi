@@ -1,4 +1,4 @@
-"""Обновить только публичные блоки Киры, сохраняя остальную готовую страницу."""
+"""Наложить опубликованные поля CRM на гостевую страницу Киры или Самшита."""
 import argparse
 import json
 import re
@@ -6,6 +6,7 @@ from collections import Counter
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 from uuid import UUID
@@ -19,6 +20,27 @@ SLUG = "kira-gostevoy-kompleks-2725"
 SNAPSHOT = ROOT / "data" / "hotel-public-layout" / (SLUG + ".json")
 PAGE = ROOT / "hotels" / SLUG / "index.html"
 API = "https://abhazbereg.online/api/public/kira-layout?version=2"
+SAMSHIT_HOTEL = "7c74d505-ef99-438e-92e8-1d5f99d0a771"
+SAMSHIT_SLUG = "samshit-domiki-i-nomera-u-zapovednika-2677"
+SAMSHIT_API = "https://abhazbereg.online/api/public/samshit-layout"
+
+
+def snapshot_path(slug):
+    return SNAPSHOT if slug == SLUG else SNAPSHOT.with_name(slug + ".json")
+
+
+def samshit_has_snapshot(slug):
+    return slug == SAMSHIT_SLUG and snapshot_path(slug).is_file()
+
+
+def overlay_saved(page, slug):
+    if slug not in (SLUG, SAMSHIT_SLUG):
+        return page
+    path = snapshot_path(slug)
+    if not path.is_file():
+        return page
+    return apply_snapshot(page, json.loads(path.read_text(encoding="utf-8")), slug)
+
 
 # Десять визуально сверенных кадров. Порядок CRM может меняться, привязка по UUID постоянна.
 ORIGINAL_MEDIA = dict(zip((
@@ -41,10 +63,11 @@ def strings(row, keys):
         raise ValueError("Гостевая строка имеет неверный тип")
 
 
-def validate(data):
+def validate(data, slug=SLUG):
+    hotel = {SLUG: HOTEL, SAMSHIT_SLUG: SAMSHIT_HOTEL}[slug]
     extra = ("guest_summary", "guest_highlights") if "guest_summary" in data else ()
     schema(data, ("hotel_id", "slug", "guest_title", "guest_address", "guest_description", "guest_nearby", "conditions", "media", "groups", "prices", *extra))
-    if data["hotel_id"] != HOTEL or data["slug"] != SLUG:
+    if data["hotel_id"] != hotel or data["slug"] != slug:
         raise ValueError("Неверная привязка карточки")
     for key in ("guest_title", "guest_address", "guest_description", "guest_nearby", *extra):
         if data[key] is not None and not isinstance(data[key], str):
@@ -61,8 +84,8 @@ def validate(data):
     for row in data["media"]:
         strings(row, ("id", "key", "kind", "group"))
         UUID(row["id"])
-        own_bank = bool(extra and re.fullmatch(f"media/photobank/{HOTEL}/" + ("large" if row["kind"] == "photo" else "video") + r"/[\w-]+\.[A-Za-z0-9]+", row["key"]))
-        if row["kind"] not in ("photo", "video") or not (own_bank or re.fullmatch("media/(?:videos/)?hotels/" + SLUG + r"/[\w.-]+", row["key"])):
+        own_bank = bool(extra and re.fullmatch(f"media/photobank/{hotel}/" + ("large" if row["kind"] == "photo" else "video") + r"/[\w-]+\.[A-Za-z0-9]+", row["key"]))
+        if row["kind"] not in ("photo", "video") or not (own_bank or re.fullmatch("media/(?:videos/)?hotels/" + re.escape(slug) + r"/[\w.-]+", row["key"])):
             raise ValueError("Недопустимый ключ медиа")
     if len({m["id"] for m in data["media"]}) != len(data["media"]):
         raise ValueError("Повтор файла")
@@ -149,7 +172,8 @@ def crm_gallery(frame, data):
             url = escape("https://storage.yandexcloud.net/abhazbereg-media/" + key, quote=True)
             attrs = f'data-crm-media-id="{escape(record["id"], quote=True)}"'
             if record["kind"] == "photo":
-                item = f'<img {attrs} src="{url}" alt="Фото гостевого комплекса Кира" loading="lazy"/>'
+                title = "Самшит" if data["slug"] == SAMSHIT_SLUG else "Кира"
+                item = f'<img {attrs} src="{url}" alt="Фото гостевого комплекса {title}" loading="lazy"/>'
             else:
                 item = f'<video {attrs} class="local-video" controls="" playsinline="" preload="metadata"><source src="{url}"/></video>'
             item = str(BeautifulSoup(item, "html.parser"))
@@ -157,8 +181,9 @@ def crm_gallery(frame, data):
     sections = []
     for title, items in groups.items():
         if items:
-            heading = "Номер" if title == "Номер, цена за троих" else title
-            badge = badges.get(title, "").strip() or ("Обзор номера" if heading == "Номер" else "")
+            kira = data["slug"] == SLUG
+            heading = "Номер" if kira and title == "Номер, цена за троих" else title
+            badge = badges.get(title, "").strip() or ("Обзор номера" if kira and heading == "Номер" else "")
             sections.append(media_group(heading, badge, "".join(items)))
     return '<div class="media-group-frame">' + "".join(sections) + "</div>"
 
@@ -275,18 +300,23 @@ def render_prices(doc):
     return '<section id="prices" class="section hotel-price-section hotel-site-concept__detail-section"><article class="card price-card">' + "".join(lines) + '</article></section>'
 
 
-def apply_snapshot(page, data):
-    validate(data)
+def apply_snapshot(page, data, slug=SLUG):
+    validate(data, slug)
+    samshit = slug == SAMSHIT_SLUG
     soup = BeautifulSoup(page, "html.parser")
-    frame = soup.select_one(".hotel-media-section .media-group-frame")
+    gallery_selector = ".media-group-frame, .media-grid" if samshit else ".media-group-frame"
+    gallery_section = soup.select_one(".hotel-media-section")
+    frame = gallery_section.select_one(gallery_selector) if gallery_section else None
     if not frame:
-        raise ValueError("Нет галереи рабочей Киры")
+        raise ValueError("Нет галереи гостевой страницы")
     # Старый обновитель каталога иногда оставлял незакрытый div галереи.
     # Граница article остаётся надёжной и не захватывает описание под фото.
     owner = frame.find_parent("article")
     if not owner or not owner.h2:
         raise ValueError("Галерея без заголовка")
-    replacements = [(owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>')]
+    replacements = []
+    if not samshit or data["media"]:
+        replacements.append((owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>'))
     def condition_value(label):
         value = str(data["conditions"][label]).strip()
         if label in ("Заезд с", "Выезд до") and re.fullmatch(r"(?:[01]?\d|2[0-3])", value):
@@ -295,16 +325,24 @@ def apply_snapshot(page, data):
     facts = "".join("<div><dt>" + escape(label) + ":</dt> <dd>" + escape(condition_value(label)) + "</dd></div>"
                     for label in (*PUBLIC_CONDITIONS, "Уборка") if data["conditions"].get(label) not in (None, ""))
     conditions = soup.select_one(".guest-conditions")
-    if not conditions:
+    conditions_html = ('<section class="section card guest-conditions"' + ('' if facts else ' hidden') +
+                       '><h2>Условия проживания</h2><dl class="study-facts">' + facts + '</dl></section>')
+    prices = soup.select_one("#prices")
+    if conditions:
+        replacements.append((conditions, conditions_html))
+    elif not samshit:
         raise ValueError("Нет блока условий")
-    replacements.append((conditions, '<section class="section card guest-conditions"' + ('' if facts else ' hidden') +
-                         '><h2>Условия проживания</h2><dl class="study-facts">' + facts + '</dl></section>'))
+    elif not prices:
+        raise ValueError("Нет блока цен для размещения условий")
+
     if data["prices"] is not None:
-        prices = soup.select_one("#prices")
+        prices_html = render_prices(data["prices"])
         if prices:
-            replacements.append((prices, render_prices(data["prices"])))
+            replacements.append((prices, prices_html + (conditions_html if not conditions else "")))
         else:
-            replacements[-1] = (conditions, render_prices(data["prices"]) + replacements[-1][1])
+            replacements[-1] = (conditions, prices_html + conditions_html)
+    elif not conditions:
+        replacements.append((prices, str(prices) + conditions_html))
     if data["guest_title"]:
         title = soup.select_one("h1")
         if not title:
@@ -348,7 +386,24 @@ def apply_snapshot(page, data):
             offset = line_offsets[target.sourceline - 1] + target.sourcepos
             offset = page.index(">", offset) + 1
             patches.append((offset, offset, html))
-    for key, label in (("guest_description", "Об объекте"), ("guest_nearby", "✔️ Рядом")):
+    if samshit:
+        sections = [section for section in frame_section.parent.select(":scope > section")
+                    if section is not frame_section and section.select_one(".paragraph-blocks")
+                    and not section.select_one("[data-static-important]")]
+        guest_text = render_description(data["guest_description"] or "", data["guest_nearby"])
+        nearby = "".join("<p>" + guest_inline(line) + "</p>"
+                         for line in (data["guest_nearby"] or "").splitlines() if line.strip())
+        if nearby:
+            guest_text += ('<section class="section hotel-site-concept__detail-section"><article class="card">'
+                           '<h2>✔️ Рядом</h2><div class="paragraph-blocks">' + nearby + "</div></article></section>")
+        if sections:
+            replacements.extend((section, guest_text if index == 0 else "") for index, section in enumerate(sections))
+        elif guest_text:
+            start = line_offsets[frame_section.sourceline - 1] + frame_section.sourcepos
+            offset = start + TagEnd(page[start:], frame_section.name).end
+            patches.append((offset, offset, guest_text))
+    legacy_details = () if samshit else (("guest_description", "Об объекте"), ("guest_nearby", "✔️ Рядом"))
+    for key, label in legacy_details:
         value = data[key]
         if key == "guest_nearby" and "guest_summary" in data and value is None:
             value = ""
@@ -403,7 +458,7 @@ def apply_snapshot(page, data):
                         '><strong>Важно для гостя:</strong><ul>' + items + '</ul></article>')
     details = final.select(".hotel-site-concept__detail-main > section:has(.paragraph-blocks)")
     important = next((section for section in details if section.select_one("[data-static-important]")), None)
-    if important and important is not details[-1]:
+    if not samshit and important and important is not details[-1]:
         first, last = bounds(important)
         _, destination = bounds(details[-1])
         indent = page[page.rfind("\n", 0, first) + 1:first]
@@ -412,30 +467,60 @@ def apply_snapshot(page, data):
     if summary:
         # The summary precedes the detail columns.
         page = page[:start] + summary_html + page[end:]
-    page = page.replace('<main class="hotel-site-concept">', '<main class="hotel-site-concept" data-kira-guest>')
-    page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
-                  'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
+    marker = "data-samshit-guest" if samshit else "data-kira-guest"
+    page = page.replace('<main class="hotel-site-concept">', f'<main class="hotel-site-concept" {marker}>')
+    if not samshit:
+        page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
+                      'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
     return page
+
+
+def keep_last_published_fields(current, previous):
+    """Пустые необязательные поля не затирают значения прежней публикации."""
+    result = dict(current)
+    for key in ("guest_title", "guest_address", "prices"):
+        if result[key] is None:
+            result[key] = previous[key]
+    if not result["media"]:
+        result["media"] = previous["media"]
+        result["groups"] = previous["groups"]
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--saved", action="store_true", help="Использовать уже проверенный снимок из текущего коммита")
+    parser.add_argument("--hotel", choices=("kira", "samshit"), default="kira")
     args = parser.parse_args()
+    samshit = args.hotel == "samshit"
+    slug = SAMSHIT_SLUG if samshit else SLUG
+    page = ROOT / "hotels" / slug / "index.html" if samshit else PAGE
+    snapshot = snapshot_path(slug)
     if args.saved:
-        data = validate(json.loads(SNAPSHOT.read_text()))
+        if samshit and not snapshot.is_file():
+            return
+        data = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
     else:
-        with urlopen(API, timeout=20) as result:
-            data = validate(json.loads(result.read(2_000_000)))
+        try:
+            with urlopen(SAMSHIT_API if samshit else API, timeout=20) as result:
+                data = validate(json.loads(result.read(2_000_000)), slug)
+        except HTTPError as error:
+            if samshit and error.code == 404:
+                print("У «Самшита» пока нет разрешённой к публикации карточки")
+                return
+            raise
+        if samshit and snapshot.is_file():
+            previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
+            data = keep_last_published_fields(data, previous)
     if "guest_summary" not in data:
         raise ValueError("Рабочая CRM ещё не отдаёт вторую версию публичного среза")
-    html = apply_snapshot(PAGE.read_text(), data)
+    html = apply_snapshot(page.read_text(encoding="utf-8"), data, slug)
     if args.apply:
         if not args.saved:
-            SNAPSHOT.parent.mkdir(exist_ok=True)
-            SNAPSHOT.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
-        PAGE.write_text(html)
+            snapshot.parent.mkdir(exist_ok=True)
+            snapshot.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        page.write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":

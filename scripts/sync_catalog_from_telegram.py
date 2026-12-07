@@ -57,6 +57,7 @@ from responsive_images import responsive_img_html, responsive_preload_link  # no
 from yandex_storage import upload_file as upload_to_yandex  # noqa: E402
 from telegram_runtime import connected_telegram_client, run_async_entrypoint  # noqa: E402
 from promo_title import strip_promo_tail  # noqa: E402
+from kira_public_export import overlay_saved, samshit_has_snapshot  # noqa: E402
 from public_guest_layout import guest_conditions, media_group  # noqa: E402
 from supplemental_store import apply_to_page_html as supplemental_apply_to_page  # noqa: E402
 from virtual_tour_store import apply_tour_to_page  # noqa: E402
@@ -1378,10 +1379,8 @@ def render_detail_page(source_kind: str, slug: str, telegram_url: str, date_text
     <a aria-label="Наверх" class="back-to-top" href="#top"><span aria-hidden="true" class="back-to-top__icon">↑</span></a>
   </body>
 </html>'''
-    if source_kind == 'hotel' and slug == 'kira-gostevoy-kompleks-2725':
-        from kira_public_export import SNAPSHOT, apply_snapshot
-        if SNAPSHOT.is_file():
-            page = apply_snapshot(page, json.loads(SNAPSHOT.read_text(encoding='utf-8')))
+    if source_kind == 'hotel':
+        page = overlay_saved(page, slug)
     return page
 
 
@@ -1889,6 +1888,9 @@ async def materialize_object(client: TelegramClient, supa: SupabaseClient | None
         duplicate_row = None
     else:
         duplicate_row = find_active_duplicate_by_title(source_kind, title)
+        if source_kind == 'hotel' and duplicate_row is not None and samshit_has_snapshot(duplicate_row['slug']):
+            return {'id': 0, 'slug': duplicate_row['slug'], 'title': title,
+                    'source_id': canonical.id, 'hidden': True}
         if duplicate_row is not None and int(duplicate_row.get('source_message_id') or 0) >= canonical.id:
             # Пост старее уже опубликованного объекта с тем же названием
             # (остаток перевыкладки) — копию не создаём.
@@ -2231,7 +2233,7 @@ async def main() -> None:
             hotel_title = obj['parsed'].get('title') or ''
             if is_blocked_hotel_title(hotel_title):
                 matched_blocked = hotel_exact_by_source.get(obj['canonical'].id)
-                if matched_blocked is not None:
+                if matched_blocked is not None and not samshit_has_snapshot(matched_blocked['slug']):
                     cleanup_removed_listing('hotel', matched_blocked, supa)
                 continue
             matched_row = hotel_exact_by_source.get(obj['canonical'].id)
@@ -2296,7 +2298,9 @@ async def main() -> None:
         deleted_hotels_count = 0
         if run_hotels and not TARGET_SYNC_MODE:
             for row in existing_hotels:
-                if row['id'] not in processed_hotel_rows and row['id'] not in failed_hotel_existing_rows:
+                if (row['id'] not in processed_hotel_rows
+                        and row['id'] not in failed_hotel_existing_rows
+                        and not samshit_has_snapshot(row['slug'])):
                     cleanup_removed_listing('hotel', row, supa)
                     deleted_hotels_count += 1
 
