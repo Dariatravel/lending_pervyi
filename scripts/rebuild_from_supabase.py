@@ -600,6 +600,10 @@ def update_hotel_page(row: dict[str, Any]) -> None:
     path = resolve_site_page_path(row)
     if not path:
         return
+    from kira_public_export import has_crm_snapshot, overlay_saved
+    if has_crm_snapshot(row["slug"]):
+        path.write_text(overlay_saved(path.read_text(encoding="utf-8"), row["slug"]), encoding="utf-8")
+        return
     details = row.get("details") or {}
 
     # Без рекламного хвоста: заголовок уходит и в <title>/og:title/H1/JSON-LD.
@@ -643,9 +647,7 @@ def update_hotel_page(row: dict[str, Any]) -> None:
         )
 
     gallery_html = render_media_grid(row, title)
-    from kira_public_export import SLUG as crm_slug, SNAPSHOT, apply_snapshot
-    crm_gallery = row["slug"] == crm_slug and SNAPSHOT.is_file()
-    if gallery_html and not crm_gallery:
+    if gallery_html:
         text = re.sub(
             r'(<div class="media-grid">)(.*?)(\s*</div>\s*</article>)',
             r"\1\n" + gallery_html + r"\3",
@@ -671,8 +673,6 @@ def update_hotel_page(row: dict[str, Any]) -> None:
     if row["slug"] == 'gega-otel-s-basseynom-i-zavtrakami-5510' or row["slug"] in TRAVELLINE_SLUGS:
         text = supplemental_apply_to_page(text, row["slug"])
     text = apply_tour_to_page(text, row["slug"], cover_url)
-    if crm_gallery:
-        text = apply_snapshot(text, json.loads(SNAPSHOT.read_text(encoding="utf-8")))
     path.write_text(text, encoding="utf-8")
 
 

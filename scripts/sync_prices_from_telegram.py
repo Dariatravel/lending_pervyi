@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+from kira_public_export import has_crm_snapshot
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -105,6 +106,7 @@ async def sync_prices(dry_run: bool = False, kv_only: bool = False, sync_all: bo
             and r.message_id > 0
             and r.channel in {"abhazbooking", "abhkvartira"}
         ]
+    to_fix = [row for row in to_fix if not has_crm_snapshot(row.slug)]
     if kv_only:
         to_fix = [r for r in to_fix if r.kind == "kvartira"]
 

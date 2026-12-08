@@ -12,6 +12,7 @@ import subprocess
 import sys
 import unicodedata
 from dataclasses import dataclass, field
+from kira_public_export import has_crm_snapshot
 from pathlib import Path
 from typing import Any
 
@@ -746,6 +747,7 @@ async def run(args: argparse.Namespace) -> int:
         targets = load_targets_from_snapshot(only_slugs=only_slugs, limit=args.limit)
     else:
         targets = load_targets(limit=args.limit, only_slugs=only_slugs)
+    targets = [target for target in targets if not has_crm_snapshot(target.slug)]
     if not targets:
         print("No targets found.")
         return 0 if auto_mode else 1

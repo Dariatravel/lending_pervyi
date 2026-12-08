@@ -29,8 +29,8 @@ def snapshot_path(slug):
     return SNAPSHOT if slug == SLUG else SNAPSHOT.with_name(slug + ".json")
 
 
-def samshit_has_snapshot(slug):
-    return slug == SAMSHIT_SLUG and snapshot_path(slug).is_file()
+def has_crm_snapshot(slug):
+    return slug in (SLUG, SAMSHIT_SLUG) and snapshot_path(slug).is_file()
 
 
 def overlay_saved(page, slug):
@@ -40,16 +40,6 @@ def overlay_saved(page, slug):
     if not path.is_file():
         return page
     return apply_snapshot(page, json.loads(path.read_text(encoding="utf-8")), slug)
-
-
-# Десять визуально сверенных кадров. Порядок CRM может меняться, привязка по UUID постоянна.
-ORIGINAL_MEDIA = dict(zip((
-    "20d2024d-4898-4ca2-9ea8-c18b1335657f", "93df7c61-3c78-44ad-8291-1da4d830ac6e",
-    "2e98bd2f-82b2-4097-94d0-0f64bf5d0c65", "0d935292-9ba2-4548-a465-f6172e02265a",
-    "8d022b8f-6064-4ded-ad1e-b8023a0b7e45", "313973f3-2e7d-4a8d-b625-d7509d82a58c",
-    "7800321a-afd4-4170-b0ec-0033fb5be6b0", "34eb0bda-5cfe-49b2-9743-2b7b29126fcd",
-    "e668c107-68ef-4aed-8ec2-858cdfaaeef0", "979619e9-dbc8-4c4b-8dfa-fd84148e4505",
-), [f"media/hotels/{SLUG}/photo-{i:02}.jpg" for i in range(1,10)] + [f"media/videos/hotels/{SLUG}/video-01.mp4"]))
 
 
 def schema(value, keys):
@@ -163,7 +153,7 @@ def crm_gallery(frame, data):
         groups = {"": [], **groups}
     badges = {g["title"]: g["badge"] for g in data["groups"]}
     for record in data["media"]:
-        key = ORIGINAL_MEDIA.get(record["id"], record["key"])
+        key = record["key"]
         original = existing.get(key)
         if original is not None:
             original["data-crm-media-id"] = record["id"]
@@ -317,6 +307,28 @@ def apply_snapshot(page, data, slug=SLUG):
     replacements = []
     if not samshit or data["media"]:
         replacements.append((owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>'))
+    preview = soup.select_one(".hotel-card__gallery")
+    if preview and "guest_summary" in data:
+        photos = [row for row in data["media"] if row["kind"] == "photo"][:4]
+        main_photo = preview.select_one(".hotel-card__main-photo")
+        thumbs = preview.select_one(".hotel-card__thumbs")
+        if main_photo is not None and thumbs is not None:
+            for image in main_photo.select("picture, img"):
+                image.decompose()
+            for child in list(main_photo.children):
+                if child.name is None and not child.strip():
+                    child.extract()
+            thumbs.clear()
+            for index, row in enumerate(photos):
+                image = soup.new_tag("img", src="https://storage.yandexcloud.net/abhazbereg-media/" + row["key"],
+                                     alt=f"{data['guest_title'] or 'Фото объекта'} · фото {index + 1}")
+                if index == 0:
+                    image["fetchpriority"] = "high"
+                    main_photo.insert(0, image)
+                else:
+                    image["loading"] = "lazy"
+                    thumbs.append(image)
+            replacements.append((preview, str(preview)))
     def condition_value(label):
         value = str(data["conditions"][label]).strip()
         if label in ("Заезд с", "Выезд до") and re.fullmatch(r"(?:[01]?\d|2[0-3])", value):
