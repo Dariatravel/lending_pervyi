@@ -29,8 +29,23 @@ from supplemental_store import save_section as save_supplemental_section  # noqa
 from supplemental_store import remove_section as remove_supplemental_section  # noqa: E402
 
 AUDIT_PATH = ROOT / "output" / "telegram_supplemental_comments_audit.json"
-EMPTY_RESPONSE = "empty Telegram response; preserving saved section"
 REPORT_PATH = ROOT / "output" / "telegram_supplemental_apply_report.txt"
+RETRY_PATH = ROOT / "output" / "telegram-comment-retry.json"
+EMPTY_RESPONSE = "empty Telegram response; preserving saved section"
+
+
+def load_retries() -> set[str]:
+    if not RETRY_PATH.exists():
+        return set()
+    slugs = json.loads(RETRY_PATH.read_text(encoding="utf-8"))
+    if not isinstance(slugs, list) or not all(isinstance(slug, str) and slug for slug in slugs):
+        raise ValueError("Invalid Telegram comment retry queue")
+    return set(slugs)
+
+
+def save_retries(slugs: set[str]) -> None:
+    RETRY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RETRY_PATH.write_text(json.dumps(sorted(slugs), ensure_ascii=False) + "\n", encoding="utf-8")
 
 # Ручной чёрный список: медиа, которое НЕЛЬЗЯ переносить на страницу, хотя
 # подпись у него нормальная. Появился 06.09.2026: в комментариях «АМОР домики»
@@ -739,9 +754,11 @@ async def run(args: argparse.Namespace) -> int:
     load_env_files()
     only_slugs = {part.strip() for part in args.slug.split(",") if part.strip()} if args.slug else None
     auto_mode = bool(args.from_watch_targets or args.scan)
+    defer_empty = args.defer_empty_replies
+    retries = load_retries() if defer_empty else set()
     if args.from_watch_targets:
-        watch_slugs = resolve_slugs_from_watch_targets()
-        only_slugs = (only_slugs | watch_slugs) if only_slugs else watch_slugs
+        watch_slugs = set() if args.retry_only else resolve_slugs_from_watch_targets()
+        only_slugs = (only_slugs or set()) | watch_slugs | retries
         if not only_slugs:
             print("Watch-цели пусты — переносить нечего.")
             return 0
@@ -751,6 +768,8 @@ async def run(args: argparse.Namespace) -> int:
         targets = load_targets(limit=args.limit, only_slugs=only_slugs)
     targets = [target for target in targets if not has_crm_snapshot(target.slug)]
     if not targets:
+        if defer_empty:
+            save_retries(set())  # Всех целей уже нет в активном каталоге.
         print("No targets found.")
         return 0 if auto_mode else 1
 
@@ -759,6 +778,7 @@ async def run(args: argparse.Namespace) -> int:
     session = os.getenv("TG_SESSION", str(ROOT / "tg_session"))
 
     results: list[str] = []
+    deferred: set[str] = set()
     ok = 0
     async with connected_telegram_client(session, api_id, api_hash, receive_updates=False) as client:
         if not await client.is_user_authorized():
@@ -774,6 +794,10 @@ async def run(args: argparse.Namespace) -> int:
                 skip_markers = ("already exists", "no captioned media", "missing page")
                 skipped = message == EMPTY_RESPONSE or any(m in message for m in skip_markers)
                 status = 'OK' if success else ('SKIP' if skipped else 'ERR')
+                if not success and defer_empty and message == EMPTY_RESPONSE:
+                    status = "RETRY"
+                    deferred.add(target.slug)
+                    print(f"::warning title=Повтор чтения комментариев::{target.slug}: {EMPTY_RESPONSE}", flush=True)
                 line = f"[{status}] {target.slug}: {message}"
                 results.append(line)
                 print(f"{index}/{len(targets)} {line}", flush=True)
@@ -804,6 +828,8 @@ async def run(args: argparse.Namespace) -> int:
     print(report)
     errors = sum(1 for line in results if line.startswith("[ERR]"))
     if auto_mode:
+        if defer_empty and not errors:
+            save_retries(deferred)
         return 1 if errors else 0
     return 0 if ok else 1
 
@@ -821,10 +847,16 @@ def main() -> int:
         action="store_true",
         help="Slug'и из output/telegram-watch-changed-targets.json (для CI после синка).",
     )
+    parser.add_argument("--defer-empty-replies", action="store_true", help="Keep saved media and retry empty replies later.")
+    parser.add_argument("--retry-only", action="store_true", help="Read only the saved comment retry queue.")
     parser.add_argument("--force", action="store_true", help="Replace existing supplemental section.")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--slug", default="", help="Comma-separated slugs")
     args = parser.parse_args()
+    if args.defer_empty_replies and (not args.from_watch_targets or args.dry_run or args.limit or args.slug):
+        parser.error("--defer-empty-replies requires --from-watch-targets without --dry-run, --limit or --slug")
+    if args.retry_only and not args.defer_empty_replies:
+        parser.error("--retry-only requires --defer-empty-replies")
     if args.limit:
         args.limit = args.limit
     else:

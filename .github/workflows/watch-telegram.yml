@@ -120,6 +120,23 @@ jobs:
           restore-keys: |
             telegram-watch-state-
 
+      - name: Восстановить очередь комментариев
+        if: steps.gate.outputs.enabled == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: output/telegram-comment-retry.json
+          key: telegram-comment-retry-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            telegram-comment-retry-
+
+      - name: Добавить ранее отложенные комментарии при первом запуске
+        if: steps.gate.outputs.enabled == 'true' && env.SYNC_ENABLED == 'true'
+        run: |
+          if [ ! -f output/telegram-comment-retry.json ]; then
+            mkdir -p output
+            printf '%s\n' '["biosfera-domiki-u-kyndygskogo-istochnika-5197","grin-haus-domiki-3104"]' > output/telegram-comment-retry.json
+          fi
+
       - name: Проверить каналы (watch-telegram)
         id: watch
         if: steps.gate.outputs.enabled == 'true'
@@ -214,14 +231,26 @@ jobs:
           echo "done=true" >> "$GITHUB_OUTPUT"
 
       - name: Перенести медиа с подписями из комментариев
-        if: steps.sync.outputs.done == 'true'
+        id: comments
+        if: steps.gate.outputs.enabled == 'true' && env.SYNC_ENABLED == 'true'
         env:
           EXTRA_HOTEL_IDS: ${{ inputs.force_hotel_ids }}
           EXTRA_KV_TOPICS: ${{ inputs.force_kv_topics }}
-        run: python scripts/apply_telegram_supplemental_comments.py --from-watch-targets --force
+          SITE_SYNC_DONE: ${{ steps.sync.outputs.done }}
+        run: |
+          ARGS=()
+          if [ "$SITE_SYNC_DONE" != "true" ]; then
+            if [ ! -f output/telegram-comment-retry.json ] || grep -qxF '[]' output/telegram-comment-retry.json; then
+              exit 0
+            fi
+            ARGS+=(--retry-only)
+          fi
+          set -o pipefail
+          python scripts/apply_telegram_supplemental_comments.py --from-watch-targets --defer-empty-replies --force "${ARGS[@]}" 2>&1 | tee /tmp/comments.log
+          echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Обновить цены и плашки по изменённым постам и комментариям
-        if: steps.sync.outputs.done == 'true'
+        if: steps.comments.outputs.ready == 'true'
         run: |
           python tools/build_min_prices.py
           python scripts/rebuild_from_catalog_snapshot.py
@@ -229,7 +258,7 @@ jobs:
           python tools/reorder_home_grid.py
 
       - name: Контрольные аудиты после синка
-        if: steps.sync.outputs.done == 'true'
+        if: steps.comments.outputs.ready == 'true'
         run: |
           python tools/audit_supabase_prod_deps.py
           python tools/validate_catalog_snapshot.py
@@ -238,7 +267,7 @@ jobs:
       # Новые объекты из постов-подборок только что появились в каталоге —
       # пересопоставляем сохранённые ссылки постов и пересобираем подборки.
       - name: Подборки из постов — после синка
-        if: steps.sync.outputs.done == 'true'
+        if: steps.comments.outputs.ready == 'true'
         continue-on-error: true
         run: |
           python tools/sync_telegram_collections.py --offline
@@ -251,7 +280,7 @@ jobs:
       # ссылок не было). Уже выданные ссылки не меняются. Сбой генератора не
       # должен останавливать публикацию синка — он виден предупреждением.
       - name: Короткие ссылки для новых объектов
-        if: steps.sync.outputs.done == 'true'
+        if: steps.comments.outputs.ready == 'true'
         run: |
           python tools/build_short_links.py \
             || echo "::warning title=Короткие ссылки::build_short_links.py завершился с ошибкой — проверьте лог шага"
@@ -261,13 +290,13 @@ jobs:
       # предлагал снятую «АФИНУ» и не знал новых объектов. Ошибка здесь не
       # должна останавливать публикацию самого сайта.
       - name: Обновить каталог для ИИ
-        if: steps.sync.outputs.done == 'true'
+        if: steps.comments.outputs.ready == 'true'
         continue-on-error: true
         run: python tools/build_ai_search_assets.py --catalog-only
 
       - name: Опубликовать изменения
         id: publish
-        if: steps.sync.outputs.done == 'true'
+        if: steps.comments.outputs.ready == 'true'
         run: |
           git config user.name "abhazbereg-autosync"
           git config user.email "209351708+Dariatravel@users.noreply.github.com"
@@ -317,6 +346,14 @@ jobs:
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "files=$FILES" >> "$GITHUB_OUTPUT"
 
+      # Храним очередь отдельно: версия существующего кеша watch-state не меняется.
+      - name: Сохранить очередь комментариев после публикации
+        if: steps.comments.outputs.ready == 'true' && steps.publish.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: output/telegram-comment-retry.json
+          key: telegram-comment-retry-${{ github.run_id }}-${{ github.run_attempt }}
+
       # Успех включает проверенный случай без содержательных изменений.
       - name: Принять опубликованные изменения в watch-state
         if: steps.publish.outcome == 'success'
@@ -331,7 +368,7 @@ jobs:
       # Состав подборок из постов поменялся, а синка объектов не было (все
       # объекты уже на сайте) — пересобираем подборки и публикуем отдельно.
       - name: Опубликовать подборки из постов
-        if: steps.gate.outputs.enabled == 'true' && steps.collections.outputs.changed == 'true' && steps.sync.outputs.done != 'true'
+        if: steps.gate.outputs.enabled == 'true' && steps.collections.outputs.changed == 'true' && steps.comments.outputs.ready != 'true'
         run: |
           python scripts/build_podborki_from_filters.py
           python tools/build_short_links.py || true
@@ -360,7 +397,7 @@ jobs:
       # Карта могла измениться и без изменений в Telegram — тогда общий
       # publish не выполнялся и точки публикуем отдельным коммитом.
       - name: Опубликовать обновление карты
-        if: steps.gate.outputs.enabled == 'true' && steps.sync.outputs.done != 'true'
+        if: steps.gate.outputs.enabled == 'true' && steps.comments.outputs.ready != 'true'
         run: |
           if git diff --quiet -I '"generated_at"' -- data/objects-map-points.json; then
             echo "Точки карты не изменились (или только метка времени) — публиковать нечего."
@@ -478,6 +515,7 @@ jobs:
           TG_REPORT_CHAT_ID: ${{ secrets.TG_REPORT_CHAT_ID }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           WATCH_OUTCOME: ${{ steps.watch.outcome }}
+          COMMENTS_OUTCOME: ${{ steps.comments.outcome }}
         run: |
           if [ -z "$TG_BOT_TOKEN" ] || [ -z "$TG_REPORT_CHAT_ID" ]; then
             echo "TG_BOT_TOKEN/TG_REPORT_CHAT_ID не заданы — уведомление о сбое пропущено."
@@ -492,12 +530,16 @@ jobs:
             HEAD="⛔️ Автосинк не работает: проверка каналов Telegram падает."
             HINT="Новые посты из каналов НЕ попадают на сайт. Чаще всего причина — Telegram-сессия разлогинилась, тогда нужно перевыпустить TG_STRING_SESSION (tools/make_tg_string_session.py на Mac)."
             LOG=/tmp/watch.log
+          elif [ "$COMMENTS_OUTCOME" = "failure" ]; then
+            HEAD="⛔️ Автосинк не опубликован: ошибка при переносе медиа из комментариев."
+            HINT="Каналы прочитаны. Подробности в журнале импорта комментариев."
+            LOG=/tmp/comments.log
           else
             HEAD="⛔️ Автосинк не работает: каналы прочитаны, но сборка страниц падает."
             HINT="Telegram-сессия в порядке — перевыпускать её не нужно. Новые посты НЕ попадают на сайт из-за ошибки в коде или данных: нужна починка."
             LOG=/tmp/sync.log
           fi
-          WHY=$(grep -E "Техническая проблема|Traceback|Error|Ошибка|failed" "$LOG" 2>/dev/null | tail -n 4 | head -c 700)
+          WHY=$(grep -E "Техническая проблема|Traceback|Error|Ошибка|failed|\[ERR\]" "$LOG" 2>/dev/null | tail -n 4 | head -c 700)
           [ -z "$WHY" ] && WHY=$(tail -n 4 "$LOG" 2>/dev/null | head -c 700)
           MSG=$(printf '%s\n\n%s\n\n%s\n\n%s' \
             "$HEAD" "$HINT" "${WHY:-причина в журнале}" \
