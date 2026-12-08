@@ -45,8 +45,8 @@
     },
     {
       "group": "",
-      "id": "f0c6f063-11c4-4e20-a8ee-e4d91a1216ec",
-      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/bac926491f2c0d2a18efbd7e0683392c7924a48a26ba070ad7e3bd3a9ecf47be.jpg",
+      "id": "229b5f80-61fa-4415-b030-32fcbe1fbf7a",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/e5422b43ed8135448f07b7e81fcdac6d51fdb7373c5f8611ed9449fb3bb146e4.jpg",
       "kind": "photo"
     },
     {
@@ -80,24 +80,6 @@
       "kind": "photo"
     },
     {
-      "group": "Домик",
-      "id": "eb4b0260-8c6d-4bce-b3c4-b4e0295b0b2e",
-      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/b7edf96ca3e6be09630fc3ae9573aef79891b4f895a651ae2317ebd204116c03.jpg",
-      "kind": "photo"
-    },
-    {
-      "group": "Домик",
-      "id": "05ea5ff6-6478-414d-9a7b-d3c1a30c272d",
-      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/997b954ddc3be8510f6d692abfbf2cf204e05c90a34957c594d3011adb175bc4.jpg",
-      "kind": "photo"
-    },
-    {
-      "group": "Домик",
-      "id": "63a26734-be85-4295-b18f-694bb8e7c54a",
-      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/6216722fe45654f809f1d60a3c9012aad210a5d8e721e0193ca07bd57f6d2dac.jpg",
-      "kind": "photo"
-    },
-    {
       "group": "Номер",
       "id": "b5b93878-be32-4699-8c6d-63db301c7c02",
       "key": "media/hotels/samshit-domiki-i-nomera-u-zapovednika-2677/photo-04.jpg",
@@ -116,9 +98,27 @@
       "kind": "photo"
     },
     {
+      "group": "Домик",
+      "id": "3fd4a059-d28f-4b4b-bcba-6192c890715d",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/4f80c77e11dbb283122bdd406f3e42e94010c3a43d0f35f93c1581a284556e20.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "767a72e7-647a-439d-84af-e661c6a306ce",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/3255ed161293a3bae57b29a17c835db95806e2936f2e8113ce223d7e01ec30fe.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "68875df1-44dd-4374-ade5-10abf2b0d303",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/492a9328af6432a60afbf3da8dd5e648ac174126beeb582a74ac36c7a4f3436e.jpg",
+      "kind": "photo"
+    },
+    {
       "group": "Номер",
-      "id": "2b198e63-fa3e-4faf-a86b-40bdf405cb4d",
-      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/07f7fdcf62e1e35dd6cb6cebe5c22d9568aad05480d5468907e2c5aa0467399a.jpg",
+      "id": "f95e1ca5-1e38-46f6-96bf-752cfcf9ae96",
+      "key": "media/photobank/7c74d505-ef99-438e-92e8-1d5f99d0a771/large/fcff41eff93ccc89164cca9a88cab9806dccc722273a274354373a749fb6fcd0.jpg",
       "kind": "photo"
     }
   ],
