@@ -24,8 +24,10 @@ import time
 from pathlib import Path
 
 if __package__:
+    from .kira_public_export import has_crm_snapshot
     from .telegram_line_filters import CONTACT_PHONE
 else:
+    from kira_public_export import has_crm_snapshot
     from telegram_line_filters import CONTACT_PHONE
 
 import requests
@@ -327,7 +329,7 @@ def main() -> int:
     if args.from_audit:
         for rel, ch, mid in parse_audit_mismatch():
             slug = rel.split("/", 1)[1]
-            if slug in skip:
+            if slug in skip or has_crm_snapshot(slug):
                 print(f"skip (new): {rel}", file=sys.stderr)
                 continue
             tasks.append((ROOT / rel / "index.html", ch, mid))
@@ -337,7 +339,7 @@ def main() -> int:
             print("Укажите путь вида hotels/slug или kvartira/slug", file=sys.stderr)
             return 2
         kind, slug = parts
-        if slug in skip:
+        if slug in skip or has_crm_snapshot(slug):
             print("Объект в списке новых — пропуск.", file=sys.stderr)
             return 0
         path = ROOT / kind / slug / "index.html"

@@ -21,6 +21,8 @@ from telethon.tl.functions.messages import GetRepliesRequest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from kira_public_export import has_crm_snapshot  # noqa: E402
+
 from media_urls import yandex_photo_url, yandex_video_url  # noqa: E402
 from telegram_runtime import connected_telegram_client, run_async_entrypoint  # noqa: E402
 from supplemental_store import save_section as save_supplemental_section  # noqa: E402
@@ -746,6 +748,7 @@ async def run(args: argparse.Namespace) -> int:
         targets = load_targets_from_snapshot(only_slugs=only_slugs, limit=args.limit)
     else:
         targets = load_targets(limit=args.limit, only_slugs=only_slugs)
+    targets = [target for target in targets if not has_crm_snapshot(target.slug)]
     if not targets:
         print("No targets found.")
         return 0 if auto_mode else 1

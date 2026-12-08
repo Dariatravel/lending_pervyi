@@ -18,6 +18,8 @@ class SnapshotTest(unittest.TestCase):
         # В этом сценарии проверяется первая привязка старой страницы по адресу.
         for item in self.soup.select("[data-crm-media-id]"):
             del item["data-crm-media-id"]
+        for i, image in enumerate(self.soup.select(".media-group-card img")[:2], 1):
+            image["src"] = f"https://storage.yandexcloud.net/abhazbereg-media/media/hotels/{k.SLUG}/photo-{i:02}.jpg"
         self.page = str(self.soup)
         keys = [k.media_key(item) for item in self.soup.select(".media-group-card img")][:2]
         self.rows = [dict(id="ab000000-0000-4000-8000-00000000000" + str(i),
