@@ -29,6 +29,7 @@ from supplemental_store import save_section as save_supplemental_section  # noqa
 from supplemental_store import remove_section as remove_supplemental_section  # noqa: E402
 
 AUDIT_PATH = ROOT / "output" / "telegram_supplemental_comments_audit.json"
+EMPTY_RESPONSE = "empty Telegram response; preserving saved section"
 REPORT_PATH = ROOT / "output" / "telegram_supplemental_apply_report.txt"
 
 # Ручной чёрный список: медиа, которое НЕЛЬЗЯ переносить на страницу, хотя
@@ -681,7 +682,7 @@ async def apply_target(
     entity = await client.get_entity(target.channel)
     messages_by_id = await fetch_comment_messages(client, target)
     if not messages_by_id:
-        return False, "empty Telegram response; preserving saved section"
+        return False, EMPTY_RESPONSE
     cover_note = await apply_cover_from_comments(client, target, messages_by_id, dry_run=dry_run)
     if cover_note:
         print(f"  {target.slug}: {cover_note}", flush=True)
@@ -771,7 +772,8 @@ async def run(args: argparse.Namespace) -> int:
                     force=args.force,
                 )
                 skip_markers = ("already exists", "no captioned media", "missing page")
-                status = 'OK' if success else ('SKIP' if any(m in message for m in skip_markers) else 'ERR')
+                skipped = message == EMPTY_RESPONSE or any(m in message for m in skip_markers)
+                status = 'OK' if success else ('SKIP' if skipped else 'ERR')
                 line = f"[{status}] {target.slug}: {message}"
                 results.append(line)
                 print(f"{index}/{len(targets)} {line}", flush=True)
