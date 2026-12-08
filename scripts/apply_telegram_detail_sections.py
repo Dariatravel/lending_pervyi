@@ -21,12 +21,13 @@ import json
 import re
 import sys
 import time
-from kira_public_export import has_crm_snapshot
 from pathlib import Path
 
 if __package__:
+    from .kira_public_export import has_crm_snapshot
     from .telegram_line_filters import CONTACT_PHONE
 else:
+    from kira_public_export import has_crm_snapshot
     from telegram_line_filters import CONTACT_PHONE
 
 import requests

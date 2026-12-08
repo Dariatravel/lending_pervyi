@@ -12,7 +12,6 @@ import subprocess
 import sys
 import unicodedata
 from dataclasses import dataclass, field
-from kira_public_export import has_crm_snapshot
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +20,8 @@ from telethon.tl.functions.messages import GetRepliesRequest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+
+from kira_public_export import has_crm_snapshot  # noqa: E402
 
 from media_urls import yandex_photo_url, yandex_video_url  # noqa: E402
 from telegram_runtime import connected_telegram_client, run_async_entrypoint  # noqa: E402

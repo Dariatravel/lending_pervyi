@@ -12,7 +12,10 @@ from urllib.request import urlopen
 from uuid import UUID
 
 from bs4 import BeautifulSoup
-from public_guest_layout import PUBLIC_CONDITIONS, media_group
+if __package__:
+    from .public_guest_layout import PUBLIC_CONDITIONS, media_group
+else:
+    from public_guest_layout import PUBLIC_CONDITIONS, media_group
 
 ROOT = Path(__file__).resolve().parents[1]
 HOTEL = "73976495-c594-4497-b1e8-a84aac611e69"
@@ -329,6 +332,12 @@ def apply_snapshot(page, data, slug=SLUG):
                     image["loading"] = "lazy"
                     thumbs.append(image)
             replacements.append((preview, str(preview)))
+            for index, link in enumerate(soup.select('head link[rel="preload"][as="image"]')):
+                preload = ""
+                if index == 0 and photos:
+                    preload = str(soup.new_tag("link", rel="preload", href=main_photo.img["src"],
+                                               attrs={"as": "image", "fetchpriority": "high"}))
+                replacements.append((link, preload))
     def condition_value(label):
         value = str(data["conditions"][label]).strip()
         if label in ("Заезд с", "Выезд до") and re.fullmatch(r"(?:[01]?\d|2[0-3])", value):
@@ -447,10 +456,15 @@ def apply_snapshot(page, data, slug=SLUG):
             patches.append((offset, offset, html))
     for tag, replacement in replacements:
         offset = line_offsets[tag.sourceline - 1] + tag.sourcepos
-        end = TagEnd(page[offset:], tag.name).end
+        end = page.index(">", offset) + 1 - offset if tag.name == "link" else TagEnd(page[offset:], tag.name).end
         if not end:
             raise ValueError("Незакрытый блок")
-        patches.append((offset, offset + end, replacement))
+        start = offset
+        if tag.name == "link" and not replacement:
+            line_start = line_offsets[tag.sourceline - 1]
+            if not page[line_start:offset].strip():
+                start = line_start
+        patches.append((start, offset + end, replacement))
     for start, end, replacement in sorted(patches, reverse=True):
         page = page[:start] + replacement + page[end:]
     # Apply to the final description, including blocks added by manual edits.

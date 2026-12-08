@@ -7,7 +7,6 @@ import json
 import os
 import re
 import sys
-from kira_public_export import has_crm_snapshot
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -16,6 +15,8 @@ from telethon import TelegramClient
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
+
+from kira_public_export import has_crm_snapshot  # noqa: E402
 
 from audit_telegram_site_prices import (  # noqa: E402
     KV_PRICES_AUDIT,
