@@ -37,6 +37,8 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+from botocore.exceptions import ClientError
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -119,10 +121,15 @@ def brightness(path: Path) -> float | None:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         return None
-    proc = subprocess.run(
-        [ffmpeg, "-hide_banner", "-i", str(path), "-vf", "signalstats,metadata=print", "-f", "null", "-"],
-        capture_output=True, timeout=60, text=True,
-    )
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-hide_banner", "-i", str(path), "-vf", "signalstats,metadata=print", "-f", "null", "-"],
+            capture_output=True, timeout=60, text=True,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if proc.returncode:
+        return None
     m = re.search(r"YAVG=([\d.]+)", proc.stderr + proc.stdout)
     return float(m.group(1)) if m else None
 
@@ -216,8 +223,10 @@ def already_updated_today(s3, reference_key: str) -> bool:
 
     try:
         head = s3.head_object(Bucket=BUCKET, Key=reference_key)
-    except Exception:  # noqa: BLE001 — объекта ещё нет: первый прогон
-        return False
+    except ClientError as error:
+        if error.response.get("Error", {}).get("Code") in {"404", "NoSuchKey", "NotFound"}:
+            return False
+        raise
     modified = head.get("LastModified")
     return bool(modified) and modified.date() == datetime.now(timezone.utc).date()
 
@@ -239,11 +248,13 @@ def main() -> int:
     load_yandex_env()
     s3 = _s3_client()
 
-    reference_key = f"media/webcams/{data['blocks'][0]['cams'][0]['id']}.jpg"
-    if already_updated_today(s3, reference_key):
-        print("Снимки уже обновлялись сегодня — повторно не заливаем (разрешение: один кадр в сутки).")
-        return 0
+    if not shutil.which("ffmpeg"):
+        print("ffmpeg не найден: без проверки яркости снимки не загружаем.")
+        return 1
 
+    # Отдельная проверка каждого объекта: частичный запуск не блокирует
+    # оставшиеся камеры и не перезаписывает уже обновлённые снимки.
+    existing: list[str] = []
     updated: list[str] = []
     failed: list[str] = []
     night: list[str] = []
@@ -252,6 +263,10 @@ def main() -> int:
         for block in data["blocks"]:
             for cam in block["cams"]:
                 cam_id, channel, source = cam["id"], cam["channel"], cam["source"]
+                key = f"media/webcams/{cam_id}.jpg"
+                if already_updated_today(s3, key):
+                    existing.append(cam_id)
+                    continue
                 out = tmp_dir / f"{cam_id}.jpg"
                 print(f"[{block['city']}] {cam['title']} ({source}:{channel})")
                 ok = False
@@ -264,7 +279,11 @@ def main() -> int:
                     ok = looks_like_jpeg(out)
                     if ok:
                         level = brightness(out)
-                        if level is not None and level < MIN_BRIGHTNESS:
+                        if level is None:
+                            print("    яркость не подтверждена — оставляю прежний снимок")
+                            failed.append(f"{cam_id} ({source}:{channel})")
+                            continue
+                        if level < MIN_BRIGHTNESS:
                             print(f"    кадр ночной (яркость {level:.0f}) — оставляю прежний снимок")
                             night.append(cam_id)
                             continue
@@ -275,7 +294,6 @@ def main() -> int:
                 if not ok:
                     failed.append(f"{cam_id} ({source}:{channel})")
                     continue
-                key = f"media/webcams/{cam_id}.jpg"
                 s3.upload_file(
                     str(out), BUCKET, key,
                     ExtraArgs={"ContentType": "image/jpeg", "CacheControl": "public, max-age=3600"},
@@ -283,14 +301,14 @@ def main() -> int:
                 updated.append(cam_id)
                 print(f"    OK → {key} ({out.stat().st_size // 1024} КБ)")
 
-    print(f"\nИтог: обновлено {len(updated)}, ночных пропущено {len(night)}, не получилось {len(failed)}")
+    print(f"\nИтог: обновлено {len(updated)}, уже свежих {len(existing)}, ночных пропущено {len(night)}, не получилось {len(failed)}")
     for name in failed:
         print(f"  ! {name}")
     if updated:
         purge_cdn([f"/media/webcams/{cam_id}.jpg" for cam_id in updated])
     # Красный статус — только когда ничего не обновилось и дело не в ночи:
     # сломался формат превью или сеть. Ночные пропуски — штатная защита.
-    return 1 if (not updated and not night) else 0
+    return 1 if failed and not updated else 0
 
 
 if __name__ == "__main__":
