@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T02:17:40.131928+00:00",
+  "generated_at": "2026-12-08T14:05:37.943256+00:00",
   "schema_version": 1,
   "source": "local-sync",
   "listings_total": 259,
@@ -20414,7 +20414,7 @@
           },
           {
             "kind": "price",
-            "text": "С декабря по май возможно длительное бронирование - 60000₽/месяц (за 4х человек)"
+            "text": "С декабря по май возможно длительное бронирование - 20 000₽/месяц (за 3х человек)"
           },
           {
             "kind": "price",
@@ -27895,7 +27895,7 @@
           },
           {
             "kind": "price",
-            "text": "3500/сутки - май с 15 числа"
+            "text": "3500/сутки - с декабря по май"
           },
           {
             "kind": "price",
@@ -28763,23 +28763,27 @@
         "prices": [
           {
             "kind": "note",
+            "text": "(БРОНИРОВАНИЕ 2027)"
+          },
+          {
+            "kind": "note",
             "text": "(указаны за двухместное размещение)"
           },
           {
             "kind": "price",
-            "text": "2 000 ₽/сутки – май"
+            "text": "2 500 ₽/сутки – май"
           },
           {
             "kind": "price",
-            "text": "2 500 ₽/сутки – июнь до 15го"
+            "text": "3 000 ₽/сутки – июнь до 15го"
           },
           {
             "kind": "price",
-            "text": "3000 ₽/сутки - июнь с 15го"
+            "text": "3 500 ₽/сутки - июнь с 15го"
           },
           {
             "kind": "price",
-            "text": "5 000 ₽/сутки – июль, август, сентябрь"
+            "text": "5 500 ₽/сутки – июль, август, сентябрь"
           },
           {
             "kind": "price",
@@ -28940,7 +28944,7 @@
           "details": {
             "telegram_post": "abhazbooking/3458",
             "telegram_url": "https://t.me/abhazbooking/3458",
-            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/sizon-gostevoy-dom-3449/video-01-source-poster.jpg"
+            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/sizon-gostevoy-dom-3449/video-01-poster.jpg"
           }
         }
       ]
@@ -31107,7 +31111,7 @@
             "lines": [
               "Восемь номеров с трехместным размещением: двуспальная кровать и односпальная. Качественное постельное белье и полотенца, новые матрасы. Номер площадью 16 кв.м., однако при необходимости могут доставить четвертое место - раскладную кровать.",
               "В каждом номере: большой холодильник, чайник и кружки, кондиционер, тв, места хранения. Саузел с душем, фен, чистая вода - своя скважина.",
-              "Выход из номеров на террасы с мебелью для отдыха.",
+              "Выход из номеров на террасы с мебелью для отдыха - столик и стулья.",
               "Есть услуги стирки за доп. плату."
             ]
           },
@@ -31347,7 +31351,7 @@
               "На второй этаж ведет деревянная лестница. Здесь расположены две спальни.",
               "Одна комната с отдельным входом с двуспальной кровать и на другой стороне отделенная шторкой комната с двумя односпальными кроватями.",
               "Кондиционеры в каждом помещении, wi-fi.",
-              "Снаружи коттеджа веранда с уличной мебелью. Выход из домика на территорию комплекса \"Тис\": зеленый газончик, деревья, зоны отдыха для своих гостей."
+              "Снаружи коттеджа веранда с уличной мебелью - столик и стулья. Выход из домика на территорию комплекса \"Тис\": зеленый газончик, деревья, зоны отдыха для своих гостей."
             ]
           },
           {
@@ -33369,6 +33373,34 @@
         "prices": [
           {
             "kind": "note",
+            "text": "(2026)"
+          },
+          {
+            "kind": "price",
+            "text": "до 4х человек:"
+          },
+          {
+            "kind": "price",
+            "text": "3000₽/сутки - декабрь до 29"
+          },
+          {
+            "kind": "price",
+            "text": "5000₽/сутки - с 29 декабря по 10 января🌲"
+          },
+          {
+            "kind": "price",
+            "text": "до 6 человек:"
+          },
+          {
+            "kind": "price",
+            "text": "3500₽/сутки - декабрь до 29"
+          },
+          {
+            "kind": "price",
+            "text": "5500₽/сутки - с 29 декабря по 10 января🌲"
+          },
+          {
+            "kind": "note",
             "text": "(2027)"
           },
           {
@@ -33377,7 +33409,7 @@
           },
           {
             "kind": "price",
-            "text": "2500₽/сутки - май"
+            "text": "2500₽/сутки - с января по май"
           },
           {
             "kind": "price",
@@ -33405,7 +33437,7 @@
           },
           {
             "kind": "price",
-            "text": "3000₽/сутки - май"
+            "text": "3000₽/сутки - с января по май"
           },
           {
             "kind": "price",
@@ -41668,19 +41700,18 @@
       ]
     },
     {
-      "id": 1054,
       "source_kind": "hotel",
       "source_channel": "abhazbooking",
       "source_message_id": 3258,
       "source_topic_id": null,
       "slug": "nasta-apartamenty-3258",
       "title": "\"НАСТА\" апартаменты",
-      "summary": "Лдзаа. ️ 3 минуты пешком до пляжа, размещение до 4 человек.",
+      "summary": "Лдзаа. 3 минуты пешком до пляжа, размещение до 4 человек.",
       "excerpt": "Большая зеленая территория гостевого комплекса, газончик, зеленый двор, есть выход к речке. Мангальная зона. Беседки для уединения. Небольшой каркасный бассейн",
       "city": "Лдзаа",
       "location_text": "Лдзаа, улица Речная 36Б",
-      "distance_text": "️ 3 минуты пешком до пляжа",
-      "beach_text": "️ 3 минуты пешком до пляжа",
+      "distance_text": "3 минуты пешком до пляжа",
+      "beach_text": "3 минуты пешком до пляжа",
       "capacity_text": "размещение до 4 человек",
       "page_url": "https://абхазберег.рф/hotels/nasta-apartamenty-3258/",
       "telegram_url": "https://t.me/abhazbooking/3258",
@@ -41689,25 +41720,50 @@
       "cover_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/nasta-apartamenty-3258.jpg",
       "is_active": true,
       "details": {
-        "lead": "Лдзаа. ️ 3 минуты пешком до пляжа, размещение до 4 человек.",
-        "prices": [
+        "lead": "Лдзаа. 3 минуты пешком до пляжа, размещение до 4 человек.",
+        "sections": [
           {
-            "kind": "price",
-            "text": "6000₽/сутки - июнь"
+            "label": "✔️ТЕРРИТОРИЯ:",
+            "lines": [
+              "Большая зеленая территория гостевого комплекса, газончик, зеленый двор, есть выход к речке. Мангальная зона. Беседки для уединения. Небольшой каркасный бассейн.",
+              "Есть услуга стирки (с доплатой), парковка. Можно приезжать с небольшими собачками."
+            ]
           },
           {
-            "kind": "price",
-            "text": "8000₽/сутки - июль/август"
+            "label": "✔️АПАРТАМЕНТЫ:",
+            "lines": [
+              "Две студии площадью 30 кв.м. на 1 этаже каменного корпуса. Размещение возможно до 5 человек: двуспальная кровать, двухъярусная.",
+              "Небольшой удобный кухонный уголок: варочная панель на 2 конфорки, раковина, микроволновка, чайник, холодильник, обеденная зона.",
+              "Есть кондиционер, тв и wi-fi."
+            ]
           },
           {
-            "kind": "price",
-            "text": "6000₽/сутки - сентябрь до 15го"
-          },
-          {
-            "kind": "price",
-            "text": "5000₽/сутки - сентябрь с 15го, октябрь"
+            "label": "✔️РЯДОМ:",
+            "lines": [
+              "До рыбзаводского пляжа пешком по прямой 3-4 минуты. Пляж галечный, знаменитый любимый отдыхающими пирс, водные развлечения. Если пройти по пляжу минут 5-7 в сторону мыса - то начинается уже сосновый пляж.",
+              "В пешей доступности разнообразные кафе, магазины, рыночек, экскурсионная точка, чебуреки, шашлыки и прочее."
+            ]
           }
         ],
+        "prices": [
+          {
+            "kind": "note",
+            "text": "(БРОНИРОВАНИЕ 2027)"
+          },
+          {
+            "kind": "price",
+            "text": "4500₽/сутки - июнь до 15"
+          },
+          {
+            "kind": "price",
+            "text": "5500₽/сутки - июнь с 15"
+          },
+          {
+            "kind": "price",
+            "text": "6500₽/сутки - июль, август"
+          }
+        ],
+        "page_path": "/home/runner/work/lending_pervyi/lending_pervyi/hotels/nasta-apartamenty-3258/index.html",
         "filters": {
           "distance": [
             "up-to-5"
@@ -41733,135 +41789,111 @@
           "stay": [
             "pets"
           ]
-        },
-        "sections": [
-          {
-            "label": "✔️ТЕРРИТОРИЯ:",
-            "lines": [
-              "Большая зеленая территория гостевого комплекса, газончик, зеленый двор, есть выход к речке. Мангальная зона. Беседки для уединения. Небольшой каркасный бассейн.",
-              "Есть услуга стирки (с доплатой), парковка. Можно приезжать с небольшими собачками."
-            ]
-          },
-          {
-            "label": "✔️АПАРТАМЕНТЫ:",
-            "lines": [
-              "Две студии площадью 30 кв.м. на 1 этаже каменного корпуса. Размещение возможно до 5 человек: двуспальная кровать, двухъярусная.",
-              "Небольшой удобный кухонный уголок: варочная панель на 2 конфорки, раковина, микроволновка, чайник, холодильник, обеденная зона.",
-              "Есть кондиционер, тв и wi-fi."
-            ]
-          },
-          {
-            "label": "✔️РЯДОМ:",
-            "lines": [
-              "До рыбзаводского пляжа пешком по прямой 3-4 минуты. Пляж галечный, знаменитый любимый отдыхающими пирс, водные развлечения. Если пройти по пляжу минут 5-7 в сторону мыса - то начинается уже сосновый пляж.",
-              "В пешей доступности разнообразные кафе, магазины, рыночек, экскурсионная точка, чебуреки, шашлыки и прочее."
-            ]
-          }
-        ],
-        "page_path": "/Users/darya_botova/Documents/GitHub/lending_pervyi/hotels/nasta-apartamenty-3258/index.html"
+        }
       },
+      "id": 1054,
       "media": [
         {
-          "id": 72428,
+          "id": 1054001,
           "media_role": "card",
           "sort_order": 0,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/nasta-apartamenty-3258.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "cards/nasta-apartamenty-3258.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/nasta-apartamenty-3258.jpg",
           "details": {}
         },
         {
-          "id": 72429,
+          "id": 1054002,
           "media_role": "gallery",
           "sort_order": 1,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-01.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "hotels/nasta-apartamenty-3258/photo-01.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-01.jpg",
           "details": {}
         },
         {
-          "id": 72430,
+          "id": 1054003,
           "media_role": "gallery",
           "sort_order": 2,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-02.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "hotels/nasta-apartamenty-3258/photo-02.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-02.jpg",
           "details": {}
         },
         {
-          "id": 72431,
+          "id": 1054004,
           "media_role": "gallery",
           "sort_order": 3,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-03.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "hotels/nasta-apartamenty-3258/photo-03.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-03.jpg",
           "details": {}
         },
         {
-          "id": 72432,
+          "id": 1054005,
           "media_role": "gallery",
           "sort_order": 4,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-04.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "hotels/nasta-apartamenty-3258/photo-04.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-04.jpg",
           "details": {}
         },
         {
-          "id": 72433,
+          "id": 1054006,
           "media_role": "gallery",
           "sort_order": 5,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-05.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "hotels/nasta-apartamenty-3258/photo-05.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-05.jpg",
           "details": {}
         },
         {
-          "id": 72434,
+          "id": 1054007,
           "media_role": "gallery",
           "sort_order": 6,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-06.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "hotels/nasta-apartamenty-3258/photo-06.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-06.jpg",
           "details": {}
         },
         {
-          "id": 72435,
+          "id": 1054008,
           "media_role": "gallery",
           "sort_order": 7,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-07.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "hotels/nasta-apartamenty-3258/photo-07.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-07.jpg",
           "details": {}
         },
         {
-          "id": 72436,
+          "id": 1054009,
           "media_role": "gallery",
           "sort_order": 8,
           "mime_type": "image/jpeg",
           "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-08.jpg",
-          "storage_bucket": "site-media",
+          "storage_bucket": "abhazbereg-media",
           "storage_path": "hotels/nasta-apartamenty-3258/photo-08.jpg",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/nasta-apartamenty-3258/photo-08.jpg",
           "details": {}
         },
         {
-          "id": 72437,
+          "id": 1054010,
           "media_role": "gallery",
           "sort_order": 9,
           "mime_type": "video/mp4",
@@ -41870,8 +41902,8 @@
           "storage_path": "videos/hotels/nasta-apartamenty-3258/video-01.mp4",
           "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/nasta-apartamenty-3258/video-01.mp4",
           "details": {
-            "telegram_url": "https://t.me/abhazbooking/3266",
             "telegram_post": "abhazbooking/3266",
+            "telegram_url": "https://t.me/abhazbooking/3266",
             "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/nasta-apartamenty-3258/video-01-poster.jpg"
           }
         }
@@ -45225,7 +45257,7 @@
       "slug": "grin-haus-domiki-3104",
       "title": "\"ГРИН ХАУС\" домики",
       "summary": "Сухум. 5 минут до пляжа, размещение 2-4 человека.",
-      "excerpt": "Всего два коттеджа на территории. Уютное приватное пространство",
+      "excerpt": "Всего три коттеджа на территории. Уютное приватное пространство",
       "city": "Сухум",
       "location_text": "Сухум, Кодорское ш., 665/128",
       "distance_text": "5 минут до пляжа",
@@ -45243,7 +45275,7 @@
           {
             "label": "✔️ДОМИКИ:",
             "lines": [
-              "Всего два коттеджа на территории. Уютное приватное пространство.",
+              "Всего три коттеджа на территории. Уютное приватное пространство.",
               "Есть все необходимое для отдыха: двуспальная кровать (160*200), прикроватные тумбы, шкаф для одежды, диван-кровать (130*185).",
               "Качественный новый текстиль и отделка. В ванной душ с поддоном, зеркало, фен.",
               "Оснащение: холодильник, кондиционер, телевизор, Wi-Fi.",
@@ -49619,7 +49651,8 @@
             "lines": [
               "Четыре этажа и 31 номер с видами на сосновый берег моря и двор или на гору.",
               "Номера различных категорий: одноместные с видом на море (кровать 140см), двухместные (с двуспальной кроватью и террасой), трехместные. Доп. место с доплатой возможно.",
-              "В номерах односпальные или двуспальная кровати, шкаф, стулья, прикроватные тумбочки, журнальный столик. Кондиционер, телевизор, холодильник, фен, балкон (наличие уточнять)."
+              "В номерах односпальные или двуспальная кровати, шкаф, стулья, прикроватные тумбочки, журнальный столик. Кондиционер, телевизор, холодильник, фен, балкон (наличие уточнять).",
+              "ДОПОЛНИТЕЛЬНОЕ ФОТО НОМЕРОВ ТУТ"
             ]
           },
           {
@@ -49649,8 +49682,12 @@
         ],
         "prices": [
           {
+            "kind": "note",
+            "text": "(РАННЕЕ БРОНИРОВАНИЕ 2027)"
+          },
+          {
             "kind": "price",
-            "text": "с 1 июня по 1 октября"
+            "text": "июнь, июль, август, сентябрь"
           },
           {
             "kind": "price",
@@ -49658,11 +49695,11 @@
           },
           {
             "kind": "price",
-            "text": "4000₽ - двухместный номер"
+            "text": "5000₽ - двухместный номер"
           },
           {
             "kind": "price",
-            "text": "4500₽ - трехместный номер"
+            "text": "6000₽ - трехместный номер"
           },
           {
             "kind": "note",
@@ -52541,16 +52578,24 @@
         ],
         "prices": [
           {
-            "kind": "price",
-            "text": "4700₽/сутки - апрель"
+            "kind": "note",
+            "text": "(2026)"
           },
           {
             "kind": "price",
-            "text": "6700₽/сутки - с 1 по 10 мая"
+            "text": "4700₽/сутки - декабрь"
+          },
+          {
+            "kind": "note",
+            "text": "(БРОНИРОВАНИЕ 2027)"
           },
           {
             "kind": "price",
-            "text": "5700₽/сутки - май с 10го"
+            "text": "4700₽/сутки - с января по апрель"
+          },
+          {
+            "kind": "price",
+            "text": "6700₽/сутки - май"
           },
           {
             "kind": "price",
@@ -52558,7 +52603,7 @@
           },
           {
             "kind": "price",
-            "text": "9300₽/сутки - июль, август"
+            "text": "8700₽/сутки - июль, август"
           },
           {
             "kind": "price",
@@ -52570,7 +52615,7 @@
           },
           {
             "kind": "price",
-            "text": "4700₽/сутки - с ноября по апрель"
+            "text": "5700₽/сутки - ноябрь"
           },
           {
             "kind": "price",
@@ -56481,7 +56526,7 @@
           },
           {
             "kind": "price",
-            "text": "6000₽ - проживание с завтраками"
+            "text": "🔥4200₽ - проживание с завтраками"
           },
           {
             "kind": "price",
@@ -64935,28 +64980,32 @@
         ],
         "prices": [
           {
-            "kind": "price",
-            "text": "4000₽/сутки - август, сентябрь до 15.09"
-          },
-          {
-            "kind": "price",
-            "text": "3500₽/сутки - сентябрь с 15го, октябрь"
+            "kind": "note",
+            "text": "(БРОНИРОВАНИЕ 2027)"
           },
           {
             "kind": "heading",
-            "text": "Номера комфорт"
+            "text": "Эконом"
           },
           {
             "kind": "price",
-            "text": "5000₽/сутки - август"
+            "text": "3000₽/сутки - июнь"
           },
           {
             "kind": "price",
-            "text": "4500₽/сутки - сентябрь до 15.09"
+            "text": "4000₽/сутки - июль, август, сентябрь"
+          },
+          {
+            "kind": "heading",
+            "text": "Комфорт"
           },
           {
             "kind": "price",
-            "text": "4000₽/сутки - сентябрь с 15го, октябрь"
+            "text": "4000₽/сутки - июнь"
+          },
+          {
+            "kind": "price",
+            "text": "5500₽/сутки - июль, август, сентябрь"
           },
           {
             "kind": "price",
@@ -66368,7 +66417,7 @@
           },
           {
             "kind": "price",
-            "text": "2500₽ - ноябрь, декабрь до 29"
+            "text": "3000₽ - декабрь до 29"
           },
           {
             "kind": "price",
@@ -66384,7 +66433,7 @@
           },
           {
             "kind": "price",
-            "text": "2500₽/сутки - с 15 января по 15 мая"
+            "text": "3000₽/сутки - с 15 января по 15 мая"
           },
           {
             "kind": "price",
@@ -67157,14 +67206,14 @@
       "source_message_id": 5109,
       "source_topic_id": null,
       "slug": "yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109",
-      "title": "\"ЮЖНОЕ СЧАСТЬЕ\" домики с бассейном и завтраками",
-      "summary": "Цандрипш. 4 минуты до пляжа, галечный, размещение до 4 человек.",
+      "title": "\"ЮЖНОЕ СЧАСТЬЕ\" домики с бассейном",
+      "summary": "Цандрипш. 4 минуты до пляжа, галечный, размещение до 5 человек.",
       "excerpt": "Всего десять уютных домиков площадью 26 м²",
       "city": "Цандрипш",
       "location_text": "Цандрипш, ул. Кингисепа, 2А",
       "distance_text": "4 минуты до пляжа, галечный",
       "beach_text": "4 минуты до пляжа, галечный",
-      "capacity_text": "размещение до 4 человек",
+      "capacity_text": "размещение до 5 человек",
       "page_url": "https://абхазберег.рф/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/",
       "telegram_url": "https://t.me/abhazbooking/5109",
       "published_at": "2026-07-27",
@@ -67172,13 +67221,13 @@
       "cover_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109.jpg",
       "is_active": true,
       "details": {
-        "lead": "Цандрипш. 4 минуты до пляжа, галечный, размещение до 4 человек.",
+        "lead": "Цандрипш. 4 минуты до пляжа, галечный, размещение до 5 человек.",
         "sections": [
           {
             "label": "✔️ДОМИКИ:",
             "lines": [
               "Всего десять уютных домиков площадью 26 м².",
-              "Двуспальная кровать, диван-кровать, шкаф, прикроватные тумбочки. Размещение до 4 человек (2 взрослых и 2 детей).",
+              "Двуспальная кровать, диван-кровать, шкаф, прикроватные тумбочки. Размещение до 4 человек (2 взрослых и 2 детей). Возможно доп место для ребенка до 12 лет с доплатой (раскладушка).",
               "Сан узел с душевой кабиной.",
               "Оснащение: кондиционер, телевизор, мини-холодильник, Wi‑Fi, фен.",
               "У каждого домика есть веранда со столиком и стульями."
@@ -67187,10 +67236,13 @@
           {
             "label": "✔️ТЕРРИТОРИЯ:",
             "lines": [
-              "Бассейн с подогревом и детской зоной с шезлонгами и зонтиками.",
-              "Свое летнее кафе.",
-              "Мангальная зона и зона отдыха с качелями.",
-              "Волейбольная сетка."
+              "Бассейн с подогревом 17 х 6 метров глубиной 150 см и детской зоной глубиной 80 см с шезлонгами и зонтиками.",
+              "Свое летнее кафе (работает с 1 июня).",
+              "Мангальная зона.",
+              "Общая кухня для самостоятельной готовки, стиральная машина.",
+              "Зона отдыха с качелями.",
+              "Просторная парковка на территории.",
+              "Есть генератор."
             ]
           },
           {
@@ -67200,24 +67252,33 @@
               "До пляжа 4 минуты пешком.",
               "Из достопримечательностей в посёлке природный объект Белые скалы, Цандрипшская базилика."
             ]
+          },
+          {
+            "label": "✔️УСЛОВИЯ:",
+            "lines": [
+              "Я работаю с ценами точь в точь как у объекта размещения. Комиссии за мои услуги нет.",
+              "По бронированию и наличию номеров пишите в сообщения @abhazbooking_online",
+              "(будьте внимательны ⚠️только этот контакт для брони)",
+              "Я на связи WhatsApp/MAX: +7940-900-33-40"
+            ]
           }
         ],
         "prices": [
           {
             "kind": "note",
-            "text": "(за двухместное размещение)"
+            "text": "(за четырехместное размещение)"
           },
           {
             "kind": "price",
-            "text": "3000₽ - ноябрь, декабрь до 31 (без завтраков)"
+            "text": "3000₽ - ноябрь, декабрь до 31"
           },
           {
             "kind": "price",
-            "text": "6000₽ - с 31 декабря по 10 января🌲(без завтраков)"
+            "text": "6000₽ - с 31 декабря по 10 января"
           },
           {
             "kind": "price",
-            "text": "3000₽ - с января по апрель (без завтраков)"
+            "text": "3000₽ - с января по апрель"
           },
           {
             "kind": "price",
@@ -67225,7 +67286,27 @@
           },
           {
             "kind": "price",
-            "text": "Я работаю с ценами точь в точь как у объекта размещения. Комиссии за мои услуги нет."
+            "text": "РАННЕЕ БРОНИРОВАНИЕ 2027:"
+          },
+          {
+            "kind": "note",
+            "text": "(за четырехместное размещение)"
+          },
+          {
+            "kind": "price",
+            "text": "5000₽ - май, июнь"
+          },
+          {
+            "kind": "price",
+            "text": "7000₽ - июль, август, сентябрь"
+          },
+          {
+            "kind": "price",
+            "text": "Доп место - 1000₽"
+          },
+          {
+            "kind": "price",
+            "text": "Возможно размещение с собаками мелких пород. Доплата 500 руб в сутки."
           }
         ],
         "page_path": "/home/runner/work/lending_pervyi/lending_pervyi/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/index.html",
@@ -67376,13 +67457,14 @@
           "media_role": "gallery",
           "sort_order": 10,
           "mime_type": "video/mp4",
-          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/video-01-source.mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/video-01.mp4",
           "storage_bucket": "abhazbereg-media",
-          "storage_path": "videos/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/video-01-source.mp4",
-          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/video-01-source.mp4",
+          "storage_path": "videos/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/video-01.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/video-01.mp4",
           "details": {
             "telegram_post": "abhazbooking/5118",
-            "telegram_url": "https://t.me/abhazbooking/5118"
+            "telegram_url": "https://t.me/abhazbooking/5118",
+            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/video-01-poster.jpg"
           }
         }
       ]
@@ -68314,7 +68396,11 @@
           },
           {
             "kind": "price",
-            "text": "13000₽/сутки. При бронировании от 5 суток скидка 10%. Праздничные цены могут меняться. Стоимость ночи с 10 на 11 января уточните при бронировании."
+            "text": "13000₽/сутки. При бронировании от 5 суток скидка 10%."
+          },
+          {
+            "kind": "price",
+            "text": "Цены в новогодние праздники динамические, могут меняться, уточните личным сообщением."
           },
           {
             "kind": "price",
@@ -70854,6 +70940,7 @@
               "• мангальная зона;",
               "• качели и гамаки;",
               "• охраняемая парковка.",
+              "• в лобби установлена станция аренды карманных Wi-Fi роутеров (удобно брать интернет с собой на прогулки по городу)",
               "Для гостей предусмотрены собственный оборудованный пляж через дорогу и пляжный инвентарь."
             ]
           },
@@ -70878,66 +70965,6 @@
           {
             "kind": "price",
             "text": "Реб. — от 5 до 12 лет"
-          },
-          {
-            "kind": "price",
-            "text": "1–30 ноября"
-          },
-          {
-            "kind": "price",
-            "text": "Завтрак:"
-          },
-          {
-            "kind": "price",
-            "text": "4490₽ Стандарт"
-          },
-          {
-            "kind": "price",
-            "text": "3590₽ Стандарт 1-мест."
-          },
-          {
-            "kind": "price",
-            "text": "6520₽ Семейный"
-          },
-          {
-            "kind": "price",
-            "text": "6990₽ Люкс"
-          },
-          {
-            "kind": "price",
-            "text": "1280₽ +1 взр."
-          },
-          {
-            "kind": "price",
-            "text": "1020₽ +1 реб."
-          },
-          {
-            "kind": "price",
-            "text": "Полупансион:"
-          },
-          {
-            "kind": "price",
-            "text": "4960₽ Стандарт"
-          },
-          {
-            "kind": "price",
-            "text": "3970₽ Стандарт 1-мест."
-          },
-          {
-            "kind": "price",
-            "text": "6990₽ Семейный"
-          },
-          {
-            "kind": "price",
-            "text": "7470₽ Люкс"
-          },
-          {
-            "kind": "price",
-            "text": "1470₽ +1 взр."
-          },
-          {
-            "kind": "price",
-            "text": "1180₽ +1 реб."
           },
           {
             "kind": "price",
@@ -76429,7 +76456,7 @@
         "prices": [
           {
             "kind": "price",
-            "text": "Ноябрь, декабрь до 24го"
+            "text": "Декабрь до 24го"
           },
           {
             "kind": "price",
@@ -76449,83 +76476,163 @@
           },
           {
             "kind": "price",
-            "text": "С 25 декабря по 10 января, Новый год🎄"
+            "text": "С 25 декабря по 11 января, Новый год🎄"
           },
           {
             "kind": "price",
-            "text": "7700₽ - Стандарт"
+            "text": "7500₽ - Стандарт"
           },
           {
             "kind": "price",
-            "text": "8500₽ - Улучшенный стандарт"
+            "text": "8100₽ - Улучшенный стандарт"
           },
           {
             "kind": "price",
-            "text": "9900₽ - Трехместный семейный"
+            "text": "9400₽ - Трехместный семейный"
           },
           {
             "kind": "price",
-            "text": "11300₽ - Люкс"
+            "text": "10200₽ - Люкс"
           },
           {
             "kind": "price",
-            "text": "Январь с 11го"
+            "text": "Январь с 12, февраль, март"
           },
           {
             "kind": "price",
-            "text": "5000₽ - Стандарт"
+            "text": "5200₽ - Стандарт"
           },
           {
             "kind": "price",
-            "text": "5700₽ - Улучшенный стандарт"
+            "text": "5900₽ - Улучшенный стандарт"
           },
           {
             "kind": "price",
-            "text": "6300₽ - Трехместный семейный"
+            "text": "6800₽ - Трехместный семейный"
           },
           {
             "kind": "price",
-            "text": "7000₽ - Люкс"
+            "text": "7200₽ - Люкс"
           },
           {
             "kind": "price",
-            "text": "Февраль"
+            "text": "Апрель"
           },
           {
             "kind": "price",
-            "text": "4500₽ - Стандарт"
+            "text": "5500₽ - Стандарт"
           },
           {
             "kind": "price",
-            "text": "5100₽ - Улучшенный стандарт"
+            "text": "6000₽ - Улучшенный стандарт"
           },
           {
             "kind": "price",
-            "text": "5400₽ - Трехместный семейный"
+            "text": "6900₽ - Трехместный семейный"
           },
           {
             "kind": "price",
-            "text": "6100₽ - Люкс"
+            "text": "7900₽ - Люкс"
           },
           {
             "kind": "price",
-            "text": "Март, апрель"
+            "text": "Май, июнь до 10"
           },
           {
             "kind": "price",
-            "text": "4700₽ - Стандарт"
+            "text": "6500₽ - Стандарт"
           },
           {
             "kind": "price",
-            "text": "5500₽ - Улучшенный стандарт"
+            "text": "7200₽ - Улучшенный стандарт"
           },
           {
             "kind": "price",
-            "text": "6200₽ - Трехместный семейный"
+            "text": "8100₽ - Трехместный семейный"
           },
           {
             "kind": "price",
-            "text": "7000₽ - Люкс"
+            "text": "9200₽ - Люкс"
+          },
+          {
+            "kind": "price",
+            "text": "Июнь с 11"
+          },
+          {
+            "kind": "price",
+            "text": "6500₽ - Стандарт"
+          },
+          {
+            "kind": "price",
+            "text": "6700₽ - Улучшенный стандарт"
+          },
+          {
+            "kind": "price",
+            "text": "7200₽ - Трехместный семейный"
+          },
+          {
+            "kind": "price",
+            "text": "8000₽ - Люкс"
+          },
+          {
+            "kind": "price",
+            "text": "Июль, август"
+          },
+          {
+            "kind": "price",
+            "text": "8750₽ - Стандарт"
+          },
+          {
+            "kind": "price",
+            "text": "9600₽ - Улучшенный стандарт"
+          },
+          {
+            "kind": "price",
+            "text": "10100₽ - Трехместный семейный"
+          },
+          {
+            "kind": "price",
+            "text": "12000₽ - Люкс"
+          },
+          {
+            "kind": "price",
+            "text": "Сентябрь до 20"
+          },
+          {
+            "kind": "price",
+            "text": "8100₽ - Стандарт"
+          },
+          {
+            "kind": "price",
+            "text": "9000₽ - Улучшенный стандарт"
+          },
+          {
+            "kind": "price",
+            "text": "10100₽ - Трехместный семейный"
+          },
+          {
+            "kind": "price",
+            "text": "12000₽ - Люкс"
+          },
+          {
+            "kind": "price",
+            "text": "Сентябрь с 21, октябрь"
+          },
+          {
+            "kind": "price",
+            "text": "8000₽ - Стандарт"
+          },
+          {
+            "kind": "price",
+            "text": "8700₽ - Улучшенный стандарт"
+          },
+          {
+            "kind": "price",
+            "text": "9800₽ - Трехместный семейный"
+          },
+          {
+            "kind": "price",
+            "text": "11000₽ - Люкс"
           },
           {
             "kind": "price",
