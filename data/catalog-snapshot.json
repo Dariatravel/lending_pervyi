@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:01:16.030764+00:00",
+  "generated_at": "2026-12-08T02:17:40.131928+00:00",
   "schema_version": 1,
   "source": "local-sync",
   "listings_total": 259,
@@ -67234,7 +67234,6 @@
             "up-to-5"
           ],
           "food": [
-            "breakfast",
             "cafe"
           ],
           "price": [
@@ -67248,8 +67247,10 @@
           ],
           "room": [
             "pool",
+            "heated-pool",
             "terrace",
             "tv",
+            "five-plus",
             "two-room-plus"
           ],
           "stay": [
