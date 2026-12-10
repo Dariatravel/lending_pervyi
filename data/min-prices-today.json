@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T13:05:41.205561+03:00",
+  "generated_at": "2026-12-10T15:32:12.288584+03:00",
   "month": 12,
   "month_label": "в декабре",
   "prices": {
@@ -169,6 +169,7 @@
     "chernomorskaya-1-kvartira-2k-1744": 2027,
     "chernomorskaya-kvartira-suhum-1201": 2027,
     "damira-otel-v-tsentre-goroda-2830": 2027,
+    "delfin-domiki-3024": 2027,
     "demi-mokko-dva-domika-3353": 2027,
     "diar-domiki-s-basseynom-4192": 2027,
     "domiki-u-mariny-otdyh-u-morya-3922": 2027,
@@ -225,6 +226,7 @@
     "nasta-gostevoy-dom-3249-2": 2027,
     "neanila-eko-domiki-4308": 2027,
     "nebosvod-domik-afreym-v-uedinennom-meste-4640": 2027,
+    "nikopsiya-domiki-3015": 2027,
     "oliva-domiki-4671": 2027,
     "palma-gostevoy-dom-4071": 2027,
     "palma-kvartira-3k-ldzaa-1080": 2027,
@@ -239,6 +241,7 @@
     "plyazhnyy-kompleks-151-na-beregu-4620": 2027,
     "plyazhnyy-kompleks-151-na-beregu-bronirovanie-2027-5456": 2027,
     "prostornaya-kvartira-5k-1695": 2027,
+    "pshada-otel-s-pitaniem-u-sosnovogo-plyazha-2889": 2027,
     "rancho-elivel-mini-otel-2938": 2027,
     "rayskiy-bereg-mini-otel-3277": 2027,
     "rd-otel-v-gagre-4561": 2027,
@@ -272,6 +275,7 @@
     "vista-mare-otdelnyy-dom-pod-klyuch-s-basseynom-5382": 2027,
     "vista-mare-pervyy-etazh-doma-pod-klyuch-s-basseynom-5336": 2027,
     "vista-mare-vtoroy-etazh-doma-pod-klyuch-s-basseynom-5360": 2027,
+    "yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109": 2027,
     "yuzhnoe-utro-apartamenty-na-6-spalnyh-mest-s-vidom-na-more-ldzaa-1152": 2027,
     "zarechnyy-etazh-v-dome-pod-klyuch-1669": 2027,
     "zhasmin-mini-otel-3736": 2027
