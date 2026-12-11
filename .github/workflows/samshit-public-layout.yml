@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           failed=0
-          for pair in samshit:samshit-domiki-i-nomera-u-zapovednika-2677 sunny-home:sanni-houm-domiki-s-basseynom-4731 mulberry:mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074; do
+          for pair in samshit:samshit-domiki-i-nomera-u-zapovednika-2677 sunny-home:sanni-houm-domiki-s-basseynom-4731 mulberry:mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074 beach-151:plyazhnyy-kompleks-151-na-beregu-4620; do
             hotel="${pair%%:*}"
             slug="${pair#*:}"
             if ! python scripts/kira_public_export.py --hotel "$hotel" --optimize-media --apply; then
