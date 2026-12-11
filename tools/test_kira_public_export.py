@@ -40,6 +40,22 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(k.apply_snapshot(result, self.data), result)
         self.assertTrue(soup.select_one(".guest-conditions").has_attr("hidden"))
 
+    def test_telegram_sections_are_removed_without_losing_crm_media(self):
+        for section_id in ("supplemental-comments", "room-overviews"):
+            with self.subTest(section_id=section_id):
+                soup = BeautifulSoup(self.page, "html.parser")
+                section = soup.new_tag("section", id=section_id)
+                section.string = "Старые материалы Telegram"
+                soup.select_one(".hotel-media-section").insert_after(section)
+                result = k.apply_snapshot(str(soup), self.data)
+                published = BeautifulSoup(result, "html.parser")
+                self.assertIsNone(published.find(id=section_id))
+                self.assertCountEqual(
+                    [item["data-crm-media-id"] for item in published.select("[data-crm-media-id]")],
+                    [item["id"] for item in self.rows],
+                )
+                self.assertEqual(k.apply_snapshot(result, self.data), result)
+
     def test_title_and_address_do_not_replace_description_beach_or_capacity(self):
         decorated = {**self.data, "guest_title":"Новое имя <дом>", "guest_address":"Гагра, тестовый адрес"}
         soup = BeautifulSoup(k.apply_snapshot(self.page, decorated), "html.parser")
