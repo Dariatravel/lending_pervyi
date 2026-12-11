@@ -131,13 +131,15 @@ async function trimRuntimeCache() {
 async function networkFirst(request) {
   const cache = await caches.open(RUNTIME_CACHE);
   const html = isHtmlRequest(request);
+  const siteScript = new URL(request.url).pathname === "/scripts.min.js";
 
   // Запрос живёт своей жизнью: даже если мы ответим гостю из кэша по таймеру,
   // он дойдёт до конца и положит свежую версию на следующий раз.
   // Ответ отдаём сразу, не дожидаясь полного тела: проверка на пустой HTML идёт
   // по отдельной копии и гостя не задерживает.
-  const network = fetch(request)
+  const network = fetch(request, siteScript ? { cache: "no-cache" } : undefined)
     .then((response) => {
+      if (siteScript && response.status >= 500) return undefined;
       if (canCacheResponse(response)) {
         const forCheck = response.clone();
         const forCache = response.clone();
@@ -153,7 +155,7 @@ async function networkFirst(request) {
   if (fast) return fast;
 
   // Сеть молчит дольше пяти секунд. Кэш этой страницы лучше белого экрана.
-  const cached = await cache.match(request);
+  const cached = await cache.match(request) || (siteScript ? await caches.match(request) : undefined);
   if (cached) return cached;
 
   const slow = await Promise.race([network, afterDelay(HARD_FALLBACK_MS)]);
@@ -204,7 +206,7 @@ self.addEventListener("fetch", (event) => {
 
   if (!isSameOrigin(requestUrl)) return;
 
-  if (isHtmlRequest(request) || isJsonRequest(requestUrl)) {
+  if (isHtmlRequest(request) || isJsonRequest(requestUrl) || requestUrl.pathname === "/scripts.min.js") {
     event.respondWith(networkFirst(request));
     return;
   }
