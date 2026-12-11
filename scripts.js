@@ -843,7 +843,9 @@
 
   function gallerySrcFromVideo(video) {
     if (!video) return "";
-    return video.querySelector("source")?.getAttribute("src") || video.getAttribute("src") || "";
+    const source = video.querySelector("source");
+    return source?.getAttribute("src") || video.getAttribute("src") ||
+      source?.dataset.videoSrc || video.dataset.videoSrc || "";
   }
 
   function galleryItemFromNode(node) {
@@ -983,6 +985,14 @@
     openGalleryLightboxAtKey(normalizeGallerySrc(src));
   }
 
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const video = event.target.closest('video.local-video[role="button"]');
+    if (!video) return;
+    event.preventDefault();
+    openInlineGalleryVideoLightbox(video);
+  });
+
   function renderGalleryItem(index) {
     if (!galleryItems.length) return;
     galleryIndex = (index + galleryItems.length) % galleryItems.length;
@@ -999,7 +1009,6 @@
     if (item.type === "video" && lightboxVideo) {
       const source = document.createElement("source");
       source.src = item.src;
-      source.type = "video/mp4";
       lightboxVideo.appendChild(source);
       lightboxVideo.setAttribute("aria-label", item.alt || "Видео объекта");
       lightboxVideo.hidden = false;
@@ -2258,7 +2267,7 @@
 
     roots.forEach((root) => {
       root.querySelectorAll("video").forEach((video) => {
-        if (video.hasAttribute("data-gallery-poster") && video.preload === "none") return;
+        if (video.preload === "none") return;
         const hasSrc = Boolean(video.getAttribute("src"));
         const hasSourceChild = Boolean(video.querySelector("source[src]"));
         if (!hasSrc && !hasSourceChild) return;
@@ -5596,6 +5605,11 @@
       ".media-grid video.local-video, .hotel-media-section video.local-video, .comment-media-grid video.local-video, .comment-review-grid video.local-video, .blog-article__media-gallery video"
     );
     if (!video) return;
+    if (video.dataset.videoSrc || video.querySelector("source[data-video-src]")) {
+      event.preventDefault();
+      openInlineGalleryVideoLightbox(video);
+      return;
+    }
     if (isVideoControlsClick(video, event)) return;
     event.preventDefault();
     openInlineGalleryVideoLightbox(video);

@@ -114,7 +114,7 @@ def validate(data, slug=SLUG):
 
 def media_key(item):
     file = item if item.name == "img" else item.find("source")
-    url = urlsplit(file.get("src", "") if file else "")
+    url = urlsplit((file.get("src") or file.get("data-video-src", "")) if file else "")
     path = url.path.lstrip("/")
     if url.scheme == "https" and url.hostname == "media.xn--80aacbklan7f0b.xn--p1ai":
         return path
@@ -171,6 +171,16 @@ def crm_gallery(frame, data):
         original = existing.get(key)
         if original is not None:
             original["data-crm-media-id"] = record["id"]
+            if original.name == "video":
+                original["preload"] = "none"
+                original.attrs.pop("controls", None)
+                original["role"] = "button"
+                original["tabindex"] = "0"
+                original["aria-label"] = "Открыть видео"
+                for source in original.select("source[src]"):
+                    source["data-video-src"] = source.attrs.pop("src")
+                if original.has_attr("src"):
+                    original["data-video-src"] = original.attrs.pop("src")
             item = str(original)
         else:
             url = escape("https://storage.yandexcloud.net/abhazbereg-media/" + key, quote=True)
@@ -179,7 +189,7 @@ def crm_gallery(frame, data):
                 title = data["guest_title"] or "Гостевой комплекс"
                 item = f'<img {attrs} src="{url}" alt="{escape(title, quote=True)}" loading="lazy"/>'
             else:
-                item = f'<video {attrs} class="local-video" controls="" playsinline="" preload="metadata"><source src="{url}"/></video>'
+                item = f'<video {attrs} class="local-video" role="button" tabindex="0" aria-label="Открыть видео" playsinline="" preload="none"><source data-video-src="{url}"/></video>'
             item = str(BeautifulSoup(item, "html.parser"))
         groups.setdefault(record["group"], []).append(item)
     sections = []
