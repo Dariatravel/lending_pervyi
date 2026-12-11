@@ -1,0 +1,313 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Кухня общая/мангал",
+    "Место для курения": null,
+    "Минимум ночей": 3,
+    "Парковка": "за воротами под видеонаблюдением.",
+    "Питание": null,
+    "Правила проживания": null,
+    "С питомцами": "Можно с маленькими собаками (до 5 кг)",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "",
+      "title": "Однокомнатный домик"
+    },
+    {
+      "badge": "",
+      "title": "Двухкомнатный домик"
+    },
+    {
+      "badge": "",
+      "title": "Окрестности Санни Хоум"
+    }
+  ],
+  "guest_address": "Пицунда, пос. Цитрусовый, ул. Цитрусовая, 6",
+  "guest_description": "✔️ДОМИКИ:\nДесять однокомнатных домиков. Размещение до 5 человек.\nВ домиках двуспальная и двухъярусная кровати, прикроватные тумбочки, шкаф. Доп место для 5 человека - раскладная кровать. Сан узел с душем.\nОдин двухкомнатный домик. Размещение до 6 человек.\nСпальные места: двуспальная и односпальная кровати в одной комнате, двухъярусная кровать в другой. Для 6 человека - раскладная кровать.\nОснащение во всех домиках: кондиционер, телевизор, Wi‑Fi, холодильник, фен.\nУ каждого домика веранда со столиком и стульями.\n\n✔️ТЕРРИТОРИЯ:\nУхоженная закрытая территория.\nБассейн с подогревом и шезлонгами.\nЗоны отдыха со столами и стульями под зонтиками, кресла-качели у бассейна.\nЛетняя кухня для самостоятельного приготовления со всем необходимым: холодильник, газовая плита, микроволновая печь, чайник, столы и лавки.\nМангальная зона.\nДля детей есть горка с домиком, батут, качели.\nПарковка за воротами под видеонаблюдением.",
+  "guest_highlights": "У каждого домика веранда со столиком и стульями.\nУхоженная закрытая территория.\nБассейн с подогревом и шезлонгами.",
+  "guest_nearby": "До оборудованного пляжа 5 минут пешком через красивый сосновый бор. Пляж сосновый галечный, море чистое. \n\nВ шаговой доступности продуктовый магазин, столовая, кафе, остановка общественного транспорта.\nВ 15 минутах езды на машине центр Пицунды. В 25 минутах езды - Гагра.",
+  "guest_summary": null,
+  "guest_title": "\"САННИ ХОУМ\" домики с бассейном",
+  "hotel_id": "565686d4-baa4-439a-807d-42667a97e0be",
+  "media": [
+    {
+      "group": "",
+      "id": "144a8835-8c23-407f-8855-0a3bcf4d2f53",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/2fd7142dd7a3f7bbf2809db65e8b503e6878e28c6afc8c21a6aa692686d424a0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "5710dc61-9938-47f8-b1b1-b3348a2ed897",
+      "key": "media/videos/hotels/sanni-houm-domiki-s-basseynom-4731/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "91f3d306-f3db-451b-8f07-db57332064cc",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/7b6cbeb287f80cfa36618ae96429a738801c68c320bc6c98bbf011a6cfe78eda.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "772c2375-f906-4f60-aa26-2e84210408c5",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/d4d268293cc0f58e72755da862c826bcdc10adfbef808092199d6e39563db1fa.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "8388fca4-ac42-4f79-a275-c248ea1b1393",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/6c38016b5f28cbf7a8091d4d8aa3f64e811c7b6549e1903ec26992ff511628b8.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "d69ee207-f159-41a9-b7a5-b5157f169070",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/76994ca8f4c829e484ec7797984b10c4192be572e022aa06b4e02317281a5732.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "46ab274a-5973-4cbd-aaf8-7eae422c0587",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/b8e2b96113c9a81da2bd8bdddc0a200d702d0d7534fa2f9faeb37d7ed6637600.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Окрестности Санни Хоум",
+      "id": "d66e94ca-bd22-42c0-b0e6-1879af970409",
+      "key": "media/hotels/sanni-houm-domiki-s-basseynom-4731/supplemental/block-01/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "33663aa2-8834-45ec-8c09-d4d7d35a12d8",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/3c05210ba9d3360b8057e390aba2286a7bb4f2d8800dfafe36801f7525ae7b9d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "84a7e729-d279-4669-a181-89efb3784031",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/aebf3a73ad217c8e2fe980e3f130e3218e08c88bbd2cb6e6444bcfcf6d589243.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "49ca1b81-3d39-4a18-8636-faa675b96598",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/3e3b20eb660935c66380c16be7f11900a544cb17159138a810d18938e7e6a30c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "3e28c7ff-1761-4652-8aa7-a7edd6c06505",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/d3c3666705a9872bc04633672801f5c139226981f64bbc94baa355aff2d13140.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "49097bb8-fbd4-4571-b448-bb58aa6e868d",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/e12f6fc30a2213f27e5802b2b714c803110e39cd9b8a0650bb8d05a94c5ed1a8.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "610750c8-5b96-42dc-a9aa-9e2e708cd08d",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/703c9f299fd9089a857786e0e73c5823bb259a460818ab43f8c6d623fbe06514.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "e41aabf5-9804-4db0-991d-442775dd63df",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/0b5da5a56afa7388cac2d3c637a0a31cc273039c9da78482c29d1feaeb450568.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "a4d0ecba-dc63-433c-916e-c6a7d47b6f72",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/387712019d7833e7d3c910555893f87c8897bea6d05a82c3b5a4908fb1308dcf.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "b7a8d42a-f8bc-4277-9693-ad32508a566e",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/2563b45772233a9d99bd6c69502cbc68e0ddba27efd7acc1599cf35cda6f8d3f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "87d31426-9a1d-4e28-a138-5eaa6c0e2d85",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/f67975f3495c13d8defcef30b79040ed39ada4942545c8ffbd0c6e3b2f78d370.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "ea3680f6-68f3-4f44-a490-b04bf855df42",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/c15756ed6683800406d8c0328fa71a353a237738c7e0bf60f2fbe2593ef7ac16.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "3a0860e9-777b-44dc-b0f2-8ae4a421a6c5",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/2900021cccdbb749ab93daae24d0882eea74697227d46c4ca8a2439940ee797b.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "74c6da33-d90e-45bc-bc5f-bffc15a33896",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/47d70978db438ab742a92c555c428f09d4483b7eefeb3651f8e5aa40f13c4ce6.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "d6ed8eaf-59c4-425b-98b0-e9cfbcaa31a0",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/d7dfa63ec9c2d56c0cf420737370731a18c3ba1d2b522e04818ff7f3eef8adfe.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "50a5719c-0e4f-45c8-93a7-d236ea9af3a9",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/2edce2af650f9a5dba834dec10ef97812715e95ce8000be4ad2ce6efa0701d9d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "fd20a265-09de-41fd-95ba-edabff497f4b",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/f5e83a94c44a5f61b1d4346d847335fbb0386af15ea6c658f6ee3f671cd18dbf.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "64590ba2-0c11-4f15-a721-9aeeb7fc783c",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/8f085fa9c8d0a21d1319f871bd242cc7e77238bd6097cd184306d9de09e7c460.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "029a4bb3-6832-45de-a3ea-086dfd4e1304",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/add34c5688396a18594dad715491b3370d376f8d68bd0a644208a1bbd0b1a9ef.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "afc8ec08-7cac-4a4b-af69-e2f4567022f2",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/327f4e64ec1c78f92f4b2c102facc70e65b21ef821e184cfe14fe3f2c09445ca.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "bcc0b0f8-25e6-4da3-86f0-7c3877f53ea9",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/e74e7f4455aaa2d9402e71c03fe51e7e98be98bdb641b8a32f84efd88688649a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f428978a-677b-4843-9097-7b2cce9f20d1",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/ad2b3a7f1f803aea8a0dfcd002c4554fc249c935de8b486b3782b952aa18f75d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "aea6372c-4ac8-49f7-b297-6e5be4d47736",
+      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/e7ef1501328df1a685f69a724c26d74c96150942d00947a7a05bb343ccd2e26f.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "4000₽ - июнь\n6500₽ - июль\n7000₽ - август\n4000₽ - сентябрь\n3500₽ - октябрь",
+        "mode": "rows",
+        "note": "(за четырехместное размещение)",
+        "rows": [
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "6500",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          },
+          {
+            "amount": "500",
+            "extra": true,
+            "note": "",
+            "period": "доп. место"
+          }
+        ],
+        "title": "Однокомнатный домик"
+      },
+      {
+        "freeText": "6000₽ - июнь\n8500₽ - июль\n9000₽ - август\n7500₽ - сентябрь\n5500₽ - октябрь",
+        "mode": "text",
+        "note": "(за шестиместное размещение)",
+        "rows": [
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "9500",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "7500",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "октябрь, ноябрь"
+          }
+        ],
+        "title": "Двухкомнатный домик"
+      }
+    ]
+  },
+  "slug": "sanni-houm-domiki-s-basseynom-4731"
+}

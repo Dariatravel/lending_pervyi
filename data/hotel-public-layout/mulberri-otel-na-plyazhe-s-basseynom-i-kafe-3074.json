@@ -1,0 +1,509 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": "Возвратный депозит – 5000 руб. наличными. Возвращается после сдачи номера при условии сохранности имущества отеля.",
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Мангальная зона, разогреть еду можно в столовой, но кухни общей нет",
+    "Место для курения": null,
+    "Минимум ночей": 3,
+    "Парковка": "небольшая парковка",
+    "Питание": "Кафе-столовая с линией раздачи (завтраки от 200₽/чел).",
+    "Правила проживания": null,
+    "С питомцами": "Без животных",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор пляжа",
+      "title": "Пляж у отеля \"Мулберри\" 😎☀️🌊"
+    },
+    {
+      "badge": "",
+      "title": "Люкс с собственным выходом к морю 1 этаж"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Люкс номер 3 этаж"
+    },
+    {
+      "badge": "",
+      "title": "Люкс номер 4 этаж"
+    },
+    {
+      "badge": "",
+      "title": "Комфорт с видом на море, 2 этаж"
+    },
+    {
+      "badge": "",
+      "title": "Комфорт с видом на море, 3 этаж"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Комфорт с видом на море, 4 этаж"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Комфорт с выходом к бассейну, 1 этаж"
+    },
+    {
+      "badge": "",
+      "title": "Комфорт с видом на горы и бассейн, 2 этаж"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Комфорт с видом на горы и бассейн, 3 этаж"
+    },
+    {
+      "badge": "",
+      "title": "Комфорт с видом на горы и бассейн, 4 этаж"
+    },
+    {
+      "badge": "",
+      "title": "Кафе-бар и столовая в отеле"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️НОМЕРА: \n \n36 номеров с прямым видом на море или с видом на окрестные горушки/ двор и бассейн. \nВсе номера с балконами, номера первого этажа с террасами. \nФен, сушилка для вещей, чайник, мини-холодильник, кондиционер, ТВ, удобная и качественная мебель. Полотенца, одноразовая косметика. \nВарианты размещения: люксы двухкомнатные с собственной кухней (размещение до 5 человек) и комфорты однокомнатные с видом на море/либо на горы (размещение до 4 человек). \n\n✔️ ТЕРРИТОРИЯ:\nПервая береговая линия, выход сразу на пляж. Широкая береговая полоса, мелкая галька с песчаными полосами.\nВместительный бассейн с системой фильтрации и морской водой, детская зона, подсветка.\nМини-зоопарк с совушками, цесарками, попугайчиками, утками и прудик с большими разноцветными рыбами.\nМангальная зона и собственное крытое кафе с линией раздачи и приятными ценами.\nНа территории небольшая парковка.",
+  "guest_highlights": "Первая береговая линия, выход сразу на пляж. Широкая береговая полоса, мелкая галька с песчаными полосами.\nВместительный бассейн с системой фильтрации и морской водой, детская зона, подсветка.\nМангальная зона и собственное крытое кафе с линией раздачи и приятными ценами.",
+  "guest_nearby": "Рядом есть детская площадка в 2 минутах. Остановка конечная маршруток. Несколько магазинов: продуктовые и хозяйственные. Вино, фрукты, сувениры. Аптека. \nЕсть экскурсионные точки магазины. Столовая, кафе и бар.",
+  "guest_summary": null,
+  "guest_title": "\"МУЛБЕРРИ\" отель на пляже с бассейном и кафе",
+  "hotel_id": "a46f6ae2-266b-43af-a3c9-2d6bc7f15afd",
+  "media": [
+    {
+      "group": "",
+      "id": "2999d3bc-d838-4adb-a5d4-fbcbbb99299d",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "b06394e5-d817-4f0d-b6f7-d0feeeb9a374",
+      "key": "media/videos/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "03449b61-df1f-4fa2-a730-e348bc206670",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/d5d3696d9b933f40c8874946f46845ecaf794d0b37dd4f09d6e998f3471f6813.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "9fbf2cda-50fe-4896-a94d-46d6c444990d",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "730e0f02-a6d2-4804-94fd-eb02fe72cd68",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f5b6ef27-5caf-4fd4-88df-9625bdbf380e",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "ba2ff787-3eae-41b6-b9b0-1372f3fdef5b",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "476a1187-9b95-47a5-aa10-9218e777833d",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "960b82e8-b22c-4e99-b95e-ad3ee6fcbad6",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "180df0b8-0774-48b5-b07d-e09e70f3313c",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c52c0132-bf7f-439b-a0c8-6bb10a051bee",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Пляж у отеля \"Мулберри\" 😎☀️🌊",
+      "id": "a29677bc-3d31-4f6a-87d5-aa9a565f1865",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-01/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Пляж у отеля \"Мулберри\" 😎☀️🌊",
+      "id": "88017cda-772b-4f77-9a75-f17f82500448",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-01/video-02.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Люкс с собственным выходом к морю 1 этаж",
+      "id": "91b8bbb7-11b6-4887-ba86-ec2b2082498b",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-02/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Люкс номер 3 этаж",
+      "id": "3559bfef-5491-4e8b-8dc1-e74622b8fe7c",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-03/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Люкс номер 4 этаж",
+      "id": "a5ab2506-38ca-4fac-858d-eb4dfaade31c",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-04/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на море, 2 этаж",
+      "id": "88e17e1b-cf5f-46ce-95bc-47b6791f906f",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-05/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на море, 2 этаж",
+      "id": "2cf3b047-a96c-4d2e-8448-badf20b36572",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-06/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на море, 3 этаж",
+      "id": "1c5207bf-9944-4bfd-be63-07a16b383d91",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-07/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на море, 3 этаж",
+      "id": "888eba65-a133-47fa-9d6c-3b6594a9cb9c",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-08/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на море, 4 этаж",
+      "id": "2996d9cd-3ca2-4744-ad5f-eeca607d2648",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-09/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на море, 4 этаж",
+      "id": "c17e9ab3-e53e-41f6-b52a-b013f5318426",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-10/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с выходом к бассейну, 1 этаж",
+      "id": "4101d602-5123-4398-84f5-3f27e5e2eca9",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/video/a6c6e2cf-5b8d-4faf-926e-f0e04915e954.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на горы и бассейн, 2 этаж",
+      "id": "d6e4d9a7-ae8e-4854-a134-b2a51c20e02e",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-11/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на горы и бассейн, 3 этаж",
+      "id": "78a165a7-6f55-428b-a4d0-69a97a3193e3",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-12/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт с видом на горы и бассейн, 4 этаж",
+      "id": "bdde604e-d21d-4237-bc95-a5e65bd509b5",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-13/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Кафе-бар и столовая в отеле",
+      "id": "e4dc5625-ee2c-4282-8358-ba1e8de6978d",
+      "key": "media/hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/supplemental/block-14/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "9f9ac729-e35b-4df9-85e6-edc555fac8b7",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/c5c88fea76f482e5bc4545f632c12547c720b7a15db43c3e9d8104c6b1d75194.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "72e9bc35-7000-4929-88e9-e899384984aa",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/91f30565c9ce37809c9b3d28afee0259e5e19e1793e7abd0d67b06ef66a8bf32.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "abd7ddf6-36d5-4387-ab6d-c19c1b401592",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/063f475a94e611f9e3cca2ab6b251aeee68e4043278b95b8628ffc846c50300f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c49bd571-8781-4c8e-a434-c8f8545ad8bd",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/770130602d7d29ab0b200e3a1050f885ab3473559e5c8156ae84bcdbb822ef6d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "bcc5c587-e425-438f-a447-4e58309f6594",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/23a48572c0cb09c7ed4a58c4bf1b8826b89b198a869cb9b71c1ea2feaa938888.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "769aef6f-a1e4-4719-81e5-be63a9c1d7d9",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/7327e99ce78a2ce5c9d191913511a1e5c1b7d4a37a91584c6c6cbddee91de3a7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт с выходом к бассейну, 1 этаж",
+      "id": "47769f59-4b8d-4a90-b142-1c9074d710a7",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/4de6769ad0e70077aa8bbfdea0a390803d884a698cf995ac4b66768aa14dacd5.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт с выходом к бассейну, 1 этаж",
+      "id": "8ccc31c7-8df6-4488-b885-fec6aafb8306",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/b29871dbcca3ef0a1319463a2ecaac15122a236e3e79b330c463c096c443c2a7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт с выходом к бассейну, 1 этаж",
+      "id": "06c86410-25ca-4e85-94ce-f17030faa2a2",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/753786d8000916bc7526e016dbb6f009871f980a1a15eaedb3c69dc5d9da8a6c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт с выходом к бассейну, 1 этаж",
+      "id": "f2d1cf88-3923-467c-a610-79f0de650eb4",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/be94c525bcbdc65f38dff99ce9c771c8dff808ba0ce846b191470b1fdb7e7ca6.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт с выходом к бассейну, 1 этаж",
+      "id": "7bb7f91d-3cfc-4be8-945c-dd2bdeb6f837",
+      "key": "media/photobank/a46f6ae2-266b-43af-a3c9-2d6bc7f15afd/large/4fddf80c1cf30316565344a1f05b68e52fbc797fc3e8436f44c6d4c88f1dacd1.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "(стоимость указана за номер: люкс до 5 человек, комфорт до 4 человек без доп мест)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ 2027:"
+      },
+      {
+        "freeText": "10000₽ - апрель\n12000₽ - май\n15000₽ - июнь (до 15 числа)\n20000₽ - с 15 июня / июль / август / сентябрь",
+        "mode": "rows",
+        "note": " (1 этаж)",
+        "rows": [
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "апрель"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "15000",
+            "extra": false,
+            "note": "",
+            "period": "июнь (до 15 числа)"
+          },
+          {
+            "amount": "20000",
+            "extra": false,
+            "note": "",
+            "period": "с 15 июня / июль / август / сентябрь"
+          }
+        ],
+        "title": "ЛЮКС с выходом на море "
+      },
+      {
+        "freeText": "8000₽ - апрель\n10000 - май\n13000₽ - июнь (до 15 числа) \n17000₽ - с 15 июня / июль / август / сентябрь",
+        "mode": "rows",
+        "note": "(2, 3, 4 этажи)",
+        "rows": [
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "апрель"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "13000",
+            "extra": false,
+            "note": "",
+            "period": "июнь (до 15 числа)"
+          },
+          {
+            "amount": "17000",
+            "extra": false,
+            "note": "",
+            "period": "с 15 июня / июль / август / сентябрь"
+          }
+        ],
+        "title": "ЛЮКС с видом на море"
+      },
+      {
+        "freeText": "5000₽ - апрель\n9000₽ - май\n12000₽ - июнь (до 15 числа)\n15000₽ - с 15 июня / июль / август / сентябрь",
+        "mode": "rows",
+        "note": "(1 этаж)",
+        "rows": [
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "апрель"
+          },
+          {
+            "amount": "9000",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "июнь (до 15 числа)"
+          },
+          {
+            "amount": "15000",
+            "extra": false,
+            "note": "",
+            "period": "с 15 июня / июль / август / сентябрь"
+          }
+        ],
+        "title": "КОМФОРТ с выходом на море"
+      },
+      {
+        "freeText": "5000₽ - апрель \n7000₽ - май\n9000₽ - июнь (до 15 числа)\n10000₽ - июнь с 15\n12000₽ - июль / август / сентябрь ",
+        "mode": "rows",
+        "note": "(2, 3, 4 этажи)",
+        "rows": [
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "апрель"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "9000",
+            "extra": false,
+            "note": "",
+            "period": "июнь (до 15 числа)"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "июнь с 15"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "июль / август / сентябрь"
+          }
+        ],
+        "title": "КОМФОРТ с видом на море"
+      },
+      {
+        "freeText": "7000₽ - апрель \n7000₽ - май\n10000₽ - июнь \n12000₽ - июль / август / сентябрь  ",
+        "mode": "rows",
+        "note": "(1 этаж)",
+        "rows": [
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "апрель"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "июль / август / сентябрь"
+          }
+        ],
+        "title": "КОМФОРТ с выходом к бассейну и видом на окрестности"
+      },
+      {
+        "freeText": "5000₽ - апрель, май (кроме праздничных дней)\n7000₽ - июнь (до 15 числа)\n10000₽ - с 15 июня / июль / август / сентябрь",
+        "mode": "text",
+        "note": "(2, 3, 4 этаж)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "КОМФОРТ с видом на окрестности и бассейн"
+      }
+    ]
+  },
+  "slug": "mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074"
+}
