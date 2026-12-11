@@ -21,11 +21,11 @@
       "title": ""
     },
     {
-      "badge": "",
+      "badge": "Обзор домика",
       "title": "Однокомнатный домик"
     },
     {
-      "badge": "",
+      "badge": "Обзор домика",
       "title": "Двухкомнатный домик"
     },
     {
@@ -123,12 +123,6 @@
       "group": "Однокомнатный домик",
       "id": "610750c8-5b96-42dc-a9aa-9e2e708cd08d",
       "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/703c9f299fd9089a857786e0e73c5823bb259a460818ab43f8c6d623fbe06514.jpg",
-      "kind": "photo"
-    },
-    {
-      "group": "Однокомнатный домик",
-      "id": "e41aabf5-9804-4db0-991d-442775dd63df",
-      "key": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/large/0b5da5a56afa7388cac2d3c637a0a31cc273039c9da78482c29d1feaeb450568.jpg",
       "kind": "photo"
     },
     {
@@ -309,5 +303,9 @@
       }
     ]
   },
-  "slug": "sanni-houm-domiki-s-basseynom-4731"
+  "slug": "sanni-houm-domiki-s-basseynom-4731",
+  "web_media": {
+    "aea6372c-4ac8-49f7-b297-6e5be4d47736": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/bc6bc928ff937a2d28934299bc303aaff784097902b1c489569930ca56a7c602.webp",
+    "f428978a-677b-4843-9097-7b2cce9f20d1": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/d850c4f6017655ea3958324164becfaea5f1390a15e9970813f8f040324afd35.webp"
+  }
 }
