@@ -2824,7 +2824,7 @@
     const filters = row?.details?.filters || {};
     const city = extractCityFromSummary(source) || CITY_LABELS[firstValue(filters.city)] || "Абхазия";
     const distance = extractDistanceFromSummary(source) || DISTANCE_BY_FILTER[firstValue(filters.distance)] || "до пляжа";
-    const capacity = row?.capacity_text || extractCapacityFromSummary(source) || "размещение уточняйте";
+    const capacity = extractCapacityFromSummary(source) || "размещение уточняйте";
     return `${city}. ${distance}, ${capacity}.`;
   }
 
@@ -2859,7 +2859,7 @@
       const distance = extractDistanceFromSummary(source) || DISTANCE_BY_FILTER[firstValue(filters.distance)];
       if (distance) lines.push(`🏖 ${distance}`);
     }
-    const capacity = row?.capacity_text || extractCapacityFromSummary(source);
+    const capacity = extractCapacityFromSummary(source);
     if (capacity) lines.push(`👥 ${capacity}`);
     return lines.join("\n");
   }
