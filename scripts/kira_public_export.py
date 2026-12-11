@@ -113,7 +113,7 @@ def validate(data, slug=SLUG):
 
 
 def media_key(item):
-    file = item if item.name == "img" else item.find("source")
+    file = item if item.name == "img" else item.find("source") or item
     url = urlsplit((file.get("src") or file.get("data-video-src", "")) if file else "")
     path = url.path.lstrip("/")
     if url.scheme == "https" and url.hostname == "media.xn--80aacbklan7f0b.xn--p1ai":
@@ -520,6 +520,8 @@ def apply_snapshot(page, data, slug=SLUG):
         page = page[:start] + summary_html + page[end:]
     marker = "data-samshit-guest" if slug == SAMSHIT_SLUG else "data-kira-guest" if slug == SLUG else "data-crm-guest"
     page = page.replace('<main class="hotel-site-concept">', f'<main class="hotel-site-concept" {marker}>')
+    page = re.sub(r'(src="[^"]*scripts\.min\.js)(?:\?[^"]*)?"',
+                  r'\1?gallery=1&amp;v=crm-video-on-demand-1"', page)
     if not general_layout:
         page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
                       'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
