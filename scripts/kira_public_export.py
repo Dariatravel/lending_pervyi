@@ -318,7 +318,11 @@ def apply_snapshot(page, data, slug=SLUG):
     owner = frame.find_parent("article")
     if not owner or not owner.h2:
         raise ValueError("Галерея без заголовка")
-    replacements = []
+    # These sections are generated from Telegram replies. CRM media already
+    # includes the files selected for publication, including room overview videos.
+    replacements = [(section, "") for section in soup.select(
+        "section#supplemental-comments, section#room-overviews"
+    )]
     if not general_layout or data["media"]:
         replacements.append((owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>'))
     preview = soup.select_one(".hotel-card__gallery")
