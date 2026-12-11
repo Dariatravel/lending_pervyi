@@ -43,11 +43,20 @@ def snapshot_path(slug):
     return SNAPSHOT if slug == SLUG else SNAPSHOT.with_name(slug + ".json")
 
 
+def published_snapshot_path(slug):
+    return ROOT / "data" / "hotel-public-layout-published" / (slug + ".json")
+
+
 def has_crm_snapshot(slug):
-    return slug in HOTELS_BY_SLUG and snapshot_path(slug).is_file()
+    return published_snapshot_path(slug).is_file() or (
+        slug in HOTELS_BY_SLUG and snapshot_path(slug).is_file()
+    )
 
 
 def overlay_saved(page, slug):
+    published = published_snapshot_path(slug)
+    if published.is_file():
+        return apply_snapshot(page, json.loads(published.read_text(encoding="utf-8")), slug, preserve_empty=True)
     if slug not in HOTELS_BY_SLUG:
         return page
     path = snapshot_path(slug)
@@ -68,7 +77,11 @@ def strings(row, keys):
 
 
 def validate(data, slug=SLUG):
-    hotel = HOTELS_BY_SLUG[slug]
+    if not isinstance(data, dict):
+        raise ValueError("Неожиданный формат гостевой выгрузки")
+    hotel = HOTELS_BY_SLUG.get(slug, data.get("hotel_id"))
+    if not isinstance(hotel, str) or str(UUID(hotel)) != hotel:
+        raise ValueError("Некорректный идентификатор отеля")
     extra = ("guest_summary", "guest_highlights") if "guest_summary" in data else ()
     schema(data, ("hotel_id", "slug", "guest_title", "guest_address", "guest_description", "guest_nearby", "conditions", "media", "groups", "prices", *extra, *(("web_media",) if "web_media" in data else ())))
     if data["hotel_id"] != hotel or data["slug"] != slug:
@@ -347,7 +360,7 @@ def render_prices(doc):
     return '<section id="prices" class="section hotel-price-section hotel-site-concept__detail-section"><article class="card price-card">' + "".join(lines) + '</article></section>'
 
 
-def apply_snapshot(page, data, slug=SLUG):
+def apply_snapshot(page, data, slug=SLUG, *, preserve_empty=False):
     validate(data, slug)
     general_layout = slug != SLUG
     soup = BeautifulSoup(page, "html.parser")
@@ -365,11 +378,11 @@ def apply_snapshot(page, data, slug=SLUG):
     # includes the files selected for publication, including room overview videos.
     replacements = [(section, "") for section in soup.select(
         "section#supplemental-comments, section#room-overviews"
-    )]
-    if not general_layout or data["media"]:
+    )] if data["media"] or not preserve_empty else []
+    if data["media"] or (not general_layout and not preserve_empty):
         replacements.append((owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>'))
     preview = soup.select_one(".hotel-card__gallery")
-    if preview and "guest_summary" in data:
+    if preview and "guest_summary" in data and (not preserve_empty or any(row["kind"] == "photo" for row in data["media"])):
         photos = [row for row in data["media"] if row["kind"] == "photo"][:4]
         main_photo = preview.select_one(".hotel-card__main-photo")
         thumbs = preview.select_one(".hotel-card__thumbs")
@@ -407,11 +420,11 @@ def apply_snapshot(page, data, slug=SLUG):
     conditions_html = ('<section class="section card guest-conditions"' + ('' if facts else ' hidden') +
                        '><h2>Условия проживания</h2><dl class="study-facts">' + facts + '</dl></section>')
     prices = soup.select_one("#prices")
-    if conditions:
+    if conditions and (facts or not preserve_empty):
         replacements.append((conditions, conditions_html))
-    elif not general_layout:
+    elif not conditions and not general_layout:
         raise ValueError("Нет блока условий")
-    elif not prices:
+    elif not conditions and not prices:
         raise ValueError("Нет блока цен для размещения условий")
 
     if data["prices"] is not None:
@@ -444,7 +457,7 @@ def apply_snapshot(page, data, slug=SLUG):
     frame_section = soup.select_one(".hotel-site-concept__detail-main > .hotel-media-section")
     source_summaries = [block for block in frame_section.find_previous_siblings()
                         if block.find("h2") and block.h2.get_text(strip=True).rstrip(":").casefold() == "об объекте"]
-    if "guest_summary" in data:
+    if "guest_summary" in data and (not preserve_empty or data["guest_summary"]):
         text = "".join("<p>" + guest_inline(line) + "</p>" for line in (data["guest_summary"] or "").splitlines() if line.strip())
         html = '<article class="section card" data-crm-summary><h2>Об объекте</h2>' + text + '</article>' if text else ""
         if source_summaries:
@@ -453,7 +466,7 @@ def apply_snapshot(page, data, slug=SLUG):
             target = soup.select_one(".hotel-site-concept__detail-main > .hotel-media-section")
             offset = line_offsets[target.sourceline - 1] + target.sourcepos
             patches.append((offset, offset, html))
-    if data.get("guest_highlights") is not None:
+    if data.get("guest_highlights") is not None and (not preserve_empty or data["guest_highlights"]):
         highlights = next((a for a in soup.select(".benefit-grid article") if a.strong and
                            a.strong.get_text(strip=True).rstrip(":") == "Почему выбирают"), None)
         items = "".join("<li>" + guest_inline(line) + "</li>" for line in data["guest_highlights"].splitlines() if line.strip())
@@ -465,10 +478,14 @@ def apply_snapshot(page, data, slug=SLUG):
             offset = line_offsets[target.sourceline - 1] + target.sourcepos
             offset = page.index(">", offset) + 1
             patches.append((offset, offset, html))
-    if general_layout:
+    if general_layout and (not preserve_empty or data["guest_description"] or data["guest_nearby"]):
         sections = [section for section in frame_section.parent.select(":scope > section")
                     if section is not frame_section and section.select_one(".paragraph-blocks")
                     and not section.select_one("[data-static-important]")]
+        if preserve_empty:
+            sections = [section for section in sections
+                        if bool(data["guest_nearby"] if section.h2 and "рядом" in section.h2.get_text(strip=True).casefold()
+                                else data["guest_description"])]
         guest_text = render_description(data["guest_description"] or "", data["guest_nearby"])
         nearby = "".join("<p>" + guest_inline(line) + "</p>"
                          for line in (data["guest_nearby"] or "").splitlines() if line.strip())
@@ -486,7 +503,7 @@ def apply_snapshot(page, data, slug=SLUG):
         value = data[key]
         if key == "guest_nearby" and "guest_summary" in data and value is None:
             value = ""
-        if value is None:
+        if value is None or (preserve_empty and not value.strip()):
             continue
         details = []
         for block in soup.select("section.hotel-site-concept__detail-section"):
@@ -588,6 +605,8 @@ def main():
     parser.add_argument("--hotel", choices=PROJECTS, default="kira")
     args = parser.parse_args()
     slug, _, api = PROJECTS[args.hotel]
+    if published_snapshot_path(slug).is_file():
+        return
     general_layout = slug != SLUG
     page = ROOT / "hotels" / slug / "index.html"
     snapshot = snapshot_path(slug)
