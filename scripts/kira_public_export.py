@@ -570,6 +570,13 @@ def keep_last_published_fields(current, previous):
     if not result["media"]:
         result["media"] = previous["media"]
         result["groups"] = previous["groups"]
+    # Новые загрузки фотобанка публикует отдельный поток после кнопки «На сайт».
+    # Здесь остаются файлы прежней галереи и импортированные с сайта материалы.
+    published_ids = {row["id"] for row in previous["media"]}
+    result["media"] = [
+        row for row in result["media"]
+        if not row["key"].startswith("media/photobank/") or row["id"] in published_ids
+    ]
     return result
 
 
@@ -597,9 +604,13 @@ def main():
                 print(f"У {slug} пока нет разрешённой к публикации карточки")
                 return
             raise
-        if general_layout and snapshot.is_file():
+        if snapshot.is_file():
             previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
             data = keep_last_published_fields(data, previous)
+        else:
+            data["media"] = [
+                row for row in data["media"] if not row["key"].startswith("media/photobank/")
+            ]
     if "guest_summary" not in data:
         raise ValueError("Рабочая CRM ещё не отдаёт вторую версию публичного среза")
     if args.optimize_media:

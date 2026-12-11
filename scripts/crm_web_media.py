@@ -34,7 +34,7 @@ def encode(source, output, photo):
     )
 
 
-def optimize(data, previous):
+def optimize(data, previous, *, require_format=False):
     previous_keys = {row["id"]: row["key"] for row in previous.get("media", [])}
     old_variants = previous.get("web_media", {})
     variants = {row["id"]: old_variants[row["id"]] for row in data["media"]
@@ -63,7 +63,8 @@ def optimize(data, previous):
             variants.pop(row["id"], None)
         try:
             result = client.head_object(Bucket=BUCKET, Key=target)
-            if 0 < result["ContentLength"] < info["ContentLength"] and result["ContentType"] == content_type:
+            size = result["ContentLength"]
+            if size > 0 and (require_format or size < info["ContentLength"]) and result["ContentType"] == content_type:
                 variants[row["id"]] = target
             continue
         except ClientError as error:
@@ -108,7 +109,7 @@ def optimize(data, previous):
                 except (ClientError, BotoCoreError) as marker_error:
                     logging.warning("Не удалось записать повтор %s: %s", row["id"], marker_error)
                 continue
-            if size < info["ContentLength"]:
+            if require_format or size < info["ContentLength"]:
                 variants[row["id"]] = target
                 print(f"{row['id']}: {info['ContentLength']} → {size} байт")
     return variants
