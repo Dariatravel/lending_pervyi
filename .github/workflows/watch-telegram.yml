@@ -329,7 +329,9 @@ jobs:
             # После rebase заново накладываем сохранённую публичную карточку.
             python scripts/kira_public_export.py --saved --apply
             python scripts/kira_public_export.py --saved --apply --hotel samshit
-            git add -- hotels/kira-gostevoy-kompleks-2725/index.html hotels/samshit-domiki-i-nomera-u-zapovednika-2677/index.html
+            python scripts/kira_public_export.py --saved --apply --hotel sunny-home
+            python scripts/kira_public_export.py --saved --apply --hotel mulberry
+            git add -- hotels/kira-gostevoy-kompleks-2725/index.html hotels/samshit-domiki-i-nomera-u-zapovednika-2677/index.html hotels/sanni-houm-domiki-s-basseynom-4731/index.html hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/index.html
             if ! git diff --cached --quiet; then
               git commit -m "Сохранить рабочие поля Киры после синхронизации каталога"
             fi

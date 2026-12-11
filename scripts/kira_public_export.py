@@ -28,16 +28,27 @@ SAMSHIT_SLUG = "samshit-domiki-i-nomera-u-zapovednika-2677"
 SAMSHIT_API = "https://abhazbereg.online/api/public/samshit-layout"
 
 
+PROJECTS = {
+    "kira": (SLUG, HOTEL, API),
+    "samshit": (SAMSHIT_SLUG, SAMSHIT_HOTEL, SAMSHIT_API),
+    "sunny-home": ("sanni-houm-domiki-s-basseynom-4731", "565686d4-baa4-439a-807d-42667a97e0be",
+                   "https://abhazbereg.online/api/public/sunny-home-layout"),
+    "mulberry": ("mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074", "a46f6ae2-266b-43af-a3c9-2d6bc7f15afd",
+                 "https://abhazbereg.online/api/public/mulberry-layout"),
+}
+HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
+
+
 def snapshot_path(slug):
     return SNAPSHOT if slug == SLUG else SNAPSHOT.with_name(slug + ".json")
 
 
 def has_crm_snapshot(slug):
-    return slug in (SLUG, SAMSHIT_SLUG) and snapshot_path(slug).is_file()
+    return slug in HOTELS_BY_SLUG and snapshot_path(slug).is_file()
 
 
 def overlay_saved(page, slug):
-    if slug not in (SLUG, SAMSHIT_SLUG):
+    if slug not in HOTELS_BY_SLUG:
         return page
     path = snapshot_path(slug)
     if not path.is_file():
@@ -57,7 +68,7 @@ def strings(row, keys):
 
 
 def validate(data, slug=SLUG):
-    hotel = {SLUG: HOTEL, SAMSHIT_SLUG: SAMSHIT_HOTEL}[slug]
+    hotel = HOTELS_BY_SLUG[slug]
     extra = ("guest_summary", "guest_highlights") if "guest_summary" in data else ()
     schema(data, ("hotel_id", "slug", "guest_title", "guest_address", "guest_description", "guest_nearby", "conditions", "media", "groups", "prices", *extra))
     if data["hotel_id"] != hotel or data["slug"] != slug:
@@ -78,7 +89,7 @@ def validate(data, slug=SLUG):
         strings(row, ("id", "key", "kind", "group"))
         UUID(row["id"])
         own_bank = bool(extra and re.fullmatch(f"media/photobank/{hotel}/" + ("large" if row["kind"] == "photo" else "video") + r"/[\w-]+\.[A-Za-z0-9]+", row["key"]))
-        if row["kind"] not in ("photo", "video") or not (own_bank or re.fullmatch("media/(?:videos/)?hotels/" + re.escape(slug) + r"/[\w.-]+", row["key"])):
+        if row["kind"] not in ("photo", "video") or not (own_bank or re.fullmatch("media/(?:videos/)?hotels/" + re.escape(slug) + r"/(?:supplemental/block-[0-9]+/)?[\w.-]+", row["key"])):
             raise ValueError("Недопустимый ключ медиа")
     if len({m["id"] for m in data["media"]}) != len(data["media"]):
         raise ValueError("Повтор файла")
@@ -165,8 +176,8 @@ def crm_gallery(frame, data):
             url = escape("https://storage.yandexcloud.net/abhazbereg-media/" + key, quote=True)
             attrs = f'data-crm-media-id="{escape(record["id"], quote=True)}"'
             if record["kind"] == "photo":
-                title = "Самшит" if data["slug"] == SAMSHIT_SLUG else "Кира"
-                item = f'<img {attrs} src="{url}" alt="Фото гостевого комплекса {title}" loading="lazy"/>'
+                title = data["guest_title"] or "Гостевой комплекс"
+                item = f'<img {attrs} src="{url}" alt="{escape(title, quote=True)}" loading="lazy"/>'
             else:
                 item = f'<video {attrs} class="local-video" controls="" playsinline="" preload="metadata"><source src="{url}"/></video>'
             item = str(BeautifulSoup(item, "html.parser"))
@@ -295,9 +306,9 @@ def render_prices(doc):
 
 def apply_snapshot(page, data, slug=SLUG):
     validate(data, slug)
-    samshit = slug == SAMSHIT_SLUG
+    general_layout = slug != SLUG
     soup = BeautifulSoup(page, "html.parser")
-    gallery_selector = ".media-group-frame, .media-grid" if samshit else ".media-group-frame"
+    gallery_selector = ".media-group-frame, .media-grid" if general_layout else ".media-group-frame"
     gallery_section = soup.select_one(".hotel-media-section")
     frame = gallery_section.select_one(gallery_selector) if gallery_section else None
     if not frame:
@@ -308,7 +319,7 @@ def apply_snapshot(page, data, slug=SLUG):
     if not owner or not owner.h2:
         raise ValueError("Галерея без заголовка")
     replacements = []
-    if not samshit or data["media"]:
+    if not general_layout or data["media"]:
         replacements.append((owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>'))
     preview = soup.select_one(".hotel-card__gallery")
     if preview and "guest_summary" in data:
@@ -351,7 +362,7 @@ def apply_snapshot(page, data, slug=SLUG):
     prices = soup.select_one("#prices")
     if conditions:
         replacements.append((conditions, conditions_html))
-    elif not samshit:
+    elif not general_layout:
         raise ValueError("Нет блока условий")
     elif not prices:
         raise ValueError("Нет блока цен для размещения условий")
@@ -407,7 +418,7 @@ def apply_snapshot(page, data, slug=SLUG):
             offset = line_offsets[target.sourceline - 1] + target.sourcepos
             offset = page.index(">", offset) + 1
             patches.append((offset, offset, html))
-    if samshit:
+    if general_layout:
         sections = [section for section in frame_section.parent.select(":scope > section")
                     if section is not frame_section and section.select_one(".paragraph-blocks")
                     and not section.select_one("[data-static-important]")]
@@ -423,7 +434,7 @@ def apply_snapshot(page, data, slug=SLUG):
             start = line_offsets[frame_section.sourceline - 1] + frame_section.sourcepos
             offset = start + TagEnd(page[start:], frame_section.name).end
             patches.append((offset, offset, guest_text))
-    legacy_details = () if samshit else (("guest_description", "Об объекте"), ("guest_nearby", "✔️ Рядом"))
+    legacy_details = () if general_layout else (("guest_description", "Об объекте"), ("guest_nearby", "✔️ Рядом"))
     for key, label in legacy_details:
         value = data[key]
         if key == "guest_nearby" and "guest_summary" in data and value is None:
@@ -484,7 +495,7 @@ def apply_snapshot(page, data, slug=SLUG):
                         '><strong>Важно для гостя:</strong><ul>' + items + '</ul></article>')
     details = final.select(".hotel-site-concept__detail-main > section:has(.paragraph-blocks)")
     important = next((section for section in details if section.select_one("[data-static-important]")), None)
-    if not samshit and important and important is not details[-1]:
+    if not general_layout and important and important is not details[-1]:
         first, last = bounds(important)
         _, destination = bounds(details[-1])
         indent = page[page.rfind("\n", 0, first) + 1:first]
@@ -493,9 +504,9 @@ def apply_snapshot(page, data, slug=SLUG):
     if summary:
         # The summary precedes the detail columns.
         page = page[:start] + summary_html + page[end:]
-    marker = "data-samshit-guest" if samshit else "data-kira-guest"
+    marker = "data-samshit-guest" if slug == SAMSHIT_SLUG else "data-kira-guest" if slug == SLUG else "data-crm-guest"
     page = page.replace('<main class="hotel-site-concept">', f'<main class="hotel-site-concept" {marker}>')
-    if not samshit:
+    if not general_layout:
         page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
                       'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
     return page
@@ -517,26 +528,26 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--saved", action="store_true", help="Использовать уже проверенный снимок из текущего коммита")
-    parser.add_argument("--hotel", choices=("kira", "samshit"), default="kira")
+    parser.add_argument("--hotel", choices=PROJECTS, default="kira")
     args = parser.parse_args()
-    samshit = args.hotel == "samshit"
-    slug = SAMSHIT_SLUG if samshit else SLUG
-    page = ROOT / "hotels" / slug / "index.html" if samshit else PAGE
+    slug, _, api = PROJECTS[args.hotel]
+    general_layout = slug != SLUG
+    page = ROOT / "hotels" / slug / "index.html"
     snapshot = snapshot_path(slug)
     if args.saved:
-        if samshit and not snapshot.is_file():
+        if general_layout and not snapshot.is_file():
             return
         data = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
     else:
         try:
-            with urlopen(SAMSHIT_API if samshit else API, timeout=20) as result:
+            with urlopen(api, timeout=20) as result:
                 data = validate(json.loads(result.read(2_000_000)), slug)
         except HTTPError as error:
-            if samshit and error.code == 404:
-                print("У «Самшита» пока нет разрешённой к публикации карточки")
+            if general_layout and error.code == 404:
+                print(f"У {slug} пока нет разрешённой к публикации карточки")
                 return
             raise
-        if samshit and snapshot.is_file():
+        if general_layout and snapshot.is_file():
             previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
             data = keep_last_published_fields(data, previous)
     if "guest_summary" not in data:

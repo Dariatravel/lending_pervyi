@@ -20,15 +20,27 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install --quiet beautifulsoup4
-      - name: Обновить публичное оформление Самшита из рабочей CRM
+      - name: Обновить публичное оформление из рабочей CRM
         run: |
           set -euo pipefail
-          python scripts/kira_public_export.py --hotel samshit --apply
-          test -f data/hotel-public-layout/samshit-domiki-i-nomera-u-zapovednika-2677.json || exit 0
-          git add -- data/hotel-public-layout/samshit-domiki-i-nomera-u-zapovednika-2677.json hotels/samshit-domiki-i-nomera-u-zapovednika-2677/index.html
+          failed=0
+          for pair in samshit:samshit-domiki-i-nomera-u-zapovednika-2677 sunny-home:sanni-houm-domiki-s-basseynom-4731 mulberry:mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074; do
+            hotel="${pair%%:*}"
+            slug="${pair#*:}"
+            if ! python scripts/kira_public_export.py --hotel "$hotel" --apply; then
+              echo "::error::Не удалось обновить $slug, сохранена предыдущая версия"
+              failed=1
+              continue
+            fi
+            snapshot="data/hotel-public-layout/$slug.json"
+            if [[ -f "$snapshot" ]]; then
+              git add -- "$snapshot" "hotels/$slug/index.html"
+            fi
+          done
           if ! git diff --cached --quiet; then
             git config user.name "abhazbereg-autosync"
             git config user.email "209351708+Dariatravel@users.noreply.github.com"
-            git commit -m "Обновить публичное оформление Самшита из CRM"
+            git commit -m "Обновить публичное оформление отелей из CRM"
             git push origin HEAD:main
           fi
+          exit "$failed"
