@@ -843,6 +843,9 @@
 
   function gallerySrcFromVideo(video) {
     if (!video) return "";
+    if (video.dataset.webVideoSrc && video.canPlayType('video/webm; codecs="vp9, opus"')) {
+      return video.dataset.webVideoSrc;
+    }
     const source = video.querySelector("source");
     return source?.getAttribute("src") || video.getAttribute("src") ||
       source?.dataset.videoSrc || video.dataset.videoSrc || "";
@@ -869,6 +872,9 @@
       return {
         type: "video",
         src,
+        fallback: src === node.dataset.webVideoSrc
+          ? node.querySelector("source[data-video-src]")?.dataset.videoSrc || node.dataset.videoSrc
+          : "",
         alt: node.getAttribute("aria-label") || "Видео объекта",
         key: normalizeGallerySrc(src),
       };
@@ -1010,6 +1016,11 @@
       const source = document.createElement("source");
       source.src = item.src;
       lightboxVideo.appendChild(source);
+      if (item.fallback) {
+        const fallback = document.createElement("source");
+        fallback.src = item.fallback;
+        lightboxVideo.appendChild(fallback);
+      }
       lightboxVideo.setAttribute("aria-label", item.alt || "Видео объекта");
       lightboxVideo.hidden = false;
       const itemKey = normalizeGallerySrc(item.src);

@@ -9,7 +9,7 @@ concurrency:
 jobs:
   public-samshit-layout:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -19,15 +19,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install --quiet beautifulsoup4
+      - run: |
+          pip install --quiet beautifulsoup4 boto3 pillow
+          sudo apt-get -yq install ffmpeg
       - name: Обновить публичное оформление из рабочей CRM
+        env:
+          YANDEX_S3_ACCESS_KEY_ID: ${{ secrets.YANDEX_S3_ACCESS_KEY_ID }}
+          YANDEX_S3_SECRET_ACCESS_KEY: ${{ secrets.YANDEX_S3_SECRET_ACCESS_KEY }}
         run: |
           set -euo pipefail
           failed=0
           for pair in samshit:samshit-domiki-i-nomera-u-zapovednika-2677 sunny-home:sanni-houm-domiki-s-basseynom-4731 mulberry:mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074; do
             hotel="${pair%%:*}"
             slug="${pair#*:}"
-            if ! python scripts/kira_public_export.py --hotel "$hotel" --apply; then
+            if ! python scripts/kira_public_export.py --hotel "$hotel" --optimize-media --apply; then
               echo "::error::Не удалось обновить $slug, сохранена предыдущая версия"
               failed=1
               continue

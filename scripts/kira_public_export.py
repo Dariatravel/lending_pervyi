@@ -70,7 +70,7 @@ def strings(row, keys):
 def validate(data, slug=SLUG):
     hotel = HOTELS_BY_SLUG[slug]
     extra = ("guest_summary", "guest_highlights") if "guest_summary" in data else ()
-    schema(data, ("hotel_id", "slug", "guest_title", "guest_address", "guest_description", "guest_nearby", "conditions", "media", "groups", "prices", *extra))
+    schema(data, ("hotel_id", "slug", "guest_title", "guest_address", "guest_description", "guest_nearby", "conditions", "media", "groups", "prices", *extra, *(("web_media",) if "web_media" in data else ())))
     if data["hotel_id"] != hotel or data["slug"] != slug:
         raise ValueError("Неверная привязка карточки")
     for key in ("guest_title", "guest_address", "guest_description", "guest_nearby", *extra):
@@ -93,6 +93,18 @@ def validate(data, slug=SLUG):
             raise ValueError("Недопустимый ключ медиа")
     if len({m["id"] for m in data["media"]}) != len(data["media"]):
         raise ValueError("Повтор файла")
+    if "web_media" in data:
+        rows = {row["id"]: row for row in data["media"]}
+        variants = data["web_media"]
+        if not isinstance(variants, dict):
+            raise ValueError("Неверные версии медиа")
+        for media_id, key in variants.items():
+            row = rows.get(media_id)
+            extension = "webp" if row and row["kind"] == "photo" else "webm"
+            if not row or not isinstance(key, str) or not re.fullmatch(
+                f"media/photobank/{hotel}/web-v1/[0-9a-f]{{64}}\\.{extension}", key
+            ):
+                raise ValueError("Неверный ключ версии медиа")
     prices = data["prices"]
     if prices is not None:
         schema(prices, ("description", "groups"))
@@ -113,6 +125,8 @@ def validate(data, slug=SLUG):
 
 
 def media_key(item):
+    if item.has_attr("data-crm-original-key"):
+        return item["data-crm-original-key"]
     file = item if item.name == "img" else item.find("source") or item
     url = urlsplit((file.get("src") or file.get("data-video-src", "")) if file else "")
     path = url.path.lstrip("/")
@@ -173,6 +187,7 @@ def crm_gallery(frame, data):
             original["data-crm-media-id"] = record["id"]
             if original.name == "video":
                 original["preload"] = "none"
+                original.attrs.pop("data-web-video-src", None)
                 original.attrs.pop("controls", None)
                 original["role"] = "button"
                 original["tabindex"] = "0"
@@ -181,6 +196,10 @@ def crm_gallery(frame, data):
                     source["data-video-src"] = source.attrs.pop("src")
                 if original.has_attr("src"):
                     original["data-video-src"] = original.attrs.pop("src")
+            elif original.has_attr("data-crm-original-key"):
+                attribute = "data-gallery-src" if original.has_attr("data-gallery-src") else "src"
+                original[attribute] = "https://storage.yandexcloud.net/abhazbereg-media/" + key
+                original.attrs.pop("data-crm-original-key")
             item = str(original)
         else:
             url = escape("https://storage.yandexcloud.net/abhazbereg-media/" + key, quote=True)
@@ -191,6 +210,20 @@ def crm_gallery(frame, data):
             else:
                 item = f'<video {attrs} class="local-video" role="button" tabindex="0" aria-label="Открыть видео" playsinline="" preload="none"><source data-video-src="{url}"/></video>'
             item = str(BeautifulSoup(item, "html.parser"))
+        optimized = data.get("web_media", {}).get(record["id"])
+        if optimized:
+            tag = "img" if record["kind"] == "photo" else "video"
+            node = BeautifulSoup(item, "html.parser").find(tag)
+            url = "https://storage.yandexcloud.net/abhazbereg-media/" + optimized
+            if record["kind"] == "photo":
+                node["data-crm-original-key"] = key
+                attribute = "data-gallery-src" if node.has_attr("data-gallery-src") else "src"
+                node[attribute] = url
+                node.attrs.pop("srcset", None)
+                node.attrs.pop("data-gallery-srcset", None)
+            else:
+                node["data-web-video-src"] = url
+            item = str(node)
         groups.setdefault(record["group"], []).append(item)
     sections = []
     for title, items in groups.items():
@@ -521,7 +554,7 @@ def apply_snapshot(page, data, slug=SLUG):
     marker = "data-samshit-guest" if slug == SAMSHIT_SLUG else "data-kira-guest" if slug == SLUG else "data-crm-guest"
     page = page.replace('<main class="hotel-site-concept">', f'<main class="hotel-site-concept" {marker}>')
     page = re.sub(r'(src="[^"]*scripts\.min\.js)(?:\?[^"]*)?"',
-                  r'\1?gallery=1&amp;v=crm-video-on-demand-1"', page)
+                  r'\1?gallery=1&amp;v=crm-video-on-demand-2"', page)
     if not general_layout:
         page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
                       'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
@@ -544,6 +577,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--saved", action="store_true", help="Использовать уже проверенный снимок из текущего коммита")
+    parser.add_argument("--optimize-media", action="store_true", help="Подготовить облегчённые файлы в Яндекс Облаке")
     parser.add_argument("--hotel", choices=PROJECTS, default="kira")
     args = parser.parse_args()
     slug, _, api = PROJECTS[args.hotel]
@@ -568,6 +602,11 @@ def main():
             data = keep_last_published_fields(data, previous)
     if "guest_summary" not in data:
         raise ValueError("Рабочая CRM ещё не отдаёт вторую версию публичного среза")
+    if args.optimize_media:
+        from crm_web_media import optimize
+        previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug) if snapshot.is_file() else {}
+        data["web_media"] = optimize(data, previous)
+        validate(data, slug)
     html = apply_snapshot(page.read_text(encoding="utf-8"), data, slug)
     if args.apply:
         if not args.saved:
