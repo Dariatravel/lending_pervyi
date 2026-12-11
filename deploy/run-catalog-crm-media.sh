@@ -10,4 +10,8 @@ set -a
 . "$HOME/.config/rental-ai/yandex-s3.env"
 set +a
 
-exec "$HOME/dev/rental-ai/.venv/bin/python" "$root/scripts/catalog_crm_media.py" --state "$state" "$@"
+sitemap="$(mktemp)"
+trap 'rm -f -- "$sitemap"' EXIT
+/usr/bin/curl --fail --silent --show-error --max-time 20 \
+    "https://xn--80aacbklan7f0b.xn--p1ai/sitemap.xml" --output "$sitemap"
+"$HOME/dev/rental-ai/.venv/bin/python" "$root/scripts/catalog_crm_media.py" --state "$state" --sitemap "$sitemap" "$@"

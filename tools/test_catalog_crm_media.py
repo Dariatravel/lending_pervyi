@@ -36,7 +36,7 @@ class CatalogMediaTest(unittest.TestCase):
         self.assertEqual([item["kind"] for item in updated["/hotels/hotel/"]], ["photo"])
 
     def test_sitemap_includes_objects_outside_pilot(self):
-        catalog = site_paths(Path(__file__).resolve().parents[1])
+        catalog = site_paths(Path(__file__).resolve().parents[1] / "sitemap.xml")
         self.assertGreater(len(catalog), 200)
 
 

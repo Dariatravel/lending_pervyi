@@ -14,6 +14,7 @@ from crm_web_media import BUCKET, optimize
 from yandex_storage import _s3_client
 
 MANIFEST_PREFIX = "media/crm-catalog/v1"
+BASELINE_SITEMAP = Path(__file__).resolve().parents[1] / "sitemap.xml"
 QUERY = """
 WITH unique_slugs AS (
   SELECT slug, min(hotel_id::text)::uuid AS hotel_id
@@ -95,10 +96,12 @@ def build_manifest(rows, local_state, catalog, convert):
     return cache, manifest
 
 
-def site_paths(root):
+def site_paths(sitemap_path):
     catalog = {}
     ambiguous = set()
-    sitemap = ElementTree.parse(root / "sitemap.xml")
+    sitemap = ElementTree.parse(sitemap_path)
+    if sitemap.getroot().tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
+        raise ValueError("Карта сайта не содержит списка страниц")
     for location in sitemap.findall(".//{*}loc"):
         path = urlsplit(location.text or "").path
         match = re.fullmatch(r"/(?:hotels|kvartira)/([a-z0-9-]+)/", path)
@@ -114,11 +117,14 @@ def site_paths(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, required=True)
+    parser.add_argument("--sitemap", type=Path, default=BASELINE_SITEMAP)
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     rows = read_uploads()
     valid = [row for row in rows if valid_upload(row)]
-    catalog = site_paths(Path(__file__).resolve().parents[1])
+    catalog = site_paths(args.sitemap)
+    if len(catalog) * 10 < len(site_paths(BASELINE_SITEMAP)) * 9:
+        raise ValueError("Карта сайта неполная. Публикация медиа отложена")
     if not args.apply:
         print(f"Загрузок: {len(valid)}; отмечено для сайта: {sum(row['site_publish_requested'] for row in valid)}")
         return
