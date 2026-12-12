@@ -267,5 +267,10 @@
       }
     ]
   },
-  "slug": "kira-gostevoy-kompleks-2725"
+  "slug": "kira-gostevoy-kompleks-2725",
+  "web_media": {
+    "8e2ec1fc-9ca8-456f-9c9a-f1e715da54f2": "media/photobank/73976495-c594-4497-b1e8-a84aac611e69/web-v1/973cddc82de57ee2b430aa3f129bca27f866b07fd9d0bd290177b559ead0e21a.webp",
+    "979619e9-dbc8-4c4b-8dfa-fd84148e4505": "media/photobank/73976495-c594-4497-b1e8-a84aac611e69/web-v1/60cd183d9c10fdd06c7489b62939346c8f9ab28db73878b5af2ba493004bf17e.webm",
+    "f21cc456-eaed-4a76-970b-eaf42f7e7883": "media/photobank/73976495-c594-4497-b1e8-a84aac611e69/web-v1/cf312b220cd221f59dd91aa60eeab55fd021eb4e207781a9a2e7bde7d79e4e25.webp"
+  }
 }
