@@ -374,15 +374,38 @@ def apply_snapshot(page, data, slug=SLUG, *, preserve_empty=False):
     owner = frame.find_parent("article")
     if not owner or not owner.h2:
         raise ValueError("Галерея без заголовка")
+    line_offsets = [0] + [m.end() for m in re.finditer("\n", page)]
     # These sections are generated from Telegram replies. CRM media already
     # includes the files selected for publication, including room overview videos.
-    replacements = [(section, "") for section in soup.select(
-        "section#supplemental-comments, section#room-overviews"
-    )] if data["media"] or not preserve_empty else []
-    if data["media"] or (not general_layout and not preserve_empty):
+    replacements = []
+    if preserve_empty:
+        # Existing site media is already public, including legacy files with no
+        # publication flag in CRM. Keep its markup, groups and optimized sources.
+        site_media = soup.select(".hotel-media-section img, .hotel-media-section video, "
+                                 "#supplemental-comments img, #supplemental-comments video, "
+                                 "#room-overviews img, #room-overviews video, .hotel-card__gallery img")
+        known_keys = {media_key(item) for item in site_media}
+        known_ids = {item.get("data-crm-media-id") for item in site_media}
+        additions = []
+        for row in data["media"]:
+            if row["key"] not in known_keys and row["id"] not in known_ids:
+                additions.append(row)
+                known_keys.add(row["key"])
+        if additions:
+            start = line_offsets[owner.sourceline - 1] + owner.sourcepos
+            length = TagEnd(page[start:], owner.name).end
+            if not length:
+                raise ValueError("Незакрытая галерея")
+            original = page[start:start + length]
+            added_gallery = crm_gallery(frame, {**data, "media": additions})
+            closing = original.lower().rfind("</article")
+            replacements.append((owner, original[:closing] + added_gallery + original[closing:]))
+    else:
+        replacements.extend((section, "") for section in soup.select("section#supplemental-comments, section#room-overviews"))
+    if not preserve_empty and (data["media"] or not general_layout):
         replacements.append((owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>'))
     preview = soup.select_one(".hotel-card__gallery")
-    if preview and "guest_summary" in data and (not preserve_empty or any(row["kind"] == "photo" for row in data["media"])):
+    if preview and "guest_summary" in data and not preserve_empty:
         photos = [row for row in data["media"] if row["kind"] == "photo"][:4]
         main_photo = preview.select_one(".hotel-card__main-photo")
         thumbs = preview.select_one(".hotel-card__thumbs")
@@ -452,7 +475,6 @@ def apply_snapshot(page, data, slug=SLUG, *, preserve_empty=False):
             location.insert(0, soup.new_tag("br"))
             location.insert(0, "📍 " + data["guest_address"])
         replacements.append((location, str(location)))
-    line_offsets = [0] + [m.end() for m in re.finditer("\n", page)]
     patches = []
     frame_section = soup.select_one(".hotel-site-concept__detail-main > .hotel-media-section")
     source_summaries = [block for block in frame_section.find_previous_siblings()
@@ -484,8 +506,9 @@ def apply_snapshot(page, data, slug=SLUG, *, preserve_empty=False):
                     and not section.select_one("[data-static-important]")]
         if preserve_empty:
             sections = [section for section in sections
-                        if bool(data["guest_nearby"] if section.h2 and "рядом" in section.h2.get_text(strip=True).casefold()
-                                else data["guest_description"])]
+                        if not section.select_one("img, video, iframe")
+                        and (data["guest_nearby"] if section.h2 and "рядом" in section.h2.get_text(strip=True).casefold()
+                             else data["guest_description"])]
         guest_text = render_description(data["guest_description"] or "", data["guest_nearby"])
         nearby = "".join("<p>" + guest_inline(line) + "</p>"
                          for line in (data["guest_nearby"] or "").splitlines() if line.strip())
