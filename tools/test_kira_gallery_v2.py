@@ -34,6 +34,8 @@ class GalleryV2Test(unittest.TestCase):
         old_id = "20d2024d-4898-4ca2-9ea8-c18b1335657f"
         new_id = "791cc692-1018-412a-9201-e51a4450cf64"
         data["media"] = [photo(new_id,"new"), photo(old_id,"existing")]
+        # В этом сценарии проверяем исходные JPEG, без реальных вариантов снимка.
+        data.pop("web_media", None)
         page = export.apply_snapshot(export.PAGE.read_text(), data)
         soup = BeautifulSoup(page, "html.parser")
         files = soup.select(".media-group-frame img")
@@ -60,6 +62,7 @@ class GalleryV2Test(unittest.TestCase):
         data.update(guest_summary="Новая сводка", guest_highlights=None, guest_nearby=None,
                     guest_description="Тихий двор.\n\n✔️ Рядом\nНовый ориентир.",
                     media=[], groups=[])
+        data.pop("web_media", None)  # Нет оригинальных медиа для этих вариантов.
         source = export.PAGE.read_text().replace('<section class="section hotel-media-section',
             '<section class="section hotel-site-concept__detail-section"><article><h2>Об объекте</h2>'
             '<div class="paragraph-blocks">Старое</div></article></section>'
