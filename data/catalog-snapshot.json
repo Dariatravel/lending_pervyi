@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-13T03:26:49.374918+00:00",
+  "generated_at": "2026-12-14T17:17:31.644455+00:00",
   "schema_version": 1,
   "source": "local-sync",
-  "listings_total": 259,
-  "listings_hotels": 206,
+  "listings_total": 260,
+  "listings_hotels": 207,
   "listings_kvartira": 53,
   "listings": [
     {
@@ -78866,6 +78866,330 @@
             "telegram_post": "abhazbooking/5553",
             "telegram_url": "https://t.me/abhazbooking/5553",
             "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/novyy-god-v-bugenvilleya-s-basseynom-5544/video-01-poster.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "source_kind": "hotel",
+      "source_channel": "abhazbooking",
+      "source_message_id": 5560,
+      "source_topic_id": null,
+      "slug": "san-pino-domiki-s-basseynom-5560",
+      "title": "\"САН ПИНО\" домики с бассейном",
+      "summary": "Пицунда. 5 минут до пляжа, галечный, размещение до 5 человек.",
+      "excerpt": "Комплекс домиков прямо возле Самшитовой рощи",
+      "city": "Пицунда",
+      "location_text": "Пицунда, ул. Гицба, 7а",
+      "distance_text": "5 минут до пляжа, галечный",
+      "beach_text": "5 минут до пляжа, галечный",
+      "capacity_text": "размещение до 5 человек",
+      "page_url": "https://абхазберег.рф/hotels/san-pino-domiki-s-basseynom-5560/",
+      "telegram_url": "https://t.me/abhazbooking/5560",
+      "published_at": "2026-12-14",
+      "has_video": true,
+      "cover_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/san-pino-domiki-s-basseynom-5560.jpg",
+      "is_active": true,
+      "details": {
+        "lead": "Пицунда. 5 минут до пляжа, галечный, размещение до 5 человек.",
+        "sections": [
+          {
+            "label": "",
+            "lines": [
+              "Комплекс домиков прямо возле Самшитовой рощи."
+            ]
+          },
+          {
+            "label": "✔️ДОМИКИ:",
+            "lines": [
+              "Десять изолированных друг от друга домиков.",
+              "в 5 домиках: двухспальная и односпальная кровати, в 5 домиках: двуспальная и две односпальные кровати. Размещение до 4х человек, доп место для 5 человека - раскладная кровать.",
+              "Много мест для хранения: шкафы в прихожей и в комнате. Стол с пуфом.",
+              "Оснащение: кондиционер, телевизор, Wi-Fi, чайник, фен, мини-холодильник.",
+              "Собственная терраса у каждого домика."
+            ]
+          },
+          {
+            "label": "✔️ТЕРРИТОРИЯ:",
+            "lines": [
+              "Бассейн подогреваемый 13 на 6 метров, глубина 170 см, детская зона 70 см.",
+              "На территории есть своя оборудованная кухня, и крытая веранда со столиками.",
+              "Есть бар.",
+              "Детская площадка.",
+              "Волейбольная площадка.",
+              "Парковка.",
+              "Стиральная машина и гладильная.",
+              "Зона мангал/барбекю.",
+              "Прокат велосипедов."
+            ]
+          },
+          {
+            "label": "✔️РЯДОМ:",
+            "lines": [
+              "Пляж в 5 минутах, галечный. Проход до пляжа через густую самшитовую рощу. Воздух свежий, птицы поют. Пляж дикий, просторный, людей не много.",
+              "На пляже есть кафе и рядом столовая Литфонда.",
+              "Магазин продуктов в 7 минутах.",
+              "До центра Пицунды 5 минут на авто или полчаса пешком."
+            ]
+          },
+          {
+            "label": "✔️УСЛОВИЯ:",
+            "lines": [
+              "Размещение с маленькими собачками и кошечками + доплата 3000₽ за весь период, с большими собаками + допплата 5000₽. Депозит возвратный 10000₽ при размещении с животным.",
+              "По бронированию и наличию номеров пишите в телеграм:",
+              "@abhazbooking_online",
+              "(будьте внимательны ⚠️только этот контакт для брони)",
+              "Мой сайт: abhazbereg.ru"
+            ]
+          }
+        ],
+        "prices": [
+          {
+            "kind": "note",
+            "text": "(за двухместное размещение)"
+          },
+          {
+            "kind": "price",
+            "text": "Май"
+          },
+          {
+            "kind": "price",
+            "text": "4000₽ - 3х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "4500₽ - 4х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "Июнь"
+          },
+          {
+            "kind": "price",
+            "text": "5000₽ - 3х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "5500₽ - 4х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "С 1 по 14 июля"
+          },
+          {
+            "kind": "price",
+            "text": "7000₽ - 3х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "7500₽ - 4х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "С 15 июля, август"
+          },
+          {
+            "kind": "price",
+            "text": "9000₽ - 3х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "9500₽ - 4х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "С 1 по 14 сентября"
+          },
+          {
+            "kind": "price",
+            "text": "7000₽ - 3х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "7500₽ - 4х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "С 15 по 30 сентября"
+          },
+          {
+            "kind": "price",
+            "text": "5000₽ - 3х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "5500₽ - 4х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "Октябрь"
+          },
+          {
+            "kind": "price",
+            "text": "4000₽ - 3х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "4500₽ - 4х местный домик"
+          },
+          {
+            "kind": "price",
+            "text": "500₽ - доп плата за каждого гостя свыше 2х."
+          }
+        ],
+        "page_path": "/home/runner/work/lending_pervyi/lending_pervyi/hotels/san-pino-domiki-s-basseynom-5560/index.html",
+        "filters": {
+          "distance": [
+            "up-to-5"
+          ],
+          "food": [],
+          "price": [
+            "midrange"
+          ],
+          "city": [
+            "pitsunda"
+          ],
+          "beach": [
+            "pine-pebble-ldzaa-pitsunda"
+          ],
+          "room": [
+            "pool",
+            "heated-pool",
+            "terrace",
+            "tv",
+            "five-plus"
+          ],
+          "stay": [
+            "cottages",
+            "pets"
+          ]
+        }
+      },
+      "id": 1237,
+      "media": [
+        {
+          "id": 1237001,
+          "media_role": "card",
+          "sort_order": 0,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/san-pino-domiki-s-basseynom-5560.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "cards/san-pino-domiki-s-basseynom-5560.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/san-pino-domiki-s-basseynom-5560.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237002,
+          "media_role": "gallery",
+          "sort_order": 1,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-01.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-01.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-01.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237003,
+          "media_role": "gallery",
+          "sort_order": 2,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-02.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-02.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-02.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237004,
+          "media_role": "gallery",
+          "sort_order": 3,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-03.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-03.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-03.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237005,
+          "media_role": "gallery",
+          "sort_order": 4,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-04.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-04.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-04.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237006,
+          "media_role": "gallery",
+          "sort_order": 5,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-05.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-05.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-05.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237007,
+          "media_role": "gallery",
+          "sort_order": 6,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-06.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-06.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-06.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237008,
+          "media_role": "gallery",
+          "sort_order": 7,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-07.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-07.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-07.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237009,
+          "media_role": "gallery",
+          "sort_order": 8,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-08.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-08.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-08.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237010,
+          "media_role": "gallery",
+          "sort_order": 9,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-09.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/san-pino-domiki-s-basseynom-5560/photo-09.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/san-pino-domiki-s-basseynom-5560/photo-09.jpg",
+          "details": {}
+        },
+        {
+          "id": 1237011,
+          "media_role": "gallery",
+          "sort_order": 10,
+          "mime_type": "video/mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/san-pino-domiki-s-basseynom-5560/video-01.mp4",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "videos/hotels/san-pino-domiki-s-basseynom-5560/video-01.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/san-pino-domiki-s-basseynom-5560/video-01.mp4",
+          "details": {
+            "telegram_post": "abhazbooking/5569",
+            "telegram_url": "https://t.me/abhazbooking/5569",
+            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/san-pino-domiki-s-basseynom-5560/video-01-poster.jpg"
           }
         }
       ]
