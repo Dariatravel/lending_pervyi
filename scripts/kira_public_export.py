@@ -49,8 +49,8 @@ def snapshot_path(slug):
     return SNAPSHOT if slug == SLUG else SNAPSHOT.with_name(slug + ".json")
 
 
-def has_crm_snapshot(slug):
-    return slug in HOTELS_BY_SLUG and snapshot_path(slug).is_file()
+def is_crm_managed(slug):
+    return slug in HOTELS_BY_SLUG
 
 
 def overlay_saved(page, slug):

@@ -24,6 +24,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from kira_public_export import is_crm_managed
+
 HIDDEN_FILE = ROOT / "tools" / "hidden_listings.json"
 SNAPSHOT = ROOT / "data" / "catalog-snapshot.json"
 SECTIONS = ("hotels", "kvartira")
@@ -97,6 +100,8 @@ def main() -> int:
         if not base.is_dir():
             continue
         for slug in sorted(slugs):
+            if section == "hotels" and is_crm_managed(slug):
+                continue
             path = base / slug / "index.html"
             if not path.is_file():
                 continue
@@ -120,6 +125,8 @@ def main() -> int:
         if not base.is_dir():
             continue
         for slug in sorted(reopened_candidates(slugs)):
+            if section == "hotels" and is_crm_managed(slug):
+                continue
             path = base / slug / "index.html"
             if not path.is_file():
                 continue

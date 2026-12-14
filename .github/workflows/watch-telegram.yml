@@ -301,6 +301,13 @@ jobs:
           git config user.name "abhazbereg-autosync"
           git config user.email "209351708+Dariatravel@users.noreply.github.com"
           git add -A
+          # Остановить публикацию, если любой шаг Telegram изменил страницу или снимок CRM.
+          PYTHONPATH=scripts python - <<'PYTHON'
+          import subprocess
+          from kira_public_export import HOTELS_BY_SLUG
+          paths = ["data/hotel-public-layout", *(f"hotels/{slug}" for slug in HOTELS_BY_SLUG)]
+          subprocess.run(["git", "diff", "--cached", "--exit-code", "--stat", "--", *paths], check=True)
+          PYTHON
           # Игнорируем строки generated_at: если, кроме меток времени, ничего не
           # изменилось — не коммитим (иначе каждый час пустой коммит и деплой).
           if git diff --cached --quiet -I '"generated_at"'; then
@@ -324,19 +331,6 @@ jobs:
                 echo "$CONFLICTS" | xargs git add --
               fi
               GIT_EDITOR=true git rebase --continue || { git rebase --abort || true; sleep 10; continue; }
-            fi
-            # За время синхронизации редактор мог выпустить новый снимок.
-            # После rebase заново накладываем сохранённую публичную карточку.
-            python scripts/kira_public_export.py --saved --apply
-            python scripts/kira_public_export.py --saved --apply --hotel samshit
-            python scripts/kira_public_export.py --saved --apply --hotel sunny-home
-            python scripts/kira_public_export.py --saved --apply --hotel mulberry
-            python scripts/kira_public_export.py --saved --apply --hotel beach-151
-            python scripts/kira_public_export.py --saved --apply --hotel villa-lyubov
-            python scripts/kira_public_export.py --saved --apply --hotel belaya-dacha
-            git add -- hotels/kira-gostevoy-kompleks-2725/index.html hotels/samshit-domiki-i-nomera-u-zapovednika-2677/index.html hotels/sanni-houm-domiki-s-basseynom-4731/index.html hotels/mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074/index.html hotels/plyazhnyy-kompleks-151-na-beregu-4620/index.html hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/index.html hotels/belaya-dacha-otel-s-pitaniem-4630/index.html
-            if ! git diff --cached --quiet; then
-              git commit -m "Сохранить рабочие поля Киры после синхронизации каталога"
             fi
             if git push origin main; then
               PUSH_OK=true

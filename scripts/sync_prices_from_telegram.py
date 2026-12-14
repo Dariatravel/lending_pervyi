@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from kira_public_export import has_crm_snapshot  # noqa: E402
+from kira_public_export import is_crm_managed  # noqa: E402
 
 from audit_telegram_site_prices import (  # noqa: E402
     KV_PRICES_AUDIT,
@@ -107,7 +107,7 @@ async def sync_prices(dry_run: bool = False, kv_only: bool = False, sync_all: bo
             and r.message_id > 0
             and r.channel in {"abhazbooking", "abhkvartira"}
         ]
-    to_fix = [row for row in to_fix if not has_crm_snapshot(row.slug)]
+    to_fix = [row for row in to_fix if not is_crm_managed(row.slug)]
     if kv_only:
         to_fix = [r for r in to_fix if r.kind == "kvartira"]
 
