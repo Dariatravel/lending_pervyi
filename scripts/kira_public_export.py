@@ -35,6 +35,8 @@ PROJECTS = {
                    "https://abhazbereg.online/api/public/sunny-home-layout"),
     "mulberry": ("mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074", "a46f6ae2-266b-43af-a3c9-2d6bc7f15afd",
                  "https://abhazbereg.online/api/public/mulberry-layout"),
+    "beach-151": ("plyazhnyy-kompleks-151-na-beregu-4620", "5998f978-971a-4e65-9d32-b471bba73142",
+                  "https://abhazbereg.online/api/public/beach-151-layout"),
 }
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 
