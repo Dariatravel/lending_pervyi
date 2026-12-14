@@ -82,6 +82,9 @@ def validate(data, slug=SLUG):
     for key in ("guest_title", "guest_address", "guest_description", "guest_nearby", *extra):
         if data[key] is not None and not isinstance(data[key], str):
             raise ValueError("Неверное название или адрес")
+    # Старые выгрузки содержали внутренние условия. Исключаем их до записи снимка.
+    for private_label in ("Правила проживания", "Условия", "Условия предоплаты", "Условия отмены"):
+        data["conditions"].pop(private_label, None)
     schema(data["conditions"], (*PUBLIC_CONDITIONS, "Уборка") if extra else PUBLIC_CONDITIONS)
     if any(value is not None and type(value) not in (str, int) for value in data["conditions"].values()):
         raise ValueError("Некорректные условия")

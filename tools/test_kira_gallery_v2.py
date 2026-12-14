@@ -11,6 +11,16 @@ import kira_public_export as export
 
 
 class GalleryV2Test(unittest.TestCase):
+    def test_private_conditions_are_dropped_from_legacy_exports_for_every_hotel(self):
+        for slug in export.HOTELS_BY_SLUG:
+            with self.subTest(slug=slug):
+                data = json.loads(export.snapshot_path(slug).read_text())
+                for label in ("Правила проживания", "Условия", "Условия предоплаты", "Условия отмены"):
+                    data["conditions"][label] = "PRIVATE-CARD-ONLY"
+                clean = export.validate(data, slug)
+                self.assertNotIn("PRIVATE-CARD-ONLY", json.dumps(clean))
+                self.assertIn("Заезд с", clean["conditions"])
+
     def test_hourly_catalog_rebuild_preserves_crm_gallery_and_description(self):
         import rebuild_from_supabase as rebuild
         with TemporaryDirectory() as folder:
