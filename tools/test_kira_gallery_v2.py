@@ -33,6 +33,7 @@ class GalleryV2Test(unittest.TestCase):
             return dict(id=uid, kind="photo", key=f"media/photobank/{export.HOTEL}/large/{name}.jpg", group="Номера")
         old_id = "20d2024d-4898-4ca2-9ea8-c18b1335657f"
         new_id = "791cc692-1018-412a-9201-e51a4450cf64"
+        data["web_media"] = {}
         data["media"] = [photo(new_id,"new"), photo(old_id,"existing")]
         page = export.apply_snapshot(export.PAGE.read_text(), data)
         soup = BeautifulSoup(page, "html.parser")
@@ -59,7 +60,7 @@ class GalleryV2Test(unittest.TestCase):
         # Данные CRM меняются: нужный для сценария раздел задаём явно.
         data.update(guest_summary="Новая сводка", guest_highlights=None, guest_nearby=None,
                     guest_description="Тихий двор.\n\n✔️ Рядом\nНовый ориентир.",
-                    media=[], groups=[])
+                    media=[], web_media={}, groups=[])
         source = export.PAGE.read_text().replace('<section class="section hotel-media-section',
             '<section class="section hotel-site-concept__detail-section"><article><h2>Об объекте</h2>'
             '<div class="paragraph-blocks">Старое</div></article></section>'
