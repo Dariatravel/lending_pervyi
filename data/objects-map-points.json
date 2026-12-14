@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T20:57:14.912623+00:00",
+  "generated_at": "2026-12-14T17:11:37.706535+00:00",
   "constructor_id": "47a048a54a4e4cf37fe78f17d5eda329d8c2953f90ff0882671cd20baa5dac33",
   "points": [
     {
@@ -112,14 +112,6 @@
       "lat": 43.199385170009144,
       "lon": 40.28110627116372,
       "url": "/hotels/relaks-dom-domiki-5230/",
-      "cityKey": "alakhadzy"
-    },
-    {
-      "title": "\"РИТА\" домики и апартаменты с питанием",
-      "address": "Алахадзы, ул. Морская 5а",
-      "lat": 43.225951,
-      "lon": 40.27487,
-      "url": "/hotels/rita-domiki-i-apartamenty-s-pitaniem-3171/",
       "cityKey": "alakhadzy"
     },
     {
@@ -2057,13 +2049,13 @@
     "pages_total": 509,
     "pages_on_disk": 573,
     "pages_excluded": 64,
-    "from_constructor": 275,
+    "from_constructor": 274,
     "from_page_coords": 0,
     "from_manual": 0,
-    "skipped_without_constructor": 234,
-    "skipped_without_coords": 234,
+    "skipped_without_constructor": 235,
+    "skipped_without_coords": 235,
     "shared_coordinate_groups": 36,
     "deduped_redirect_points": 19,
-    "points_total": 256
+    "points_total": 255
   }
 }
