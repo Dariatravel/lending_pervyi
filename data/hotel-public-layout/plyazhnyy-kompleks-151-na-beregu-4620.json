@@ -1,0 +1,502 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "летом нет, кухня общая и мангал доступны в межсезонье до мая включительно",
+    "Место для курения": null,
+    "Минимум ночей": 3,
+    "Парковка": "на 10 машин на территории, больше - вдоль забора",
+    "Питание": "свой Гастробар 151 с 10:00-23:00",
+    "Правила проживания": "Условия предоплаты:\nДля гарантии бронирования вносится подтверждающий платеж в размере 20% от общей стоимости бронирования.\nУсловия отмены:\nБесплатной отмены нет. При отмене поездки за 30 и более дней до заезда возможен возврат 50% от платежа. При отмене за меньшее количество дней, возврата нет.",
+    "С питомцами": "Можно с маленькими собаками (до 5 кг)",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор домика",
+      "title": "Домик"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Однокомнатный номер"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Двухкомнатный номер"
+    },
+    {
+      "badge": "Обзор зимней кухни",
+      "title": "Зимняя оборудованная кухня для самостоятельной готовки (доступна в период с декабря по май)"
+    },
+    {
+      "badge": "Обзор домика",
+      "title": "Домик с двумя односпальными кроватями на нижнем ярусе"
+    },
+    {
+      "badge": "Обзор Гастробар 151",
+      "title": "Гастробар 151"
+    },
+    {
+      "badge": "Обзор пляжа",
+      "title": "Пляж"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️ДОМИКИ:\nВсего шесть стильных двухуровневых домиков. Размещение до 5 человек.\nВ домиках: двуспальная и две односпальные кровати, комод, шкаф, прикроватные тумбочки. Доп место для 5 человека - раскладная кровать. Сан узел с тропическим душем. Теплый пол.\nОснащение: кондиционер, телевизор, Wi‑Fi, холодильник, чайник, фен, сейф.\nВеранда у каждого домика со столиком и стульями и с видом на море.\n\n✔️НОМЕРА:\nВсего два однокомнатных номера. Размещение до 3 человек.\nВ номерах: двуспальная кровать, комод, шкаф, прикроватная тумбочка. Сан узел с душем. Доп место для 3 человека - раскладная кровать.\nОдин двухкомнатный номер. Размещение до 5 человек.\nВ номере: двуспальная и двухъярусная кровати, прикроватные тумбочки, комод, шкаф, пуфики. В другой комнате односпальная кровать, прикроватная тумбочка. Сан узел с тропическим душем. Теплый пол.\nОснащение во всех номерах: кондиционер, телевизор, Wi‑Fi, мини-холодильник, чайник, фен.\n\n✔️ТЕРРИТОРИЯ:\nКомплекс на пляже с Гастробар 151 и зоной отдыха.\nЕсть площадка для волейбола, САП-станция, массаж, кальян, бунгало, зонты и лежаки.\nДля гостей домиков и номеров — бесплатный зонт и 2 лежака около домика/номера.\nПарковка во дворе на 10 автомобилей.\nЕсть генератор.\nГастробар 151 работает ориентировочно с 5 июня.\n\n✔️СПЕЦ ПРЕДЛОЖЕНИЕ НА МЕЖСЕЗОНЬЕ 🎄🔥: \n**«Отправь родителей в Абхазию».**\nДействует с декабря по 20 апреля, исключение с 25.12 по 15.01\nСтоимость: 100000 в месяц.\nВ стоимость входит проживание в коттедже на 4х , трансфер аэропорт/вокзал и обратно, парковка, бунгало с лежаками в свободном доступе, рыбалка на территории (снасти и весельная лодка)\nПользование общей кухней и мангалом в межсезонье (для каждого коттеджа в ней предусмотрен личный холодильник).",
+  "guest_highlights": "Веранда у каждого домика со столиком и стульями и с видом на море.\nКомплекс на пляже с рестораном Гастробар 151 с панорамным видом на море.\nВ меню сочетаются кавказская, европейская и итальянская кухни. Особенно популярны блюда на мангале и пицца из дровяной печи, а также авторские коктейли.",
+  "guest_nearby": "Рядом остановка, продуктовый магазин, кафе, столовая, экскурсионные точки, сувенирные, большая детская площадка.",
+  "guest_summary": null,
+  "guest_title": "\"ПЛЯЖНЫЙ КОМПЛЕКС 151\" на берегу",
+  "hotel_id": "5998f978-971a-4e65-9d32-b471bba73142",
+  "media": [
+    {
+      "group": "",
+      "id": "c48d3a5c-4aad-4fe3-96e7-b17aeb54c507",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c24cd10e-d5a3-4905-8ca3-06d9a8200b37",
+      "key": "media/videos/hotels/plyazhnyy-kompleks-151-na-beregu-4620/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Домик",
+      "id": "4b2c8e8a-a7b1-4c30-9543-6d5f6adc44d6",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "c9c3e6f4-5bd2-4aa0-bc6b-2ba2e24cc13e",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "0c96b7c7-12c2-4b79-b810-b65bbf46ad78",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер",
+      "id": "80ae4e20-6982-48b3-8b6d-0e0c80e9330f",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c8d6e8eb-8b2e-4661-b6ca-fa45a6165186",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер",
+      "id": "94916b66-6ffc-4333-9e7e-e221159e4ecb",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер",
+      "id": "4d7e2491-7f83-4c71-a121-d46e6e8d7585",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "18ad27ed-9801-451b-a723-a0d2046065f4",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер",
+      "id": "ef9c9a96-7c14-405e-b24a-30322fe66002",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер",
+      "id": "c9f82866-2340-4f82-9630-7c3bdd6c5a86",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер",
+      "id": "1f190787-9416-4090-9dd8-faaf25011deb",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер",
+      "id": "8b216231-2822-4844-8807-22d0677cf892",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер",
+      "id": "073cdfed-5ffa-48ad-8a31-3bec68b77cc6",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-01/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер",
+      "id": "8a8af596-7169-404f-8ed9-ef7a01a090a3",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер",
+      "id": "9a75398c-678e-4f51-a63b-c99a725f62f3",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер",
+      "id": "95bcb8e4-43df-4c17-a801-b2e08028d483",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер",
+      "id": "a7f668a7-8789-4ae6-84cd-8756d4d108b6",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер",
+      "id": "155469de-37f4-4715-a244-a84cb422a3b3",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-02/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер",
+      "id": "5e3fb52d-0f6a-4713-8a9e-975e014208f0",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-02/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер",
+      "id": "0b3ba45d-3005-4952-a751-aa8d94754905",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-02/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "e267eb96-28e7-4a0f-919a-2e8fd65281dc",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "f1c6e80d-4c7d-490d-913f-4210f5b42be0",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "6dabe075-d8cd-495e-bc79-2aa7c991795f",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "9c546c50-9dd8-487e-8163-750ec8a51887",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "d3cd1142-d939-4c46-b7e9-6709bd73990e",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "5bc8e171-287a-405e-bad4-03284451f102",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "fd052c68-54be-4865-824f-c5202272ae25",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "3e9ddb63-00b8-46de-b7f6-182073044761",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "76315f6d-5a7f-4e5d-ab5e-372fae78c035",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "936492c8-0fc1-4610-a5f2-96e396d08574",
+      "key": "media/hotels/plyazhnyy-kompleks-151-na-beregu-4620/supplemental/block-03/photo-10.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "Домик (за четырехместное размещение)\n8000₽ - с ноября по апрель\n10000₽ - с 25 декабря по 15 января, Новый год🎄\nОднокомнатный номер (за двухместное размещение)\n4000₽ - с ноября по апрель\nДвухкомнатный номер (за пятиместное размещение)\n6000₽ - с ноября по апрель\n1000₽ - доп место\nДекабрь до 25, с 16 января, февраль, март, апрель до 20го\n100000 - месяц за домик на 4х",
+        "mode": "rows",
+        "note": "Домик\n(за четырехместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Домик (за четырехместное размещение)"
+          },
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "с ноября по апрель"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "с 25 декабря по 15 января, Новый год🎄"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Однокомнатный номер (за двухместное размещение)"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "с ноября по апрель"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Двухкомнатный номер (за пятиместное размещение)"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "с ноября по апрель"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Декабрь до 25, с 16 января, февраль, март, апрель до 20го"
+          },
+          {
+            "amount": "100000",
+            "extra": false,
+            "note": "",
+            "period": "месяц за домик на 4х"
+          }
+        ],
+        "title": "2026-2027 МЕЖСЕЗОНЬЕ "
+      },
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "При бронировании от 14 суток - скидка 7% (в период май, июнь, июль до 20го, сентябрь)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ (БРОНИРОВАНИЕ 2027):"
+      },
+      {
+        "freeText": "8000₽ - май, июнь до 10го\n10000₽ - июнь с 10го\n15000₽ - июль до 20го\n17000₽ - с 20 июля, август, сентябрь до 15го\n10000₽ - с 15го сентября",
+        "mode": "rows",
+        "note": "(за четырехместное размещение)",
+        "rows": [
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь до 10го"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "июнь с 10го"
+          },
+          {
+            "amount": "15000",
+            "extra": false,
+            "note": "",
+            "period": "июль до 20го"
+          },
+          {
+            "amount": "17000",
+            "extra": false,
+            "note": "",
+            "period": "с 20 июля, август, сентябрь до 15го"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "с 15го сентября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Домик"
+      },
+      {
+        "freeText": "4000₽ - май, июнь до 10го\n5000₽ - июнь с 10го\n7000₽ - июль, август, сентябрь до 15го\n5000₽ - с 15го сентября",
+        "mode": "rows",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь до 10го"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "июнь с 10го"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август, сентябрь до 15го"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "с 15го сентября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Однокомнатный номер"
+      },
+      {
+        "freeText": "8000₽ - май, июнь до 10го\n10000₽ - июнь с 10го\n15000₽ - июль, август, сентябрь до 15го\n10000₽ - с 15го сентября",
+        "mode": "rows",
+        "note": "(за пятиместное размещение)",
+        "rows": [
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь до 10го"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "июнь с 10го"
+          },
+          {
+            "amount": "15000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август, сентябрь до 15го"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "с 15го сентября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Двухкомнатный номер"
+      },
+      {
+        "freeText": "Май - включено в стоимость проживания\n2000₽ - июнь\n3000₽ - июль, август, сентябрь",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Май - включено в стоимость проживания"
+          },
+          {
+            "amount": "2000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "3000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август, сентябрь"
+          }
+        ],
+        "title": "Малое пляжное бунгало"
+      },
+      {
+        "freeText": "Май - включено в стоимость проживания\n3000₽ - июнь\n5000₽ - июль, август, сентябрь",
+        "mode": "text",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "Большое пляжное бунгало"
+      }
+    ]
+  },
+  "slug": "plyazhnyy-kompleks-151-na-beregu-4620",
+  "web_media": {}
+}
