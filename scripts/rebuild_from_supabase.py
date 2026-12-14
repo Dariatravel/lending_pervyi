@@ -597,12 +597,11 @@ def render_media_grid(row: dict[str, Any], title: str) -> str:
 
 
 def update_hotel_page(row: dict[str, Any]) -> None:
+    from kira_public_export import is_crm_managed
+    if is_crm_managed(row["slug"]):
+        return
     path = resolve_site_page_path(row)
     if not path:
-        return
-    from kira_public_export import has_crm_snapshot, overlay_saved
-    if has_crm_snapshot(row["slug"]):
-        path.write_text(overlay_saved(path.read_text(encoding="utf-8"), row["slug"]), encoding="utf-8")
         return
     details = row.get("details") or {}
 

@@ -75,7 +75,7 @@ class DeferredReplyTest(unittest.IsolatedAsyncioTestCase):
             patch.object(sync, "REPORT_PATH", report_path),
             patch.object(sync, "resolve_slugs_from_watch_targets", return_value=set(watch)),
             patch.object(sync, "load_targets_from_snapshot", side_effect=targets),
-            patch.object(sync, "has_crm_snapshot", return_value=False),
+            patch.object(sync, "is_crm_managed", return_value=False),
             patch.object(sync, "load_env_files"),
             patch.object(sync, "connected_telegram_client", connected),
             patch.object(sync, "apply_target", side_effect=apply) as applied,
