@@ -37,6 +37,10 @@ PROJECTS = {
                  "https://abhazbereg.online/api/public/mulberry-layout"),
     "beach-151": ("plyazhnyy-kompleks-151-na-beregu-4620", "5998f978-971a-4e65-9d32-b471bba73142",
                   "https://abhazbereg.online/api/public/beach-151-layout"),
+    "villa-lyubov": ("villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716", "c247c77f-990e-4248-aeea-752bea7da316",
+                   "https://abhazbereg.online/api/public/villa-lyubov-layout"),
+    "belaya-dacha": ("belaya-dacha-otel-s-pitaniem-4630", "d62178fc-0966-4bc6-982a-92c513e09d90",
+                   "https://abhazbereg.online/api/public/belaya-dacha-layout"),
 }
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 
@@ -609,7 +613,7 @@ def main():
         if snapshot.is_file():
             previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
             data = keep_last_published_fields(data, previous)
-        else:
+        elif args.hotel not in {"villa-lyubov", "belaya-dacha"}:
             data["media"] = [
                 row for row in data["media"] if not row["key"].startswith("media/photobank/")
             ]
