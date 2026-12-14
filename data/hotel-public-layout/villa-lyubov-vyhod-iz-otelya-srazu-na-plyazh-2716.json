@@ -1,0 +1,722 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": "При заезде вносится 5000₽ - возвращается при сохранности отельного имущества",
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Кухня общая на втором этаже /мангал",
+    "Место для курения": null,
+    "Минимум ночей": 5,
+    "Парковка": null,
+    "Питание": null,
+    "С питомцами": "С животными можно (до 5 кг) с доп платой 1000₽ в сутки + 3000₽ доп. уборка. Дополнительно при проживании с животными возвратный депозит 10000₽. Депозит (10000₽) возвращается при сохранности отельного имущества. Можно в любой номер на 1 этаже.",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "ВИП номер деревянный корпус"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "ВИП номер первый этаж каменный корпус"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "ВИП номер второй этаж каменный корпус"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Номер Комфорт деревянный корпус"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Номер Комфорт Плюс деревянный корпус"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Комфорт плюс первый этаж каменный корпус"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Полулюкс первый этаж каменный корпус"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Комфорт плюс второй этаж каменный корпус"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Еще комфорт плюс второй этаж каменный корпус"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️ НОМЕРА\n (на территории два корпуса: деревянный и каменный)\n\n 🏡 **Деревянный корпус на 10 номеров. **\n\n**ВИП-номер** имеет большую террасу с панорамным видом на море и личную кухню-террасу. \n**Номера Комфорт Плюс** расположены ближе к морю, имеют боковой вид на море и личную террасу с зоной отдыха (стол, стулья, диван, холодильник).\n**Номера Комфорт** имеют боковой вид на море и личную террасу с зоной отдыха (стол, стулья, диван, холодильник)\n\nНаполнение: кондиционер, телевизор, санузел, шторы блэк-аут. Мебель: двуспальная кровать, односпальная кровать и диван-кровать, который так же является спальным местом. \n \nОтделка номера, вся мебель и терраса выполнены из дерева с восковым покрытием (без лака). Размещение в номере до 4 человек: двуспальная и односпальная кровати и раскладной диванчик на одного.\n\n🏡 **Новый каменный корпус. Номера расположены на 1 и 2 этажах. **\n\n**Номера Комфорт Плюс**: есть кухонный уголок на веранде (холодильник, чайник, плита), но нет раковины. Размещение до 6 человек. На обоих этажах.\n**Полулюксы:** аналогичны комфортам, кухонный уголок + раковина, балкон либо терраса.\nРазмещение до 6 человек.\n**ВИП-номера:**\n🔹номер на первом этаже и личной  террасой с видом на море, с личной кухней, размещение до 4 человек.\n🔹номер на втором этаже с панорамными окнами на море с двух сторон и двумя балконами, с  личной кухней, размещение до 6 человек.\n\nНаполнение: кондиционер, телевизор, фен, шторы блэк-аут для крепкого сна. Мебель: двуспальная кровать, двуспальный диван и кресло-кровать, которое так же является спальным местом или второй двуспальный диван.\n\n**Внимание! При бронировании вы можете выбрать категорию номера (полулюкс, комфорт, комфорт Плюс либо ВИП-номер), этаж и конкретный номер по дизайну не закрепляется.**\n \n**✔️ НА ТЕРРИТОРИИ: **\n \nЭто самая первая пляжная линия (выход из двора сразу на пляж), большая территория двора, своя парковка. Благоустроенный двор, мангальная зона, зона отдыха, сапборды в аренду, летний душ на пляже.\n\nНа 2 этаже каменного здания - большая оборудованная кухня для самостоятельной готовки (две плиты, две раковины, холодильник, морозильная камера, микроволновка, чайник, тостер, посуда).",
+  "guest_highlights": "(на территории два корпуса: деревянный и каменный)\nВИП-номер имеет большую террасу с панорамным видом на море и личную кухню-террасу.\nНомера Комфорт Плюс расположены ближе к морю, имеют боковой вид на море и личную террасу с зоной отдыха (стол, стулья, диван, холодильник).",
+  "guest_nearby": "Рядом есть столовые кафе, шашлычные, чебуречные, сувлачные, еда на гриле,киоски с фруктами и местными продуктами, аптека, экскурсионная точка, на берегу кафе с живой музыкой.",
+  "guest_summary": null,
+  "guest_title": "\"ВИЛЛА ЛЮБОВЬ\" выход из отеля сразу на пляж",
+  "hotel_id": "c247c77f-990e-4248-aeea-752bea7da316",
+  "media": [
+    {
+      "group": "",
+      "id": "ccd52f6f-3679-4fdb-9697-1c55ebb048c6",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "d66f302e-a24b-405a-abab-f34fe0c79071",
+      "key": "media/videos/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "69462b17-75f0-466a-a500-68c74a04f75f",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "4ee69a00-9e38-4cf7-ab1c-c2b644d4bc55",
+      "key": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/large/090ca7ac72f05008b09e3fc084f0d728deae898f98b8a70e3c23c458b5e5116e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Еще комфорт плюс второй этаж каменный корпус",
+      "id": "02478652-5122-4142-9aff-0cb516000fa3",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "b9d36817-e165-467f-bbc8-a096d228fe18",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "3de6ee6d-3b4f-4b37-8e06-8080bea01f00",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "aaafb915-46b5-4bbb-b038-96f489978dde",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "b479f79d-bf48-4b5b-b591-38e39cc60bfd",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "927aca16-922e-4638-8a3c-21ab85cc09cd",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер деревянный корпус",
+      "id": "be66493b-d4c8-4360-bb07-18eed54fc079",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-03/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "ВИП номер деревянный корпус",
+      "id": "a7b924d8-05f4-4a4b-8845-46d449a2cc58",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-03/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер деревянный корпус",
+      "id": "5944d810-4373-4997-b612-52dbc478cd24",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-03/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер деревянный корпус",
+      "id": "a4beab15-5a5c-47db-9d3c-8a8d7a8072a4",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-03/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер деревянный корпус",
+      "id": "58449bbd-a759-430a-a4fb-e41cd1166276",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-03/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер деревянный корпус",
+      "id": "7bfd198c-a640-4001-9988-1b6061fba50b",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-03/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер деревянный корпус",
+      "id": "48dc9895-7ced-4aab-a9a9-e371faeb801b",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-03/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер первый этаж каменный корпус",
+      "id": "926112f9-d027-4128-b455-84beddc29f47",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-08/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "ВИП номер первый этаж каменный корпус",
+      "id": "aa3d597c-d9db-4b07-af6e-aa7e16174604",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-08/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер первый этаж каменный корпус",
+      "id": "08513cac-0074-41ff-b881-b97a51e140ab",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-08/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер первый этаж каменный корпус",
+      "id": "a1d3af82-868d-4139-bf58-18ea56421c81",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-08/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер первый этаж каменный корпус",
+      "id": "d770b41a-c82f-44c5-aef7-c533ac60f647",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-08/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер первый этаж каменный корпус",
+      "id": "7830f29c-0014-4f4a-8bef-d5404b3ad854",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-08/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер первый этаж каменный корпус",
+      "id": "5da618ff-444d-470a-aa76-4298bfc5bcbf",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-08/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер второй этаж каменный корпус",
+      "id": "c39b59b6-7d31-41c5-9398-8410e1cb5dbc",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-09/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "ВИП номер второй этаж каменный корпус",
+      "id": "da7490f3-1e10-4305-85cb-69cd60180928",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-09/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер второй этаж каменный корпус",
+      "id": "81893f77-4723-48c5-b412-7d422c6c45ca",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-09/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер второй этаж каменный корпус",
+      "id": "f711bc76-7090-46d2-a292-80568521a6b6",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-09/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер второй этаж каменный корпус",
+      "id": "b8bfbcc7-5477-4081-b14e-d3b1efc364d9",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-09/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер второй этаж каменный корпус",
+      "id": "325699fe-401b-4ebb-91f3-4c2d997ab3a8",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-09/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер второй этаж каменный корпус",
+      "id": "205bfa72-39d0-4a88-842d-e8f4634a649a",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-09/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "ВИП номер второй этаж каменный корпус",
+      "id": "3ac8cb95-5708-4bc3-a6b1-597479f7cc2f",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-09/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт Плюс деревянный корпус",
+      "id": "311bf559-ad12-4b7e-b2a8-a96ff5cb4c9d",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-02/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Номер Комфорт Плюс деревянный корпус",
+      "id": "ae7c0167-2ec0-43a2-bd93-ddfdd650123b",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт Плюс деревянный корпус",
+      "id": "8e02d3eb-0450-4d6c-93fd-9274740019a2",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт Плюс деревянный корпус",
+      "id": "45b2f857-2d33-422c-8729-87b196ddbd46",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт Плюс деревянный корпус",
+      "id": "b591144a-055d-4379-ba73-17d24277b5a0",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс первый этаж каменный корпус",
+      "id": "498662d3-a07f-4b34-aff7-8b07cc846837",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-04/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт плюс первый этаж каменный корпус",
+      "id": "c69a6492-c888-4c9b-ba08-07c394cd4b22",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-04/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс первый этаж каменный корпус",
+      "id": "dc11b86f-0047-49d7-83f0-ed5556d6a60d",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-04/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс первый этаж каменный корпус",
+      "id": "f8fe86a9-1898-4caf-b056-df153577e0ef",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-04/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс первый этаж каменный корпус",
+      "id": "a66bc9dd-24ba-4813-a6cc-f3bb169f5ea5",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-04/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс первый этаж каменный корпус",
+      "id": "edbbc835-cbd9-480f-a8b3-2dd042017e10",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-04/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс первый этаж каменный корпус",
+      "id": "3b92b708-14a4-4abd-be53-53e84fd14a1b",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-04/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс первый этаж каменный корпус",
+      "id": "c4ead83f-13df-4175-96dc-50424f789d6a",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-05/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Полулюкс первый этаж каменный корпус",
+      "id": "7d177241-edcb-4b35-b7b1-a46455051417",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-05/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс первый этаж каменный корпус",
+      "id": "9c92a025-2cce-48c1-87e8-014246e91d64",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-05/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс первый этаж каменный корпус",
+      "id": "6caa00ab-41e1-40c4-9136-560e449b081d",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-05/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс первый этаж каменный корпус",
+      "id": "1dc09406-95f2-408d-ab0a-8b0ffe092ac6",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-05/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс первый этаж каменный корпус",
+      "id": "8425cd22-9b51-43f1-878a-5af307d17aed",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-05/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс первый этаж каменный корпус",
+      "id": "8019580a-c492-4df8-bb21-895b5db31e77",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-05/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "0a301191-b152-4bd9-a442-990b04eadf64",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-06/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "fe77fa08-f2f1-447b-aa05-5d2bba0b2b4d",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "10d566da-f3f0-4ef8-a34c-32c92e9ff473",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-06/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "ceb5adc4-4014-4814-a274-66c06514b64c",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-06/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "d5fbac83-e6bd-4450-9946-37f7326aba9d",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-06/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "11c4ecfd-5789-42a7-b16d-3e8ab5efd953",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-06/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "8e355a1d-4c25-4ed8-8798-fd36409421ec",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-06/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "b1d1febc-a930-4896-87ce-88f9beb2d2cf",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-06/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Комфорт плюс второй этаж каменный корпус",
+      "id": "690b0884-b4bf-42e7-840c-df18ef2ce8f4",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-06/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Еще комфорт плюс второй этаж каменный корпус",
+      "id": "c53ad786-4a7b-4993-9019-c2c4d72433ab",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-07/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Еще комфорт плюс второй этаж каменный корпус",
+      "id": "d6e9ffb8-5061-45f7-acff-bc367a9863cf",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-07/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Еще комфорт плюс второй этаж каменный корпус",
+      "id": "370f0b63-2c99-4af5-a92a-adb95247704a",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-07/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Еще комфорт плюс второй этаж каменный корпус",
+      "id": "33ef5c1b-adfe-4d90-8371-611d51109335",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-07/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Еще комфорт плюс второй этаж каменный корпус",
+      "id": "6e8642f4-4297-4896-bfad-d9322e240cd2",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-07/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Еще комфорт плюс второй этаж каменный корпус",
+      "id": "6cd784fe-22c0-484d-99eb-52031c8fd359",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-07/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Еще комфорт плюс второй этаж каменный корпус",
+      "id": "e0e4f40d-7676-47ef-aee7-53d23958f35a",
+      "key": "media/hotels/villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716/supplemental/block-07/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт деревянный корпус",
+      "id": "d065fde0-f4d7-4748-9cd2-5277298aa5d8",
+      "key": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/video/3e2a9ca1-37d4-45f2-83d9-e50cd4940db7.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Номер Комфорт деревянный корпус",
+      "id": "8f0904ca-e8ec-4502-ab19-2cd1bf21390b",
+      "key": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/large/a68aeb863508d9354467eb5bac2fd3a89f6a1da39ea4b4093565b85ed8625a57.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт деревянный корпус",
+      "id": "a668edbc-fd88-4c27-9620-d67665c8703f",
+      "key": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/large/b41454884321b4ac842137f9d8df7c936868a609dc2ef8b92bf59d1e2364c33f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт деревянный корпус",
+      "id": "1e6b957e-f2ed-4fa4-8017-712b572ff4cb",
+      "key": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/large/1b5003d5b358f23b9681b409ec897ed0892df0def7a66624145a90ee4d9f60a4.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт деревянный корпус",
+      "id": "aabfb134-6d82-4c50-af8f-e1bdb15c5aeb",
+      "key": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/large/b2320da93b6c91dba9ec2ece93ad3fa28391bd33d0717132b24c8b244d35e84e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт деревянный корпус",
+      "id": "c1d3e2bb-a79e-45b3-8bb8-52fb86a4ffd3",
+      "key": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/large/136c796de08cfe1be39123d93c7cde207cca7344ba2b8107c483822782b1aa6f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Номер Комфорт деревянный корпус",
+      "id": "942690b6-b23a-4aca-b655-c9a1b3b4f0bb",
+      "key": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/large/52479d6196c05daa4d35079767faede2405c3406cd08b978d05435c1ff0ba90f.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "ДОП.МЕСТО в номер для пятого, шестого человека +1000₽/сутки за каждое",
+        "mode": "text",
+        "note": "(за размещение до 4х человек)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ (2027):"
+      },
+      {
+        "freeText": "При бронировании до 7 дней:\n3500₽ - номер Комфорт\n4500₽ - номер Комфорт Плюс, номер Полулюкс\n5500₽ - номера ВИП\nПри бронировании от 7 суток + 1 день в подарок 🔥🎁:\n2500₽ - номер Комфорт\n3500₽ - номер Комфорт Плюс, номер Полулюкс\n4500₽ - номера ВИП\nПроживание на месяц:\n35000₽ - номер Комфорт\n45000₽ - номер Комфорт Плюс, номер Полулюкс\n50000₽ - номера ВИП",
+        "mode": "rows",
+        "note": "КРОМЕ НОВОГОДНИХ ПРАЗДНИКОВ",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "При бронировании до 7 дней:"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт"
+          },
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт Плюс, номер Полулюкс"
+          },
+          {
+            "amount": "5500",
+            "extra": false,
+            "note": "",
+            "period": "номера ВИП"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "При бронировании от 7 суток + 1 день в подарок 🔥🎁:"
+          },
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт Плюс, номер Полулюкс"
+          },
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "номера ВИП"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Проживание на месяц:"
+          },
+          {
+            "amount": "35000",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт"
+          },
+          {
+            "amount": "45000",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт Плюс, номер Полулюкс"
+          },
+          {
+            "amount": "50000",
+            "extra": false,
+            "note": "",
+            "period": "номера ВИП"
+          }
+        ],
+        "title": "С ДЕКАБРЯ ПО АПРЕЛЬ"
+      },
+      {
+        "freeText": "5000₽ - номер Комфорт\n6000₽ - номер Комфорт Плюс, номер Полулюкс\n8000₽ - номера ВИП",
+        "mode": "text",
+        "note": "С 30 ДЕКАБРЯ ПО 10 ЯНВАРЯ",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "НОВЫЙ ГОД🌲"
+      },
+      {
+        "freeText": "4000₽ - номер Комфорт\n5000₽ - номер Комфорт Плюс, номер Полулюкс\n6000₽ - номера ВИП",
+        "mode": "text",
+        "note": "При бронировании от 7 суток + 2 дня в подарок 🔥🎁:",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "МАЙ"
+      },
+      {
+        "freeText": "5000₽ - номер Комфорт\n6000₽ - номер Комфорт Плюс, номер Полулюкс\n10000₽ - номера ВИП",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт Плюс, номер Полулюкс"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "номера ВИП"
+          }
+        ],
+        "title": "С 1 ПО 20 ИЮНЯ"
+      },
+      {
+        "freeText": "8000₽ - номер Комфорт\n9000₽ - номер Комфорт Плюс, номер Полулюкс\n10000₽ - номера ВИП",
+        "mode": "text",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "С 21 ИЮНЯ ПО 10 ИЮЛЯ"
+      },
+      {
+        "freeText": "9500₽ - номер Комфорт\n12000₽ - номер Комфорт Плюс, номер Полулюкс\n17000₽ - номера ВИП",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "9500",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "номер Комфорт Плюс, номер Полулюкс"
+          },
+          {
+            "amount": "17000",
+            "extra": false,
+            "note": "",
+            "period": "номера ВИП"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "ДОП.МЕСТО в номер для пятого, шестого человека за каждое"
+          }
+        ],
+        "title": "С 11 ИЮЛЯ ПО 15 СЕНТЯБРЯ"
+      }
+    ]
+  },
+  "slug": "villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716",
+  "web_media": {
+    "1e6b957e-f2ed-4fa4-8017-712b572ff4cb": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/web-v1/64d492a857c9e43c46323a007f6696d698ab5c4dd43b702a36960944f96bcd4a.webp",
+    "4ee69a00-9e38-4cf7-ab1c-c2b644d4bc55": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/web-v1/aa8bd118b411d9f5ef83b5c46f46151c973b7786bd5c5923941246943a702524.webp",
+    "8f0904ca-e8ec-4502-ab19-2cd1bf21390b": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/web-v1/f26ed8487f09a62d17e3315fc277c747bb1dbe148f9ee93f5503005e68d1f485.webp",
+    "942690b6-b23a-4aca-b655-c9a1b3b4f0bb": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/web-v1/76b4b880602ec34bd97b5e0db501890985032f2b86f08a85ffb485018c6ea979.webp",
+    "a668edbc-fd88-4c27-9620-d67665c8703f": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/web-v1/d57bc2fb6a4e92e93ea399790d19b910edde662dd263bcd6af1a12140fd30048.webp",
+    "aabfb134-6d82-4c50-af8f-e1bdb15c5aeb": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/web-v1/9f9a7d4b948ce5a68793b485deba1688a255aab9bf9ba505bdc3285c9ceca5f3.webp",
+    "c1d3e2bb-a79e-45b3-8bb8-52fb86a4ffd3": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/web-v1/763a088d8aef48c8e5b27cc975f119fb0cca2fe2ee6e7ad6a424cf8fcdef387d.webp",
+    "d065fde0-f4d7-4748-9cd2-5277298aa5d8": "media/photobank/c247c77f-990e-4248-aeea-752bea7da316/web-v1/2d0f5c7f43c1cf21cc0f6e2f51fffd16b02974bce89a5c989532bd7489db6ff2.webm"
+  }
+}
