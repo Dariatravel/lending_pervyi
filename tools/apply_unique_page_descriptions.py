@@ -20,6 +20,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from kira_public_export import is_crm_managed
+
 SECTIONS = ("hotels", "kvartira")
 
 H1_RX = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
@@ -44,6 +47,8 @@ def main() -> int:
     changed = 0
     for section in SECTIONS:
         for path in sorted((ROOT / section).glob("*/index.html")):
+            if section == "hotels" and is_crm_managed(path.parent.name):
+                continue
             text = path.read_text(encoding="utf-8")
             if ROBOTS_NOINDEX_RX.search(text):  # редиректы и скрытые страницы
                 continue
