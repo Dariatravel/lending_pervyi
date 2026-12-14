@@ -613,7 +613,7 @@ def main():
         if snapshot.is_file():
             previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
             data = keep_last_published_fields(data, previous)
-        else:
+        elif args.hotel not in {"villa-lyubov", "belaya-dacha"}:
             data["media"] = [
                 row for row in data["media"] if not row["key"].startswith("media/photobank/")
             ]
