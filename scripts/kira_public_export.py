@@ -41,7 +41,14 @@ PROJECTS = {
                    "https://abhazbereg.online/api/public/villa-lyubov-layout"),
     "belaya-dacha": ("belaya-dacha-otel-s-pitaniem-4630", "d62178fc-0966-4bc6-982a-92c513e09d90",
                    "https://abhazbereg.online/api/public/belaya-dacha-layout"),
+    "regina-first": ("regina-pervyy-korpus-otel-s-zavtrakami-4957", "7f5b54d3-2832-4efa-8709-99262dc36868",
+                  "https://abhazbereg.online/api/public/regina-first-layout"),
+    "regina-second": ("regina-otel-vtoroy-korpus-4987", "40141aeb-014c-4e9c-9642-2b8874c1e90a",
+                  "https://abhazbereg.online/api/public/regina-second-layout"),
+    "arash": ("arash-domiki-u-sosnovogo-plyazha-4857", "e116d998-af69-4ad1-b552-03c3ccf14112",
+                  "https://abhazbereg.online/api/public/arash-layout"),
 }
+CARD_ONLY_SLUGS = {PROJECTS[name][0] for name in ("regina-first", "regina-second", "arash")}
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 
 
@@ -359,6 +366,9 @@ def render_prices(doc):
 def apply_snapshot(page, data, slug=SLUG):
     validate(data, slug)
     general_layout = slug != SLUG
+    if slug in CARD_ONLY_SLUGS:
+        data = {**data, "guest_highlights": data.get("guest_highlights") or "",
+                "prices": data["prices"] or {"description": "", "groups": []}}
     soup = BeautifulSoup(page, "html.parser")
     gallery_selector = ".media-group-frame, .media-grid" if general_layout else ".media-group-frame"
     gallery_section = soup.select_one(".hotel-media-section")
@@ -375,7 +385,7 @@ def apply_snapshot(page, data, slug=SLUG):
     replacements = [(section, "") for section in soup.select(
         "section#supplemental-comments, section#room-overviews"
     )]
-    if not general_layout or data["media"]:
+    if slug in CARD_ONLY_SLUGS or not general_layout or data["media"]:
         replacements.append((owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>'))
     preview = soup.select_one(".hotel-card__gallery")
     if preview and "guest_summary" in data:
@@ -609,14 +619,14 @@ def main():
             with urlopen(api, timeout=20) as result:
                 data = validate(json.loads(result.read(2_000_000)), slug)
         except HTTPError as error:
-            if general_layout and error.code == 404:
+            if general_layout and error.code == 404 and slug not in CARD_ONLY_SLUGS:
                 print(f"У {slug} пока нет разрешённой к публикации карточки")
                 return
             raise
-        if snapshot.is_file():
+        if snapshot.is_file() and slug not in CARD_ONLY_SLUGS:
             previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
             data = keep_last_published_fields(data, previous)
-        elif args.hotel not in {"villa-lyubov", "belaya-dacha"}:
+        elif args.hotel in {"kira", "samshit", "sunny-home", "mulberry", "beach-151"}:
             data["media"] = [
                 row for row in data["media"] if not row["key"].startswith("media/photobank/")
             ]
