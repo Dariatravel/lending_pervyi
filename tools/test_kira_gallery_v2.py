@@ -13,12 +13,27 @@ class GalleryV2Test(unittest.TestCase):
     def test_private_conditions_are_dropped_from_legacy_exports_for_every_hotel(self):
         for slug in export.HOTELS_BY_SLUG:
             with self.subTest(slug=slug):
-                data = json.loads(export.snapshot_path(slug).read_text())
+                path = export.snapshot_path(slug)
+                data = json.loads((path if path.exists() else export.SNAPSHOT).read_text())
+                if not path.exists():
+                    data.update(slug=slug, hotel_id=export.HOTELS_BY_SLUG[slug], media=[], groups=[], web_media={})
                 for label in ("Правила проживания", "Условия", "Условия предоплаты", "Условия отмены"):
                     data["conditions"][label] = "PRIVATE-CARD-ONLY"
                 clean = export.validate(data, slug)
                 self.assertNotIn("PRIVATE-CARD-ONLY", json.dumps(clean))
                 self.assertIn("Заезд с", clean["conditions"])
+
+    def test_card_only_pages_drop_old_gallery_and_prices_on_first_export(self):
+        for slug in export.CARD_ONLY_SLUGS:
+            with self.subTest(slug=slug):
+                data = json.loads(export.SNAPSHOT.read_text())
+                data.update(slug=slug, hotel_id=export.HOTELS_BY_SLUG[slug], media=[],
+                            groups=[], prices=None, web_media={}, guest_description="Описание CRM")
+                source = (export.ROOT / "hotels" / slug / "index.html").read_text()
+                page = BeautifulSoup(export.apply_snapshot(source, data, slug), "html.parser")
+                self.assertFalse(page.select(".hotel-media-section img, .hotel-media-section video"))
+                self.assertFalse(page.select("#prices li, #supplemental-comments, #room-overviews"))
+                self.assertIn("Описание CRM", page.get_text())
 
     def test_catalog_rebuild_skips_every_crm_page_even_without_snapshot(self):
         import rebuild_from_supabase as rebuild
