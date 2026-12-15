@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:11:37.706535+00:00",
+  "generated_at": "2026-12-15T05:44:49.550992+00:00",
   "constructor_id": "47a048a54a4e4cf37fe78f17d5eda329d8c2953f90ff0882671cd20baa5dac33",
   "points": [
     {
@@ -1507,6 +1507,14 @@
       "cityKey": "pitsunda"
     },
     {
+      "title": "\"САН ПИНО\" домики с бассейном",
+      "address": "Пицунда, ул. Гицба, 7а",
+      "lat": 43.165892961309154,
+      "lon": 40.31940880737445,
+      "url": "/hotels/san-pino-domiki-s-basseynom-5560/",
+      "cityKey": "pitsunda"
+    },
+    {
       "title": "\"САНРЭЙ\" гостевой дом",
       "address": "Пицунда, ул. Агрба, 20/2",
       "lat": 43.167589,
@@ -2046,16 +2054,16 @@
   "stats": {
     "placemarks_total": 498,
     "placemarks_unique": 249,
-    "pages_total": 509,
-    "pages_on_disk": 573,
+    "pages_total": 510,
+    "pages_on_disk": 574,
     "pages_excluded": 64,
-    "from_constructor": 274,
+    "from_constructor": 275,
     "from_page_coords": 0,
     "from_manual": 0,
     "skipped_without_constructor": 235,
     "skipped_without_coords": 235,
     "shared_coordinate_groups": 36,
     "deduped_redirect_points": 19,
-    "points_total": 255
+    "points_total": 256
   }
 }
