@@ -1,0 +1,211 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Кухня общая /мангал",
+    "Место для курения": null,
+    "Минимум ночей": 5,
+    "Парковка": "во дворе и рядом",
+    "Питание": null,
+    "С питомцами": "Возможно размещение с маленькой собачкой по согласованию.",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор домика",
+      "title": "Однокомнатный домик"
+    },
+    {
+      "badge": "Обзор домика",
+      "title": "Двухкомнатный домик"
+    },
+    {
+      "badge": "Окрестности",
+      "title": "Аэросъемка территория и сосновый пляж"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️ДОМИКИ:\nДвадцать два уютных домика из бруса.\nОднокомнатные домики: двуспальная кровать и раскладывающийся диван, прикроватные тумбочки, шкаф. Сан узел с тропическим душем. Размещение до 4 человек.\nДвухкомнатные домики: две двуспальные кровати, прикроватные тумбочки, шкаф. Сан узел с тропическим душем. Доп место для 5 человека - раскладная кровать.\nОснащение во всех домиках: Wi-Fi, телевизор, кондиционер, мини-холодильник, чайник, водонагреватель, фен.\nУ каждого домика своя веранда с ротанговой мебелью.\n\n✔️ТЕРРИТОРИЯ:\nУхоженная закрытая территория, имеющая две зоны по одиннадцать домиков на каждой.\nЛетняя кухня со всем необходимым для самостоятельного приготовления и стиральная машинка.\nМангальная зона.\nЗона отдыха со столиками, стульями и зонтиками, кресло-качалка.\nБесплатно предоставляются велосипеды.",
+  "guest_highlights": "У каждого домика своя веранда с ротанговой мебелью.\nУхоженная закрытая территория, имеющая две зоны по одиннадцать домиков на каждой.\nЛетняя кухня со всем необходимым для самостоятельного приготовления и стиральная машинка.",
+  "guest_nearby": "За территорией реликтовый сосновый заповедник.\nПрогулочные дорожки, качели, спортивная мини-площадка.\nПляж галечный, сосновый, оборудованный: есть шезлонги, раздевалки, душ, водные развлечения.\nКафе, столовые, сувенирные, экскурсионные точки, магазины в шаговой доступности.",
+  "guest_summary": null,
+  "guest_title": "\"АРАШ\" домики у соснового пляжа",
+  "hotel_id": "e116d998-af69-4ad1-b552-03c3ccf14112",
+  "media": [
+    {
+      "group": "",
+      "id": "49ea0fe7-78a2-4bbc-b8ec-8bd908f4c45d",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "83772bd5-10a8-433a-b34e-d6e1c1a55715",
+      "key": "media/videos/hotels/arash-domiki-u-sosnovogo-plyazha-4857/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "b81b3e64-953c-4573-a602-255e3f79f2b8",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "43096c83-5e93-4634-934d-9b496f222f96",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c2454c37-bb85-43aa-aa5e-3caa92debf73",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "62e2d17c-9928-424c-a780-d09bfa047319",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "a9800c72-85f2-4e1f-b585-1c45ca76c022",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "da52175f-42e3-40dc-9bf5-83461e5c26b9",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "1a3e495b-1fda-4db8-ad23-3ea5891f464f",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c8c975cb-a92f-460a-9b7a-f8b28c3cbe08",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "572239ec-cb0b-4333-8aa7-e6db8a2f50f6",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "c3d7b095-ba08-4ebc-bce1-cf4449e78056",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "64393bc3-7749-4f1b-a2d1-b520b9f4524e",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "7861fa4f-ef62-4e12-9b70-961e6a21fc23",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "b0b9bd73-d6a7-492d-a07b-396284396845",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-01/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "44b5198c-102c-4ff8-add9-05eb9ceb1448",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-01/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный домик",
+      "id": "04a3b308-8305-4391-9de1-5a9144a269da",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-01/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "b2fa973f-21fc-4574-83c9-91798dba8b3a",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "9feafbc1-670b-4ce6-8939-7ccf79a4c5c9",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "5447f661-d36a-4c85-ad52-c66f6c0e5717",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "66d05e19-de35-4b83-9b55-38c64e707514",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "268d76de-d21f-4a2a-b0f4-25f85adc9b93",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-02/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный домик",
+      "id": "7435d60b-9f57-486b-ab0b-9feacf0f01ab",
+      "key": "media/hotels/arash-domiki-u-sosnovogo-plyazha-4857/supplemental/block-02/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Аэросъемка территория и сосновый пляж",
+      "id": "e1f22de6-c118-4c75-a31d-a6722f28ff05",
+      "key": "media/photobank/e116d998-af69-4ad1-b552-03c3ccf14112/video/7d752c70-6866-4615-81d8-723c1c93cee1.mov",
+      "kind": "video"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "Цены на 2027 год будут известны в январе",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ"
+      }
+    ]
+  },
+  "slug": "arash-domiki-u-sosnovogo-plyazha-4857",
+  "web_media": {
+    "e1f22de6-c118-4c75-a31d-a6722f28ff05": "media/photobank/e116d998-af69-4ad1-b552-03c3ccf14112/web-v1/31f5707842cb4d8340ac2cf232911f4e18511c5c7a661f5ea6daa9ec74ae59f4.webm"
+  }
+}

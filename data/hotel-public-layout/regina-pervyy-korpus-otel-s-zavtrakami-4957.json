@@ -1,0 +1,561 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "мангал",
+    "Место для курения": null,
+    "Минимум ночей": 3,
+    "Парковка": "150 р в день на территории 2 корпуса",
+    "Питание": "столовая во 2 корпусе",
+    "С питомцами": "Размещение с маленькими собачками возможно в номерах без ковролина с доп платой 500₽/сутки. Это стандарты 1, 2, 3, 5 этажи",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Фото и видео",
+      "title": ""
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Без балкона стандарт"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "С балконом стандарт"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Люкс"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Люкс 5 этаж"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️НОМЕРА:\nВ первом корпусе 30 номеров различных категорий, пять этажей, есть лифт.\nСтандарты без балкона расположены на 1 и 5 этажах, площадь номера 18 м²: две односпальные кровати или одна двуспальная кровать, доп место для 3 человека - диванчик, Сан узел с душем.\nСтандарты с балконом расположены на 2, 3, 4 этажах, площадь номера 18 м²: две односпальные кровати или одна двуспальная кровать, доп место для 3 человека - диванчик, Сан узел с душем.\nНа 4 этаже в номерах ковролин.\nЛюксы - просторные двухкомнатные номера площадью 41 м². Размещение до 4 человек.\nВ номере: двуспальная кровать, раскладывающийся диван, ковролин. Сан узел с душем. Балкон со столиком и стульями.\nОснащение во всех номерах: Wi-Fi, кондиционер, телевизор, кондиционер, холодильник, чайник, сейф, фен.\n\n✔️ТЕРРИТОРИЯ:\nНа крыше, на 5 этаже, расположен открытый подогреваемый бассейн и зона отдыха.\nСтоловая находится во втором корпусе в 3 минутах ходьбы.\nЕсть мангал.\nДополнительно на ресепшене можно заказать экскурсии.\nВ отеле паровое отопление.",
+  "guest_highlights": "Стандарты без балкона расположены на 1 и 5 этажах, площадь номера 18 м²: две односпальные кровати или одна двуспальная кровать, доп место для 3 человека - диванчик, Сан узел с душем.\nСтандарты с балконом расположены на 2, 3, 4 этажах, площадь номера 18 м²: две односпальные кровати или одна двуспальная кровать, доп место для 3 человека - диванчик, Сан узел с душем.\nВ номере: двуспальная кровать, раскладывающийся диван, ковролин. Сан узел с душем. Балкон со столиком и стульями.",
+  "guest_nearby": "Отель расположен в 3 минутах от соснового галечного пляжа. Пляж оборудован кабинками для переодевания, шезлонгами, есть водные развлечения, беседки в аренду.\nРядом магазины, киоски с фруктами, сувенирные и экскурсионные точки, различные кафе, выпечка, аптека, остановка общественного транспорта.",
+  "guest_summary": null,
+  "guest_title": null,
+  "hotel_id": "7f5b54d3-2832-4efa-8709-99262dc36868",
+  "media": [
+    {
+      "group": "",
+      "id": "832c5109-39e1-4007-80b0-33be76709ca0",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "ff8e34af-50c6-4f80-b243-4870dfb81c08",
+      "key": "media/videos/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "1490447d-2ba6-40ef-aecc-de6347707a5f",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "9c50be1f-2547-45d9-b86b-ce0a87db0d6d",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "8c615a2f-3859-4244-889c-a09fe9850601",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "bf5e42f4-c0aa-4ee3-a7a1-9fdd6d7c5280",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "13ba0a4d-9620-4046-ae59-5bc11c7d0ffd",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Без балкона стандарт",
+      "id": "4ebde8bc-3d21-418e-b022-5b03588a867d",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "58b6271c-c362-4e44-9d09-43965e5b18e7",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "01e864c5-2714-454d-aef2-120cbc6f5b35",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "11618fe1-c650-4e0b-9161-9d1159a56389",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Без балкона стандарт",
+      "id": "89328b34-9bdd-451e-92ea-4fe4aff4282b",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Без балкона стандарт",
+      "id": "fa87f292-73a5-4af2-8d80-bfdaba12ca74",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Без балкона стандарт",
+      "id": "44cae754-0850-48be-bcf2-3a539a17e11b",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Без балкона стандарт",
+      "id": "c8ea0436-5788-4131-90a2-a6bd7f25db4f",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-01/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Без балкона стандарт",
+      "id": "1c3a4132-c2be-4645-99af-f90e83fad437",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-01/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "С балконом стандарт",
+      "id": "e04fb438-4487-42b2-9b34-70aea4c3c56b",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "С балконом стандарт",
+      "id": "bf13ffb0-9013-4c49-94da-08860519ed8d",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "С балконом стандарт",
+      "id": "d4125a7c-cd8a-40c5-9ad2-5e784918e9dc",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "С балконом стандарт",
+      "id": "4c071a4e-05fb-4a0e-b850-0a046be9800e",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "С балконом стандарт",
+      "id": "78b8dfd1-c84b-4b97-b78f-9ab4bbd6d5cb",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-02/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "С балконом стандарт",
+      "id": "149c0e0d-d225-4b56-acfd-5f361aed2df0",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-02/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "С балконом стандарт",
+      "id": "51dadde1-cd28-400f-89cc-31a678fcf30b",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-02/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "С балконом стандарт",
+      "id": "b554749e-ffe4-4865-a50f-b9d9000ea120",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-02/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс",
+      "id": "284bad24-64ae-4541-889f-997d9a3f7e84",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-03/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс",
+      "id": "11299684-5ad9-445b-857e-6346319461ec",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-03/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс",
+      "id": "0e0be291-8b4a-4aff-9c09-2ff8cfa7eda5",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-03/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс",
+      "id": "b6c424a7-dad6-4099-af07-f0ec24ce19df",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-03/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс",
+      "id": "6f4e3700-b062-4074-a45b-faa923ac0f1c",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-03/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс",
+      "id": "1f130052-cfdb-4082-acf6-720f91767c86",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-03/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс",
+      "id": "7bf0f1b0-c213-4939-931c-f7bcd70c26be",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-03/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс 5 этаж",
+      "id": "259529fb-0740-4e42-8a62-dcf82ebb9020",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-04/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс 5 этаж",
+      "id": "b5bc3097-e709-434a-8411-47be2f63c2df",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-04/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс 5 этаж",
+      "id": "acfec60c-edb8-4fd8-8669-fcee9ecb6cee",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-04/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс 5 этаж",
+      "id": "204ad66d-f514-4402-965c-644c92dcb84f",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-04/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс 5 этаж",
+      "id": "de7416ff-1fea-4653-92f5-e7c29363e47f",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-04/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс 5 этаж",
+      "id": "e2b10bc8-4e6f-4a93-af30-7d7dde0825b1",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-04/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс 5 этаж",
+      "id": "c59114fa-b6d0-48fd-9f7a-b380d5ed78c2",
+      "key": "media/hotels/regina-pervyy-korpus-otel-s-zavtrakami-4957/supplemental/block-04/photo-07.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ (РАННЕЕ БРОНИРОВАНИЕ 2027):"
+      },
+      {
+        "freeText": "4250₽ - май\n5550₽ - июнь\n6450₽ - июль\n7350₽ - с 1 августа по 15 сентября\n5550₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "4250",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "5550",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "6450",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "7350",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "5550",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Люкс одноместное размещение"
+      },
+      {
+        "freeText": "5750₽ - май\n7050₽ - июнь\n7950₽ - июль\n8850₽ - с 1 августа по 15 сентября\n7050₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "5750",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "7050",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "7950",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "8850",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "7050",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Люкс двухместное размещение"
+      },
+      {
+        "freeText": "2850₽ - май\n4050₽ - июнь\n4650₽ - июль\n5550₽ - с 1 августа по 15 сентября\n3750₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "2850",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "4050",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "4650",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "5550",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "3750",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Стандарт с балконом одноместное размещение"
+      },
+      {
+        "freeText": "4350₽ - май\n5550₽ - июнь\n6150₽ - июль\n7050₽ - с 1 августа по 15 сентября\n5250₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "4350",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "5550",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "6150",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "7050",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "5250",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Стандарт с балконом двухместное размещение"
+      },
+      {
+        "freeText": "2350₽ - май\n3450₽ - июнь\n3650₽ - июль\n4650₽ - с 1 августа по 15 сентября\n3250₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "2350",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "3450",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "3650",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "4650",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "3250",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Стандарт без балкона одноместное размещение"
+      },
+      {
+        "freeText": "3850₽ - май\n4950₽ - июнь\n5150₽ - июль\n6150₽ - с 1 августа по 15 сентября\n4750₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "3850",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "4950",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "5150",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "6150",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "4750",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Стандарт без балкона двухместное размещение"
+      }
+    ]
+  },
+  "slug": "regina-pervyy-korpus-otel-s-zavtrakami-4957",
+  "web_media": {}
+}

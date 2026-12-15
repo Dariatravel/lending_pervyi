@@ -1,0 +1,477 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "мангал",
+    "Место для курения": null,
+    "Минимум ночей": 3,
+    "Парковка": "150 р в день на территории",
+    "Питание": "столовая",
+    "С питомцами": "размещение с маленькими собачками возможно с доп платой 500₽/сутки.",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Фото и видео",
+      "title": ""
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Стандарт двухместный"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Улучшенный номер"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Двухкомнатный без балкона"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Двухкомнатный с балконом такой планировки один на каждом этаже"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️НОМЕРА:\nВо втором корпусе 79 номеров различных категорий, четыре этажа, есть лифт.\nСтандарт с балконом однокомнатный номер площадью 14 м². Размещение до 2 человек, без доп места.\nДвуспальная или две односпальные кровати. Сан узел с душем.\nУлучшенный номер с балконом или без балкона\nПросторный однокомнатный номер площадью 30 м². Размещение до 4 человек.\nДвуспальная или две односпальные кровати, раскладной диван. Сан узел с душем.\nДвухкомнатный номер без балкона\nПросторный двухкомнатный номер площадью 30 м².\nВ спальне двуспальная или две односпальные кровати. В гостиной два раскладных кресла или раскладной диван. На первом этаже в некоторых номерах линолеум. Сан узел с душем.\nДвухкомнатный номер с балконом\nПросторный двухкомнатный номер площадью 30 м².\nВ спальне двуспальная или две односпальные кровати. В гостиной два раскладных кресла или раскладной диван. Сан узел с душем.\nОснащение во всех номерах: Wi-Fi, кондиционер, телевизор, мини-холодильник, фен, чайник.\n\n✔️ТЕРРИТОРИЯ:\nВ здании отеля расположена собственная столовая.\nДва подогреваемых бассейна для взрослых и детей.\nВо внутреннем дворе есть зона отдыха с беседками и мангалом.\nЕсть конференц-зал и выход на крышу на пятом этаже.\nОтопление на 1 и 2 этажах.\nПарковка на территории платная.\nНа ресепшене можно заказать экскурсии.",
+  "guest_highlights": "В здании отеля расположена собственная столовая.\nДва подогреваемых бассейна для взрослых и детей.\nРядом реликтовая сосновая роща.",
+  "guest_nearby": "До ближайшего пляжа 3 минуты пешком.\nРядом реликтовая сосновая роща.\nСосновый галечный пляж оборудован кабинками для переодевания, шезлонгами, есть водные развлечения, беседки в аренду.\nРядом магазины, киоски с фруктами, сувенирные и экскурсионные точки, различные кафе, выпечка, аптека, остановка общественного транспорта.",
+  "guest_summary": null,
+  "guest_title": null,
+  "hotel_id": "40141aeb-014c-4e9c-9642-2b8874c1e90a",
+  "media": [
+    {
+      "group": "",
+      "id": "1a24c295-5e58-4f1d-9df5-83dc2fb9b46e",
+      "key": "media/videos/hotels/regina-otel-vtoroy-korpus-4987/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "3eb69d71-a937-4487-a8d2-4c28dbd0176f",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "ff087b39-1a14-4abe-8820-e6324cee66ca",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "43ba12cb-3656-4824-9435-c2a2a0385ff3",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "d49cf5fe-635f-4a7e-bf6b-2ae6fc704594",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "ed854a7e-50bd-43a8-888c-38c0148ca179",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "633b8e81-4943-431b-878d-6fda43c78835",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "cab3ec11-dbda-42a0-b3b8-2d3c442ebcd9",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "7cc2a980-09cc-4a83-8b13-2f807eaf5624",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "5fce59f6-8214-4cde-9482-ec49d02f48b0",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "4ff440e3-9489-4e7d-b5a6-1b6d44848da0",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "2254c6bb-d5bc-44b0-89c0-cbf795637141",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "cf4624e1-157d-48ee-81ef-5576cded9b98",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "d3fdb16f-f370-476d-83b6-276a2d07db17",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "56cb6fc7-7e3f-4dd5-bf24-66bf9f3eb648",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-01/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "f069b82a-69a4-4277-852e-dcb0c61d110e",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-01/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Улучшенный номер",
+      "id": "ed978cb6-5c5a-4cbe-945c-a2941950a653",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Улучшенный номер",
+      "id": "6ff9cc2d-b710-4d2c-a8a4-5725269f64f6",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Улучшенный номер",
+      "id": "a0acd15c-2fc9-4164-a9cf-e820b686f08f",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Улучшенный номер",
+      "id": "58113cbe-4a03-42ba-af09-ac203b607d18",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный без балкона",
+      "id": "b9ab7aab-727d-46d4-900c-c0fb8c994115",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-03/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный без балкона",
+      "id": "9a24c8d1-ee6a-4c8b-9b8a-fcc01ae6c9ed",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-03/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный без балкона",
+      "id": "df0d09b2-516d-4d39-8c28-08fdf80c6c52",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-03/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный без балкона",
+      "id": "3df2f8af-45bf-4289-a63b-712d42d29228",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-03/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный без балкона",
+      "id": "6398b79e-8cb0-449a-bcc9-bf0c9e6732b0",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-03/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный с балконом такой планировки один на каждом этаже",
+      "id": "762585f9-c690-41e1-b40a-254e8fcbac53",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-04/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный с балконом такой планировки один на каждом этаже",
+      "id": "9d30281e-ba1e-418b-b58e-61c177b003b0",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-04/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный с балконом такой планировки один на каждом этаже",
+      "id": "8c936352-4bbd-4042-a527-2636078e8003",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-04/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный с балконом такой планировки один на каждом этаже",
+      "id": "4585081d-fa64-4c17-9354-d37f643900da",
+      "key": "media/hotels/regina-otel-vtoroy-korpus-4987/supplemental/block-04/photo-04.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ (РАННЕЕ БРОНИРОВАНИЕ 2027):"
+      },
+      {
+        "freeText": "2350₽ - май\n3450₽ - июнь\n4150₽ - июль\n5250₽ - с 1 августа по 15 сентября\n3250₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "2350",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "3450",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "4150",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "5250",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "3250",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Стандарт с балконом одноместное размещение"
+      },
+      {
+        "freeText": "3850₽ - май\n4950₽ - июнь\n5650₽ - июль\n6750₽ - с 1 августа по 15 сентября\n4750₽ - с 16 сентября по 31 октября",
+        "mode": "text",
+        "note": "Без доп места",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "Стандарт с балконом двухместное размещение"
+      },
+      {
+        "freeText": "2850₽ - май\n4050₽ - июнь\n5250₽ - июль\n6250₽ - с 1 августа по 15 сентября\n4250₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "2850",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "4050",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "5250",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "6250",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "4250",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Улучшенный номер с балконом / двухкомнатный с балконом одноместное размещение"
+      },
+      {
+        "freeText": "4350₽ - май\n5550₽ - июнь\n6750₽ - июль\n7750₽ - с 1 августа по 15 сентября\n5750₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "4350",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "5550",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "6750",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "7750",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "5750",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Улучшенный номер с балконом / двухкомнатный с балконом двухместное размещение"
+      },
+      {
+        "freeText": "2550₽ - май\n3750₽ - июнь\n4650₽ - июль\n5750₽ - с 1 августа по 15 сентября\n3750₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "2550",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "3750",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "4650",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "5750",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "3750",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Улучшенный номер без балкона / двухкомнатный без балкона одноместное размещение"
+      },
+      {
+        "freeText": "4050₽ - май\n5250₽ - июнь\n6150₽ - июль\n7250₽ - с 1 августа по 15 сентября\n5250₽ - с 16 сентября по 31 октября",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "4050",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "5250",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "6150",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "7250",
+            "extra": false,
+            "note": "",
+            "period": "с 1 августа по 15 сентября"
+          },
+          {
+            "amount": "5250",
+            "extra": false,
+            "note": "",
+            "period": "с 16 сентября по 31 октября"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Улучшенный номер без балкона / двухкомнатный без балкона двухместное размещение"
+      }
+    ]
+  },
+  "slug": "regina-otel-vtoroy-korpus-4987",
+  "web_media": {}
+}
