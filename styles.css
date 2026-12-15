@@ -6568,6 +6568,18 @@ body.modal-open .back-to-top {
   position: relative;
 }
 
+.hotel-video-tile {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+
+.hotel-video-tile::after {
+  content: "Видео";
+  pointer-events: none;
+}
+
+.hotel-video-tile::after,
 .catalog-card__badge {
   position: absolute;
   top: 0.8rem;

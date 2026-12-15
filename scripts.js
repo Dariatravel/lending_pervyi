@@ -907,7 +907,7 @@
     const items = [];
     const seen = new Set();
     Array.from(grids).forEach((grid) => {
-      grid.querySelectorAll(":scope > img, :scope > video, :scope > .video-embed, figure img, figure video").forEach((node) => {
+      grid.querySelectorAll(":scope > img, :scope > video, :scope > .hotel-video-tile > video, :scope > .video-embed, figure img, figure video").forEach((node) => {
         if (node.matches("img.local-video-preview") && node.closest(".video-embed")) return;
         const item = galleryItemFromNode(node);
         if (!item?.key || seen.has(item.key)) return;
@@ -2384,8 +2384,23 @@
     media.forEach(node => observer.observe(node));
   }
 
+  function labelHotelGalleryVideos(root) {
+    if (!document.querySelector(".hotel-site-concept") || !location.pathname.startsWith("/hotels/")) return;
+    for (const video of root.querySelectorAll("video")) {
+      if (!video.closest(".media-grid, .comment-media-grid, .comment-review-grid, .hotel-card__gallery, .hotel-media-section")) continue;
+      let tile = video.closest(".video-embed, .hotel-video-tile");
+      if (!tile) {
+        tile = document.createElement("span");
+        video.before(tile);
+        tile.append(video);
+      }
+      tile.classList.add("hotel-video-tile");
+    }
+  }
+
   function initLocalVideoPosters(root = document) {
     if (!root?.querySelectorAll) return;
+    labelHotelGalleryVideos(root);
     observeGalleryMedia(root);
     root.querySelectorAll("video.local-video").forEach(wireLocalVideoPoster);
   }
@@ -5793,6 +5808,7 @@
         } else if (item.kind === "video" && item.key.endsWith(".webm")) {
           const button = document.createElement("button");
           button.type = "button";
+          figure.classList.add("hotel-video-tile");
           button.textContent = "Смотреть видео";
           button.addEventListener("click", () => {
             const video = document.createElement("video");
