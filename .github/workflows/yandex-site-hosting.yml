@@ -117,7 +117,9 @@ jobs:
 
       - name: deploy — залить сайт в бакет
         if: inputs.action == 'deploy'
-        run: python3 tools/deploy_site_to_yandex.py --bucket "$BUCKET"
+        run: |
+          python3 tools/prepare_hotel_video_previews.py
+          python3 tools/deploy_site_to_yandex.py --bucket "$BUCKET"
 
       - name: verify — проверить сайт по адресу бакета
         if: inputs.action == 'verify'
