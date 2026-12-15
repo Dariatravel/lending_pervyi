@@ -4077,6 +4077,11 @@ a.podborki-card--link:hover {
   color: var(--text);
 }
 
+.hotel-site-concept #prices .price-card__season-line.price-card__extra {
+  color: #626b67;
+  font-weight: 400;
+}
+
 .hotel-site-concept .price-card__seasons li.price-card__season-line strong,
 .hotel-site-concept .price-card__seasons li.price-card__season-line b,
 .hotel-site-concept .price-card__seasons li.price-card__season-line .price-card__amount,
