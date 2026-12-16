@@ -16,7 +16,7 @@
   },
   "groups": [
     {
-      "badge": "",
+      "badge": "Фото и видео",
       "title": ""
     },
     {
@@ -243,6 +243,12 @@
       "id": "f6914601-17f4-4e93-90fe-6774e4b6b0e3",
       "key": "media/photobank/808e3ce6-b4c4-4766-bdd3-f452b160fa86/video/3fb20fd6-c7a0-4b86-bdbb-068e23dbddb6.mov",
       "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "1f3f37d9-cffb-4184-bd7a-3ccdf2c732e3",
+      "key": "media/photobank/808e3ce6-b4c4-4766-bdd3-f452b160fa86/video/dad718e9-6f36-4afa-95cb-5ddf8fd81750.mov",
+      "kind": "video"
     }
   ],
   "prices": {
@@ -298,6 +304,7 @@
   "web_media": {
     "1041190e-6c98-4db4-8a70-f03641e8c988": "media/photobank/808e3ce6-b4c4-4766-bdd3-f452b160fa86/web-v1/9a7db8fc2dfa7a1994af56a0a3001a36d5b7ceaf441bc4b7fd51fc2d9114f7ec.webp",
     "1d2e34b9-7dc6-48f4-a214-adb654901a7f": "media/photobank/808e3ce6-b4c4-4766-bdd3-f452b160fa86/web-v1/9e1ed774c56bf0700c59f5ad15a7ac169095b10a172cbe405ddee97b72b660cc.webp",
+    "1f3f37d9-cffb-4184-bd7a-3ccdf2c732e3": "media/photobank/808e3ce6-b4c4-4766-bdd3-f452b160fa86/web-v1/bc8f75d69b7368ef79632d884700284eced8bb8ff71d4c3d0fc75b7e7c9a9e78.webm",
     "24730f7d-7068-44a0-92cb-d1a4720d02c2": "media/photobank/808e3ce6-b4c4-4766-bdd3-f452b160fa86/web-v1/3ac02c53339495c3d4676f3e48d3770acbad17b3301dab512f3741aa6ac05c6b.webp",
     "2495160b-dfa9-4044-909b-b0b5644e8b4a": "media/photobank/808e3ce6-b4c4-4766-bdd3-f452b160fa86/web-v1/dd973e28c49723875fb1ce944fa3e87caec1597113908134e610ef4ff7dd55ad.webp",
     "27186b6f-4600-4815-971e-06ab347fbb8a": "media/photobank/808e3ce6-b4c4-4766-bdd3-f452b160fa86/web-v1/04fa02694e93e7fb91de4ba6e1a92f7c88f96229d2be9f795e965f934110273d.webp",

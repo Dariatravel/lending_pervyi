@@ -46,15 +46,15 @@
   "media": [
     {
       "group": "",
-      "id": "1a24c295-5e58-4f1d-9df5-83dc2fb9b46e",
-      "key": "media/videos/hotels/regina-otel-vtoroy-korpus-4987/video-01.mp4",
-      "kind": "video"
-    },
-    {
-      "group": "",
       "id": "3eb69d71-a937-4487-a8d2-4c28dbd0176f",
       "key": "media/hotels/regina-otel-vtoroy-korpus-4987/photo-01.jpg",
       "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "1a24c295-5e58-4f1d-9df5-83dc2fb9b46e",
+      "key": "media/videos/hotels/regina-otel-vtoroy-korpus-4987/video-01.mp4",
+      "kind": "video"
     },
     {
       "group": "",
