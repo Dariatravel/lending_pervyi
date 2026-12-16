@@ -74,7 +74,9 @@ jobs:
 
       - name: Пересобрать страницы каталога
         if: steps.filters.outputs.changed == 'true'
-        run: python scripts/rebuild_from_catalog_snapshot.py
+        run: |
+          python scripts/rebuild_from_catalog_snapshot.py
+          python scripts/build_podborki_from_filters.py
 
       - name: Контрольные аудиты
         if: steps.filters.outputs.changed == 'true'

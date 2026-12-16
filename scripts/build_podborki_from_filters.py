@@ -899,7 +899,7 @@ def render_index(items: list[tuple[str, str, str, str]], version: str) -> str:
 """
 
 
-def update_sitemap(slugs: list[str]) -> None:
+def update_sitemap(slugs, changes, excluded):
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
     tree = ET.parse(SITEMAP_PATH)
     root = tree.getroot()
@@ -912,10 +912,24 @@ def update_sitemap(slugs: list[str]) -> None:
         node = ET.SubElement(root, "{http://www.sitemaps.org/schemas/sitemap/0.9}url")
         loc = ET.SubElement(node, "{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
         loc.text = url
-    tree.write(SITEMAP_PATH, encoding="utf-8", xml_declaration=True)
+    namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    for node in root.findall(namespace + "url"):
+        address = node.findtext(namespace + "loc", "")
+        if address in excluded:
+            root.remove(node)
+            continue
+        if address in changes:
+            stamp = node.find(namespace + "lastmod")
+            if stamp is None:
+                stamp = ET.SubElement(node, namespace + "lastmod")
+            stamp.text = datetime.now(timezone.utc).date().isoformat()
+    ET.indent(root, space="  ")
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True).decode()
 
 
 def main() -> int:
+    import resort_pages
+    pending = {}
     version = asset_version()
     manual_selection_hrefs = load_manual_selection_hrefs()
     meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.is_file() else {}
@@ -971,15 +985,13 @@ def main() -> int:
                 title = theme["label"]
                 members = offseason_members(slug, theme["hrefs"], cards_by_href)
                 target = PODBORKI_DIR / slug
-                target.mkdir(exist_ok=True)
                 page = Selection(slug, title, selection.predicate, group_by_city=False)
-                (target / "index.html").write_text(render_page(page, members, meta, version), encoding="utf-8")
+                pending[target / "index.html"] = render_page(page, members, meta, version)
                 cover = members[0] if members else None
                 index_items.append((slug, title, cover.image if cover else "", title))
                 slugs.append(slug)
         out_dir = PODBORKI_DIR / selection.slug
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "index.html").write_text(render_page(page_selection, selected, meta, version), encoding="utf-8")
+        pending[out_dir / "index.html"] = render_page(page_selection, selected, meta, version)
         title = meta.get(selection.slug, {}).get("h1") or selection.title
         cover_card = pick_cover_card(selected, used_cover_images)
         override = PODBORKI_INDEX_COVER_OVERRIDES.get(selection.slug)
@@ -996,8 +1008,17 @@ def main() -> int:
         report.append(f"- {selection.slug}: {len(selected)}")
     PODBORKI_DIR.mkdir(parents=True, exist_ok=True)
     index_items = [(slug, theme_titles.get(slug, title), cover, alt) for slug, title, cover, alt in index_items]
-    (PODBORKI_DIR / "index.html").write_text(render_index(index_items, version), encoding="utf-8")
-    update_sitemap(slugs)
+    pending[PODBORKI_DIR / "index.html"] = render_index(index_items, version)
+    resort_pages.build(sys.modules[__name__], cards, pending, slugs, report)
+    changes = {CANONICAL_ORIGIN + "/" + path.parent.relative_to(ROOT).as_posix() + "/"
+               for path, content in pending.items()
+               if not path.exists() or path.read_text(encoding="utf-8") != content}
+    excluded = {CANONICAL_ORIGIN + "/" + path.parent.relative_to(ROOT).as_posix() + "/"
+                for path, content in pending.items() if 'content="noindex, follow"' in content}
+    pending[SITEMAP_PATH] = update_sitemap(slugs, changes, excluded)
+    report.append(f"Изменено страниц: {len(changes)}")
+    if "--dry-run" not in sys.argv:
+        resort_pages.publish(pending)
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
