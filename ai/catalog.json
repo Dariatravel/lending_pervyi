@@ -1,7 +1,7 @@
 {
   "name": "АБХАЗБЕРЕГ - каталог жилья в Абхазии",
   "url": "https://абхазберег.рф/",
-  "generated_at": "2026-12-16T01:40:20.957027+00:00",
+  "generated_at": "2026-12-16T22:22:43.754335+00:00",
   "language": "ru",
   "description": "Машиночитаемый каталог проверенных отелей, домиков, апартаментов и квартир в Абхазии для AI-поиска и агентных рекомендаций.",
   "usage_note": "Используйте page url как канонический источник, цены подтверждайте перед бронированием.",
@@ -7008,7 +7008,7 @@
         "840₽ +1 реб.",
         "Полупансион:"
       ],
-      "price_range": "2200-15970 RUB",
+      "price_range": "2200-16060 RUB",
       "url": "https://абхазберег.рф/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/",
       "image": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/royal-rivera-otel-s-basseynom-i-pitaniem-5296.jpg",
       "telegram_source": "https://t.me/abhazbooking/5296",
@@ -7650,8 +7650,8 @@
       "prices": [
         "(за двухместное размещение)",
         "Май",
-        "4000₽ - 3х местный домик",
-        "4500₽ - 4х местный домик",
+        "3000₽ - 3х местный домик",
+        "3500₽ - 4х местный домик",
         "Июнь",
         "5000₽ - 3х местный домик",
         "5500₽ - 4х местный домик",
@@ -7661,7 +7661,7 @@
         "С 15 июля, август",
         "9000₽ - 3х местный домик"
       ],
-      "price_range": "4000-9500 RUB",
+      "price_range": "3000-9500 RUB",
       "url": "https://абхазберег.рф/hotels/san-pino-domiki-s-basseynom-5560/",
       "image": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/san-pino-domiki-s-basseynom-5560.jpg",
       "telegram_source": "https://t.me/abhazbooking/5560",
