@@ -62,6 +62,7 @@ from public_guest_layout import guest_conditions, media_group  # noqa: E402
 from supplemental_store import apply_to_page_html as supplemental_apply_to_page  # noqa: E402
 from virtual_tour_store import apply_tour_to_page  # noqa: E402
 from telegram_object_text import is_service_text  # noqa: E402
+from royal_prices_2027 import SLUG as ROYAL_SLUG, royal_prices  # noqa: E402
 
 ROOT_INDEX = ROOT / 'index.html'
 HOTELS_DIR = ROOT / 'hotels'
@@ -1146,11 +1147,6 @@ def select_guest_facts(sections, slug=''):
     return benefits[:3], (conditions + features)[:3]
 
 
-def render_booking_pause_notice(source_kind: str, slug: str) -> str:
-    if source_kind == "hotel" and slug == "royal-rivera-otel-s-basseynom-i-pitaniem-5296":
-        return '<p id="booking-pause"><strong>Новые бронирования на период с 1 июня по 1 ноября 2027 года временно не принимаем.</strong> По датам до 1 июня напишите менеджеру.</p>'
-    return ""
-
 
 def render_detail_page(source_kind: str, slug: str, telegram_url: str, date_text: str, parsed: dict[str, Any], media_items: list[dict[str, Any]], page_href: str) -> str:
     _ = date_text
@@ -1332,7 +1328,6 @@ def render_detail_page(source_kind: str, slug: str, telegram_url: str, date_text
             </article>
           </div>
 
-          {render_booking_pause_notice(source_kind, slug)}
           <div class="hotel-card__footer">
             <div class="hotel-card__actions">
               <a class="button button--booking" href="#contacts">Забронировать</a>
@@ -2109,6 +2104,9 @@ async def materialize_object(client: TelegramClient, supa: SupabaseClient | None
         page_href = f'/kvartira/{slug}/'
     ensure_dir(page_dir)
     page_path = page_dir / 'index.html'
+
+    if source_kind == 'hotel' and slug == ROYAL_SLUG:
+        parsed = {**parsed, 'prices': royal_prices(parsed.get('prices'))}
 
     summary = summary_text(parsed.get('location', ''), parsed.get('beach', ''), parsed.get('capacity', ''))
     excerpt = build_excerpt(parsed)
