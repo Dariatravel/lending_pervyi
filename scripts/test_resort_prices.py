@@ -1,10 +1,30 @@
 import unittest
+import json
+from pathlib import Path
+from unittest.mock import patch
 from datetime import date
 
 if __package__:
     from .resort_prices import price_for
 else:
     from resort_prices import price_for
+
+
+def test_public_layout_change():
+    slug = "mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074"
+    layout = json.loads((Path(__file__).resolve().parents[1]/"data"/"hotel-public-layout"/(slug+".json")).read_text())
+    layout["prices"]["groups"] = [
+        dict(title="ЦЕНЫ 2027:",note="(стоимость указана за номер: люкс до 5 человек, комфорт до 4 человек без доп мест)"),
+        dict(title="КОМФОРТ",mode="text",freeText="7000₽ - июнь (до 15 числа)\n10000₽ - с 15 июня / июль / август / сентябрь")]
+    layout["conditions"]["Минимум ночей"]=3
+    def amount(end, adults=4):
+        with patch.object(Path,"read_text",return_value=json.dumps(layout)):
+            return price_for(dict(slug=slug),"2027-06-14",end,adults,today=date(2026,12,16))["amount"]
+    assert amount("2027-06-16") is None
+    assert amount("2027-06-17")==27000
+    assert amount("2027-06-17",5) is None
+    layout["prices"]["groups"][1]["freeText"]="9000₽ - июнь"
+    assert amount("2027-06-18")==36000
 
 
 def quote(lines, start=None, end=None, **kw):

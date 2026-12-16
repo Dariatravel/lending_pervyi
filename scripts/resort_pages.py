@@ -41,6 +41,7 @@ TOPICS = {
                "Есть ли детская зона? Приём детей и наличие бассейна сами по себе её не гарантируют. Узнайте глубину, часы работы и ограничения по возрасту."),
 }
 PARENTS = {"sea":"pool", "family":"pool", "board":"pool", "direct":"shore"}
+PUBLIC = {"all", "sand"}
 GENERAL = {
     "basseyn-vse-varianty": ("pool", "Отели и жильё в Абхазии с бассейном"),
     "bereg-morya-oteli-na-beregu": ("shore", "Жильё в Абхазии на первой береговой линии"),
@@ -199,7 +200,8 @@ def render(generator, city, key, groups, routes, standalone, by_url, stamp):
     <h1>{esc(heading)}</h1>
     <p>Объектов: {len({item["parent"] for item in members})} · Вариантов: {len(members)} · Данные на {stamp}</p>
     </section>"""
-    links = [(TOPICS[k][2], url) for k,url in routes.items() if k != key]
+    links = [(TOPICS[k][2], url) for k,url in routes.items()
+             if k != key and (key not in PUBLIC or k in PUBLIC)]
     extras = []
     for topic, url in routes.items():
         if url.startswith(routes[key] + "#"):
@@ -280,15 +282,17 @@ def build(generator, cards, pending, slugs, report):
         for key,url in routes.items():
             count = len({item['parent'] for item in groups[key]})
             report.append(f"{city} {key}: {count} объектов, {len(groups[key])} вариантов {url}")
+            if key not in PUBLIC:
+                continue
             for item in groups[key]:
                 title = TOPICS[key][2] if key != "all" else f"Всё жильё {location}"
                 backlinks[item["href"]].append((title,url))
         for slug,(topic,_) in GENERAL.items():
-            if topic in routes:
+            if topic in routes and topic in PUBLIC:
                 destinations[slug].append((label,routes[topic]))
         if city == "ldzaa":
             backlinks["/answers/ldzaa-ili-pitsunda/"] = [(TOPICS[k][2]+" в Лдзаа", routes[k])
-                                                       for k in ("shore","pool","kids") if k in routes]
+                                                       for k in ("all","sand") if k in routes]
     for slug,(topic,title) in GENERAL.items():
         path = generator.PODBORKI_DIR / slug / "index.html"
         page = pending[path]
@@ -300,7 +304,7 @@ def build(generator, cards, pending, slugs, report):
         explanation = TOPICS[topic][4]
         if topic == "meal":
             explanation = "Завтрак, полупансион и полный пансион зависят от тарифа. В собственном кафе можно заказывать блюда отдельно."
-        body = f'<p>{explanation}</p>'+nav(destinations[slug])
+        body = f'<p>{explanation}</p>'+ (nav(destinations[slug]) if destinations[slug] else "")
         urls = re.findall(r'<a class="catalog-card podborki-catalog-card" href="([^"]+)">', page)
         if topic == "meal":
             for batch in regional.values():

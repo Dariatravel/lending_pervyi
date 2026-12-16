@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import json
 import sys
 from calendar import monthrange
 from datetime import date, datetime, timedelta, timezone
@@ -86,7 +87,64 @@ def _block(year, lines, slug, today):
     return [dict(r, min_nights=minimum, free_under=free.get(r["room"], 0)) for r in rates]
 
 
+def layout_rates(layout, today):
+    groups = layout["prices"]["groups"]
+    header = groups[0]
+    year = re.fullmatch(r"ЦЕНЫ (20\d\d):", header["title"].strip())
+    caps = re.fullmatch(r"\(стоимость указана за номер: люкс до (\d+) человек, комфорт до (\d+) человек без доп мест\)", header["note"].lower())
+    minimum = layout["conditions"]["Минимум ночей"]
+    if not year or not caps or type(minimum) != int or not 1 <= minimum <= 366:
+        return []
+    periods = {"апрель":(401,501), "май":(501,601), "июнь":(601,701),
+               "июнь (до 15 числа)":(601,615), "июнь с 15":(615,701),
+               "с 15 июня / июль / август / сентябрь":(615,1001),
+               "июль / август / сентябрь":(701,1001)}
+    def day(code):
+        return date(int(year[1]),code//100,code%100)
+    rates = []
+    for group in groups[1:]:
+        room = group["title"].strip()
+        kind = room.split()[0].lower()
+        capacity = int(caps[{"люкс":1,"комфорт":2}[kind]])
+        if group["mode"] == "text":
+            rows = []
+            for line in group["freeText"].splitlines():
+                match = PRICE.fullmatch(line.strip())
+                if not match:
+                    return []
+                rows.append(dict(amount=match[1],period=match[2]))
+        elif group["mode"] == "rows":
+            rows = group["rows"]
+        else:
+            return []
+        for row in rows:
+            if row.get("note") or row.get("extra"):
+                return []
+            if row["period"] == "апрель, май (кроме праздничных дней)":
+                continue
+            start,end = map(day, periods[row["period"]])
+            amount = int(row["amount"].replace(" ",""))
+            if amount <= 0:
+                return []
+            if end > today:
+                rates.append(dict(room=room,unit="номер",min_guests=1,max_guests=capacity,
+                                  free_under=0,min_nights=minimum,amount=amount,
+                                  start=max(today,start).isoformat(),end=end.isoformat()))
+    return rates
+
+
 def public_rates(listing, today):
+    if listing.get("is_active") is False:
+        return []
+    slug = listing.get("slug","")
+    layout = Path(__file__).resolve().parents[1]/"data"/"hotel-public-layout"/(slug+".json")
+    if slug == "mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074":
+        if not layout.is_file():
+            return []
+        try:
+            return layout_rates(json.loads(layout.read_text()), today)
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+            return []
     details = listing.get("details") or {}
     context = str([details.get("lead"), details.get("sections")]).lower()
     if listing.get("is_active") is False or re.search(

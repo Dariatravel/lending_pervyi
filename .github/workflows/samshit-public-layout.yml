@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: |
-          pip install --quiet beautifulsoup4 boto3 pillow
+          pip install --quiet beautifulsoup4 boto3 pillow requests
           sudo apt-get -yq install ffmpeg
       - name: Обновить публичное оформление из рабочей CRM
         env:
@@ -43,6 +43,8 @@ jobs:
             fi
           done
           if ! git diff --cached --quiet; then
+            python scripts/build_podborki_from_filters.py
+            git add -- podborki sitemap.xml hotels kvartira answers/ldzaa-ili-pitsunda
             git config user.name "abhazbereg-autosync"
             git config user.email "209351708+Dariatravel@users.noreply.github.com"
             git commit -m "Обновить публичное оформление отелей из CRM"
