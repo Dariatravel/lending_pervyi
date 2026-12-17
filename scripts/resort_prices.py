@@ -137,6 +137,14 @@ def public_rates(listing, today):
     if listing.get("is_active") is False:
         return []
     slug = listing.get("slug","")
+    lines = listing.get("_published")
+    if lines is not None:
+        if not lines:
+            return []
+        from resort_public import structured
+        if slug.startswith(("regina-otel-vtoroy-korpus-", "regina-pervyy-korpus-",
+                            "heppi-lend-domiki-", "sizon-gostevoy-", "klassika-kvartira-", "sanset-kvartira-")):
+            return structured(lines, listing["_minimum"], today, slug)
     layout = Path(__file__).resolve().parents[1]/"data"/"hotel-public-layout"/(slug+".json")
     if slug == "mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074":
         if not layout.is_file():
@@ -152,7 +160,7 @@ def public_rates(listing, today):
         return []
     blocks = {}
     year = None
-    for row in details.get("prices") or []:
+    for row in (lines if lines is not None else details.get("prices") or []):
         raw = row.get("text") if isinstance(row, dict) else row
         if not isinstance(raw, str):
             return []

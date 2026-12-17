@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 from resort_facts import facts
 from resort_prices import price_for
+from resort_public import published
 from resort_ui import controls, assets
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,6 +140,8 @@ def schema(crumbs, members):
 
 
 def offer(generator, card, info, index):
+    info = info.copy()
+    tariff_lines = info.pop("_lines", [])
     image = generator.responsive_srcset(card.image)
     source = f' srcset="{esc(image)}" sizes="(max-width:560px) 96vw, 360px"' if image else ""
     loading = 'fetchpriority="high"' if index == 0 else 'loading="lazy"'
@@ -147,11 +150,13 @@ def offer(generator, card, info, index):
               "children":"Дети", "pool":"Бассейн", "food":"Питание"}
     lines = "".join(f'<div>{label} · {esc(str(info.get(field) or "уточняется"))}</div>' for field,label in labels.items())
     data = esc(json.dumps(info, ensure_ascii=False, separators=(",",":")), quote=False).replace("'", "&#39;")
+    tariff = "".join(f'<div>{esc(line)}</div>' for line in tariff_lines)
     return f"""<article class="resort-card" data-info='{data}'>
     <a class="resort-photo" href="{card.href}">{photo}<h3>{esc(card.title)}</h3></a>
     <div>{esc(info['type'])} · {esc(info['district'])}</div>
     <div class="resort-facts">{lines}</div>
     <p class="resort-price">{esc(info['priceText'])}</p>
+    <details class="resort-tariff"><summary>Цены и условия из карточки</summary>{tariff or 'Прайс пока не опубликован.'}</details>
     <div>Наличие уточняется</div>
     <div class="resort-actions"><a class="resort-open" href="{card.href}">Посмотреть номера</a>
     <a class="resort-contact" href="{card.href}#contacts">Уточнить наличие</a>
@@ -165,6 +170,8 @@ body:has(#resort-ui[hidden]) .resort-compare{display:none!important}
 .resort-card{display:flex;flex-direction:column;gap:8px;min-width:0;background:#fff;border-radius:22px;
  padding:14px;box-shadow:0 6px 22px #26473912;line-height:1.45;color:#294a44;font-size:15px}
 .resort-card a{color:#145c50}
+.resort-tariff summary{cursor:pointer;color:#145c50;padding:6px 0}
+.resort-tariff div{overflow-wrap:anywhere;padding:3px 0}
 .resort-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
 .resort-card h3{margin:8px 0 0;font-size:19px;line-height:1.25}
 .resort-card .resort-price{font-weight:700;margin:auto 0 0;padding-top:8px}
@@ -250,7 +257,10 @@ def build(generator, cards, pending, slugs, report):
             continue
         city = data["city"]
         row = rows[generator.href_slug(card.href)]
-        price = price_for(row)
+        lines, minimum = published(ROOT / card.href.strip("/") / "index.html")
+        price = price_for(dict(row,_published=lines,_minimum=minimum))
+        if lines and not price["rates"]:
+            price["text"] = "Смотрите прайс ниже" if any("₽" in s for s in lines) else lines[-1]
         lat,lon = coords.get(card.href,(None,None))
         public = {field:data.get(field) for field in ("id","type","beach","distance","minutes","food","pool",
                                                      "children","capacity","route")}
@@ -258,6 +268,7 @@ def build(generator, cards, pending, slugs, report):
                       priceText=price["text"], price=price["amount"], tariffs=price["rates"],
                       lat=lat, lon=lon, tags=sorted(data["tags"]))
         public["parent"] = data["id"]
+        public["_lines"] = lines
         public["id"] = data["variant_id"]
         regional[city][public["id"]] = public
     backlinks = defaultdict(list)
@@ -269,7 +280,9 @@ def build(generator, cards, pending, slugs, report):
         groups, routes, standalone = plan(city,items)
         for key,slug in standalone.items():
             path = generator.PODBORKI_DIR / slug / "index.html"
-            if key not in ("all","sand") and (slug in slugs or (ROOT / slug).exists()):
+            alias = ROOT / slug / "index.html"
+            auto = alias.is_file() and f'location.replace("/podborki/{slug}/"+location.search+location.hash)' in alias.read_text()
+            if key not in ("all","sand") and (slug in slugs or ((ROOT / slug).exists() and not auto)):
                 raise ValueError(f"Конфликт адреса {slug}")
             content = render(generator, city, key, groups, routes, standalone, by_url, stamp)
             if path.exists():

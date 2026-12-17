@@ -93,7 +93,7 @@ function quote(d,trip){
   const {start,end,adults,ages}=trip;
   if(trip.error) return unknown;
   if(!start && adults===2 && !ages.length && !d.tariffs?.length)
-    return d.price>0 && d.priceText ? {amount:d.price,text:d.priceText}:unknown;
+    return d.priceText ? {amount:d.price,text:d.priceText}:unknown;
   const rooms=new Map(), first=Date.parse(start||today());
   const count=start?(Date.parse(end)-first)/DAY:0;
   for(const r of d.tariffs||[]){

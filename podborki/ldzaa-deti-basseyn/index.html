@@ -22,6 +22,8 @@ body:has(#resort-ui[hidden]) .resort-compare{display:none!important}
 .resort-card{display:flex;flex-direction:column;gap:8px;min-width:0;background:#fff;border-radius:22px;
  padding:14px;box-shadow:0 6px 22px #26473912;line-height:1.45;color:#294a44;font-size:15px}
 .resort-card a{color:#145c50}
+.resort-tariff summary{cursor:pointer;color:#145c50;padding:6px 0}
+.resort-tariff div{overflow-wrap:anywhere;padding:3px 0}
 .resort-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
 .resort-card h3{margin:8px 0 0;font-size:19px;line-height:1.25}
 .resort-card .resort-price{font-weight:700;margin:auto 0 0;padding-top:8px}
@@ -99,11 +101,12 @@ body:has(#resort-ui[hidden]) .resort-compare{display:none!important}
   </dialog>
 </section>
 
-    <div id="resort-grid"><article class="resort-card" data-info='{"id":"1137","type":"Вилла с номерами и домиками","beach":"Галька, сосновый берег","distance":"8 минут до знаменитого соснового пляжа","minutes":8,"food":"Уточняется","pool":"С подогревом и детской зоной","children":"Дети до 5 лет без доп места – бесплатно","capacity":"С допместами до 5 в домике, до 6 в номере","route":"Уточняется","href":"/hotels/lavanda-villa-s-basseynom-4590/","title":"\"ЛАВАНДА\" вилла с бассейном","district":"Лдзаа","priceText":"Стоимость уточняется","price":null,"tariffs":[],"lat":43.1740007431329,"lon":40.373026673610354,"tags":["cottages","five_six","four","heated","kids","pine","pool"],"parent":"1137"}'>
+    <div id="resort-grid"><article class="resort-card" data-info='{"id":"1137","type":"Вилла с номерами и домиками","beach":"Галька, сосновый берег","distance":"8 минут до знаменитого соснового пляжа","minutes":8,"food":"Уточняется","pool":"С подогревом и детской зоной","children":"Дети до 5 лет без доп места – бесплатно","capacity":"С допместами до 5 в домике, до 6 в номере","route":"Уточняется","href":"/hotels/lavanda-villa-s-basseynom-4590/","title":"\"ЛАВАНДА\" вилла с бассейном","district":"Лдзаа","priceText":"Смотрите прайс ниже","price":null,"tariffs":[],"lat":43.1740007431329,"lon":40.373026673610354,"tags":["cottages","five_six","four","heated","kids","pine","pool"],"parent":"1137"}'>
     <a class="resort-photo" href="/hotels/lavanda-villa-s-basseynom-4590/"><img src="https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/lavanda-villa-s-basseynom-4590.jpg" srcset="https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/lavanda-villa-s-basseynom-4590-480.webp 480w" sizes="(max-width:560px) 96vw, 360px" width="480" height="320" fetchpriority="high" alt="&quot;ЛАВАНДА&quot; вилла с бассейном"><h3>&quot;ЛАВАНДА&quot; вилла с бассейном</h3></a>
     <div>Вилла с номерами и домиками · Лдзаа</div>
     <div class="resort-facts"><div>Пляж · Галька, сосновый берег</div><div>До моря · 8 минут до знаменитого соснового пляжа</div><div>Путь · Уточняется</div><div>Размещение · С допместами до 5 в домике, до 6 в номере</div><div>Дети · Дети до 5 лет без доп места – бесплатно</div><div>Бассейн · С подогревом и детской зоной</div><div>Питание · Уточняется</div></div>
-    <p class="resort-price">Стоимость уточняется</p>
+    <p class="resort-price">Смотрите прайс ниже</p>
+    <details class="resort-tariff"><summary>Цены и условия из карточки</summary><div>(указаны при трехместном размещении):</div><div>1500₽/сутки - май</div><div>3500₽/сутки - с 1 по 10 июня</div><div>5500₽/сутки - с 10 по 30 июня</div><div>7900₽/сутки - июль, август</div><div>6500₽/сутки - с 1 по 20 сентября</div><div>4500₽/сутки - с 20 до 30 сентября</div><div>2000₽- октябрь (вилла работает только до 10 октября)</div><div>Каждое дополнительное место - 1000₽/сутки</div><div>Дети до 5 лет без доп места - бесплатно.</div></details>
     <div>Наличие уточняется</div>
     <div class="resort-actions"><a class="resort-open" href="/hotels/lavanda-villa-s-basseynom-4590/">Посмотреть номера</a>
     <a class="resort-contact" href="/hotels/lavanda-villa-s-basseynom-4590/#contacts">Уточнить наличие</a>
@@ -112,14 +115,16 @@ body:has(#resort-ui[hidden]) .resort-compare{display:none!important}
     <div>Отель · Лдзаа</div>
     <div class="resort-facts"><div>Пляж · Галька, сосновый берег</div><div>До моря · 10 минут до соснового пляжа</div><div>Путь · Уточняется</div><div>Размещение · размещение до 4 человек</div><div>Дети · Дети до 4 лет без предоставления места бесплатно</div><div>Бассейн · Детский</div><div>Питание · Уточняется</div></div>
     <p class="resort-price">от 3 000 ₽ за номер в сутки, гостей – 2, июнь 2027</p>
+    <details class="resort-tariff"><summary>Цены и условия из карточки</summary><div>(БРОНИРОВАНИЕ 2027)</div><div>Двухместный номер</div><div>3000₽ - июнь до 15</div><div>4000₽ - июнь с 16, июль до 15</div><div>5000₽ - июль с 16</div><div>5000₽ - август</div><div>5000₽ - сентябрь до 10</div><div>4000₽ - сентябрь с 11</div><div>Четырёхместный номер,</div><div>Домик (за трехместное размещение)</div><div>4000₽ - июнь до 15</div><div>5000₽ - июнь с 16, июль до 15</div><div>6000₽ - июль с 16</div><div>6000₽ - август</div><div>6000₽ - сентябрь до 10</div><div>4500₽ - сентябрь с 11</div><div>Дети до 4 лет без предоставления места бесплатно.</div></details>
     <div>Наличие уточняется</div>
     <div class="resort-actions"><a class="resort-open" href="/hotels/sozvezdie-mini-otel-3933/">Посмотреть номера</a>
     <a class="resort-contact" href="/hotels/sozvezdie-mini-otel-3933/#contacts">Уточнить наличие</a>
-    <button class="resort-compare" type="button">Сравнить</button></div></article><article class="resort-card" data-info='{"id":"983","type":"Домики и номера","beach":"Песок и галька","distance":"4 минуты до пляжа, мелкая галька/песок","minutes":4,"food":"Завтраки по тарифу, с ноября по май без них","pool":"Детский каркасный","children":"Дети до 5 лет бесплатно с завтраками без предоставления отдельного места","capacity":"размещение до 5 человек","route":"Уточняется","href":"/hotels/soluna-domiki-i-nomera-s-zavtrakami-4041/","title":"\"СОЛУНА\" домики и номера с завтраками","district":"Лдзаа","priceText":"Стоимость уточняется","price":null,"tariffs":[],"lat":43.176155,"lon":40.382642,"tags":["breakfast","child_pool","cottages","kids","meal","pool","walk5"],"parent":"983"}'>
+    <button class="resort-compare" type="button">Сравнить</button></div></article><article class="resort-card" data-info='{"id":"983","type":"Домики и номера","beach":"Песок и галька","distance":"4 минуты до пляжа, мелкая галька/песок","minutes":4,"food":"Завтраки по тарифу, с ноября по май без них","pool":"Детский каркасный","children":"Дети до 5 лет бесплатно с завтраками без предоставления отдельного места","capacity":"размещение до 5 человек","route":"Уточняется","href":"/hotels/soluna-domiki-i-nomera-s-zavtrakami-4041/","title":"\"СОЛУНА\" домики и номера с завтраками","district":"Лдзаа","priceText":"Смотрите прайс ниже","price":null,"tariffs":[],"lat":43.176155,"lon":40.382642,"tags":["breakfast","child_pool","cottages","kids","meal","pool","walk5"],"parent":"983"}'>
     <a class="resort-photo" href="/hotels/soluna-domiki-i-nomera-s-zavtrakami-4041/"><img src="https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/soluna-domiki-i-nomera-s-zavtrakami-4041.jpg" srcset="https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/soluna-domiki-i-nomera-s-zavtrakami-4041-480.webp 480w" sizes="(max-width:560px) 96vw, 360px" width="480" height="320" loading="lazy" alt="&quot;СОЛУНА&quot; домики и номера с завтраками"><h3>&quot;СОЛУНА&quot; домики и номера с завтраками</h3></a>
     <div>Домики и номера · Лдзаа</div>
     <div class="resort-facts"><div>Пляж · Песок и галька</div><div>До моря · 4 минуты до пляжа, мелкая галька/песок</div><div>Путь · Уточняется</div><div>Размещение · размещение до 5 человек</div><div>Дети · Дети до 5 лет бесплатно с завтраками без предоставления отдельного места</div><div>Бассейн · Детский каркасный</div><div>Питание · Завтраки по тарифу, с ноября по май без них</div></div>
-    <p class="resort-price">Стоимость уточняется</p>
+    <p class="resort-price">Смотрите прайс ниже</p>
+    <details class="resort-tariff"><summary>Цены и условия из карточки</summary><div>(за трехместное размещение с завтраками)</div><div>3000₽ - май</div><div>3500₽ - с 1 по 15 июня</div><div>4500₽ - с 16 по 30 июня</div><div>5600₽ - июль</div><div>6600₽ - август</div><div>5600₽ - с 1 по 15 сентября</div><div>3000₽ - с 16 сентября, октябрь</div><div>2000₽ - с ноября по май (без завтраков)</div><div>Доп место - 700₽/сутки с завтраком</div><div>Дети до 5 лет бесплатно с завтраками без предоставления отдельного места</div></details>
     <div>Наличие уточняется</div>
     <div class="resort-actions"><a class="resort-open" href="/hotels/soluna-domiki-i-nomera-s-zavtrakami-4041/">Посмотреть номера</a>
     <a class="resort-contact" href="/hotels/soluna-domiki-i-nomera-s-zavtrakami-4041/#contacts">Уточнить наличие</a>
@@ -180,7 +185,7 @@ function quote(d,trip){
   const {start,end,adults,ages}=trip;
   if(trip.error) return unknown;
   if(!start && adults===2 && !ages.length && !d.tariffs?.length)
-    return d.price>0 && d.priceText ? {amount:d.price,text:d.priceText}:unknown;
+    return d.priceText ? {amount:d.price,text:d.priceText}:unknown;
   const rooms=new Map(), first=Date.parse(start||today());
   const count=start?(Date.parse(end)-first)/DAY:0;
   for(const r of d.tariffs||[]){
