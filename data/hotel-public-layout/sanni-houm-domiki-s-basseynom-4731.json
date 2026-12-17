@@ -219,8 +219,8 @@
     "description": "",
     "groups": [
       {
-        "freeText": "4000₽ - июнь\n6500₽ - июль\n7000₽ - август\n4000₽ - сентябрь\n3500₽ - октябрь",
-        "mode": "rows",
+        "freeText": "4000₽ - июнь\n7500₽ - июль\n8000₽ - август\n4000₽ - сентябрь\n2500₽ - октябрь, ноябрь\n500₽ - доп. место",
+        "mode": "text",
         "note": "(за четырехместное размещение)",
         "rows": [
           {
@@ -263,7 +263,7 @@
         "title": "Однокомнатный домик"
       },
       {
-        "freeText": "6000₽ - июнь\n8500₽ - июль\n9000₽ - август\n7500₽ - сентябрь\n5500₽ - октябрь",
+        "freeText": "6000₽ - июнь\n9500₽ - июль\n10000₽ - август\n7500₽ - сентябрь\n5000₽ - октябрь, ноябрь",
         "mode": "text",
         "note": "(за шестиместное размещение)",
         "rows": [
@@ -305,6 +305,7 @@
   "slug": "sanni-houm-domiki-s-basseynom-4731",
   "web_media": {
     "029a4bb3-6832-45de-a3ea-086dfd4e1304": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/86648efd4babcb4722d8133bdaed7d37a3fca8096a3254ac63e6714ffe69d928.webp",
+    "144a8835-8c23-407f-8855-0a3bcf4d2f53": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/e342216ed12c4b747601dbd9345b506b5d1fc8ff04503100cbd4393a1ca408cb.webp",
     "33663aa2-8834-45ec-8c09-d4d7d35a12d8": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/da7c5455e045760cb47fc91f7e6b9f54457e2d2deefdf37d270b949a1489344e.webp",
     "3a0860e9-777b-44dc-b0f2-8ae4a421a6c5": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/3dab1ab399787554ad57e85ec7d767695a21433a84a62d27b451488160894c7f.webp",
     "3e28c7ff-1761-4652-8aa7-a7edd6c06505": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/95b3fa4815ff0cf4970e76f0def4018fea6cb4836a7d06c70911a561c07a8386.webp",
@@ -315,9 +316,11 @@
     "610750c8-5b96-42dc-a9aa-9e2e708cd08d": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/f4bc9dd8da80d93b1b7ec00cc3fc5f85671b0d625e6e022bfa7722f0102a20b8.webp",
     "64590ba2-0c11-4f15-a721-9aeeb7fc783c": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/6f2e7cede293d09637a4e92f0bd1ad1e424b0e48bb8aa9cbf02a569c0d944b74.webp",
     "74c6da33-d90e-45bc-bc5f-bffc15a33896": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/a455f4b75f7f1e4cab4a8bce757e48b49851e6b7de0098906a682da2784af5a7.webp",
+    "772c2375-f906-4f60-aa26-2e84210408c5": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/e5fbed0fdf76bbc8570331280198437cdbbb11a7bc6c34039a32948fdb3a1d4a.webp",
     "8388fca4-ac42-4f79-a275-c248ea1b1393": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/d5c85631c9ce0db87d27d736dd97789249eb9bc86ac76de0ce26da6375de63b1.webp",
     "84a7e729-d279-4669-a181-89efb3784031": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/c02aec14e7436f941dcdeb74ed676038cb11b359cc40dba8066e79738a2805aa.webp",
     "87d31426-9a1d-4e28-a138-5eaa6c0e2d85": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/8bb909a97fc3daf498c75ad0182f007ef45121277c06e8f9dc5ce7fc8bb644ab.webp",
+    "91f3d306-f3db-451b-8f07-db57332064cc": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/96a1ad9c9369713faf4f580ca5391d13a25704a34da293e5aa7056b26e977a4c.webp",
     "a4d0ecba-dc63-433c-916e-c6a7d47b6f72": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/6bd4a5947d127ee6f412dfe698f17ae65e6cd0a505ab293e0da696841a3e9033.webp",
     "aea6372c-4ac8-49f7-b297-6e5be4d47736": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/bc6bc928ff937a2d28934299bc303aaff784097902b1c489569930ca56a7c602.webp",
     "afc8ec08-7cac-4a4b-af69-e2f4567022f2": "media/photobank/565686d4-baa4-439a-807d-42667a97e0be/web-v1/c4276c4561c83e2d5ff1a7fb734ec558c6bf95a5767355f12340eb1590e7cd21.webp",
