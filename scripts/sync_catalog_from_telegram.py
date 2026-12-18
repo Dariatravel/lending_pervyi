@@ -62,7 +62,6 @@ from public_guest_layout import guest_conditions, media_group  # noqa: E402
 from supplemental_store import apply_to_page_html as supplemental_apply_to_page  # noqa: E402
 from virtual_tour_store import apply_tour_to_page  # noqa: E402
 from telegram_object_text import is_service_text  # noqa: E402
-from royal_prices_2027 import SLUG as ROYAL_SLUG, royal_prices  # noqa: E402
 
 ROOT_INDEX = ROOT / 'index.html'
 HOTELS_DIR = ROOT / 'hotels'
@@ -2104,9 +2103,6 @@ async def materialize_object(client: TelegramClient, supa: SupabaseClient | None
         page_href = f'/kvartira/{slug}/'
     ensure_dir(page_dir)
     page_path = page_dir / 'index.html'
-
-    if source_kind == 'hotel' and slug == ROYAL_SLUG:
-        parsed = {**parsed, 'prices': royal_prices(parsed.get('prices'))}
 
     summary = summary_text(parsed.get('location', ''), parsed.get('beach', ''), parsed.get('capacity', ''))
     excerpt = build_excerpt(parsed)
