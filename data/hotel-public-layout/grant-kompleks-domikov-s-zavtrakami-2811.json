@@ -52,12 +52,6 @@
     },
     {
       "group": "",
-      "id": "6ef984c1-7339-45b5-84b3-30276558e16c",
-      "key": "media/hotels/grant-kompleks-domikov-s-zavtrakami-2811/photo-01.jpg",
-      "kind": "photo"
-    },
-    {
-      "group": "",
       "id": "a47c84d4-2cee-430a-8f2a-8809647daab0",
       "key": "media/photobank/a9be6b0f-59d0-4915-be34-f793f96f56b6/video/9113c109-30af-41bb-ba53-2b11195a7aee.mp4",
       "kind": "video"
@@ -306,7 +300,9 @@
   },
   "slug": "grant-kompleks-domikov-s-zavtrakami-2811",
   "web_media": {
+    "14d358d0-9d9c-4dd8-aab5-05d1281b3cb7": "media/photobank/a9be6b0f-59d0-4915-be34-f793f96f56b6/web-v1/ef7ca6f5c334688490e03068ffd8990823881d25b54161fd88837f667c27d348.webp",
     "2dc77822-57b9-4be0-b6c6-ed4f0851bf4e": "media/photobank/a9be6b0f-59d0-4915-be34-f793f96f56b6/web-v1/12770c4a963635436405e2cddc186248c4920836573d4f5166dbba1b3beee359.webm",
+    "44ffb6e2-ae18-4c27-b12c-3246b7c5c6ce": "media/photobank/a9be6b0f-59d0-4915-be34-f793f96f56b6/web-v1/b971608502be950409eb2473b7806dae8c32da585feb502490a8252db538a850.webp",
     "888fcca1-f79a-4d6c-b7f9-4d317903ac9f": "media/photobank/a9be6b0f-59d0-4915-be34-f793f96f56b6/web-v1/93e754b773bbf71b8c59cdd7cf741933ef7912e19d88db25e466eb1d2b1f49da.webp",
     "a47c84d4-2cee-430a-8f2a-8809647daab0": "media/photobank/a9be6b0f-59d0-4915-be34-f793f96f56b6/web-v1/bdb90edf2060f6651772a3b388e399c9853ca1c7162476b991bb75728553bd89.webm",
     "cbccc335-5182-483b-bd00-91df3b3b5c05": "media/photobank/a9be6b0f-59d0-4915-be34-f793f96f56b6/web-v1/e794d59380b70d77e79d1e5d1b6396ec296f3f63a9a82ce67124bd3660341d42.webp"
