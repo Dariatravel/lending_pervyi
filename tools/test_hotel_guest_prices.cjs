@@ -82,3 +82,37 @@ test('чужая валюта, неизвестный тариф, состав �
   }
 });
 console.log(`Проверено сценариев: ${tests}`);
+
+(async function checkAinlan(){
+  const original=global.fetch;
+  const dates=[];
+  const meta={...hotel, code:'65784',room_types:rooms.slice(0,6)};
+  let mode='three';
+  global.fetch=async url=>{
+    if(url.includes('hotel_info'))return {ok:true,json:async()=>({hotels:[meta]})};
+    const range=new URL(url).searchParams.get('criterions[0].dates');
+    dates.push(range);
+    if(mode==='error') throw Error('offline');
+    const data=tlData();
+    if(mode==='three' && range.endsWith('21'))data.room_stays=[];
+    if(mode==='three' && range.endsWith('23'))data.room_stays[0].stay_dates.end_date='2027-07-23';
+    if(mode==='empty')data.room_stays=[];
+    return {ok:true,json:async()=>data};
+  };
+  try {
+    const result=await api.getPrices('ainlan',q);
+    assert.deepEqual(dates,['2027-07-20;2027-07-21','2027-07-20;2027-07-23']);
+    assert.equal(result.categories[0].tariffs[0].price,4020);
+    assert.equal(result.categories[0].tariffs[0].total,12060);
+    mode='one';dates.length=0;
+    assert.equal((await api.getPrices('ainlan',q)).categories[0].tariffs[0].price,12060);
+    assert.equal(dates.length,1);
+    mode='empty';dates.length=0;
+    assert.ok((await api.getPrices('ainlan',q)).categories.every(c=>!c.tariffs.length));
+    assert.equal(dates.length,2);
+    mode='error';dates.length=0;
+    await assert.rejects(api.getPrices('ainlan',q),/offline/);
+    assert.equal(dates.length,1);
+    console.log('OK Аинлан: одна ночь, три ночи, пустой ответ, сбой сети');
+  } finally {global.fetch=original;}
+})().catch(e=>{console.error(e);process.exitCode=1;});

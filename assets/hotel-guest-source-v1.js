@@ -17,7 +17,7 @@
     }
     return q;
   }
-  const endNight = night => new Date(Date.parse(night+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+  const endNight = (night, nights=1) => new Date(Date.parse(night+'T00:00:00Z')+86400000*nights).toISOString().slice(0,10);
   function amount(value) {
     if (!Number.isFinite(value) || value <= 0 || value >= 10000000) throw Error('Отель не вернул точную стоимость.');
     return value;
@@ -73,13 +73,13 @@
     }
     return result;
   }
-  function shambalaParams(q, code = travelLineCodes.shambala) {
+  function shambalaParams(q, code = travelLineCodes.shambala, nights=1) {
     validateQuery(q);
-    return {'criterions[0].hotels[0].code':code,'criterions[0].dates':q.night+';'+endNight(q.night),
+    return {'criterions[0].hotels[0].code':code,'criterions[0].dates':q.night+';'+endNight(q.night,nights),
       'criterions[0].adults':String(q.adults),'criterions[0].children':q.ages.join(';'),
       include_rates:'true',include_all_placements:'false',include_promo_restricted:'false',language:'ru-ru'};
   }
-  function normalizeShambala(hotel, data, q, code = travelLineCodes.shambala) {
+  function normalizeShambala(hotel, data, q, code = travelLineCodes.shambala, nights=1) {
     validateQuery(q);
     if (hotel.code !== code || !Array.isArray(data.room_stays)) throw Error('Неизвестный ответ системы бронирования.');
     const result = categories(hotel.room_types,'code', {64223:9, 65784:6, 52616:4}[code]);
@@ -94,7 +94,7 @@
       const adults = guests.filter(g => g.age == null).reduce((n,g) => n+g.count,0);
       const ages = guests.filter(g => g.age != null).flatMap(g => Array(g.count).fill(g.age));
       if (adults !== q.adults || !equalAges(ages,q.ages) ||
-          stay.stay_dates?.start_date.slice(0,10) !== q.night || stay.stay_dates?.end_date.slice(0,10) !== endNight(q.night)) continue;
+          stay.stay_dates?.start_date.slice(0,10) !== q.night || stay.stay_dates?.end_date.slice(0,10) !== endNight(q.night,nights)) continue;
       if (stay.total?.currency !== 'RUB') throw Error('Валюта отеля требует проверки.');
       const price = amount(stay.total.price_after_tax);
       const meals = (stay.services || []).map(s => included.get(s.rph)).filter(Boolean);
@@ -152,8 +152,23 @@
     } else {
       const hotelInfo = meta.hotels?.find(h => h.code === travelLineCodes[hotel]);
       if (!hotelInfo) throw Error('Не найден справочник отеля.');
-      const data = await json(TL+'hotel_availability?'+new URLSearchParams(shambalaParams(q, travelLineCodes[hotel])),signal);
-      result = normalizeShambala(hotelInfo,data,q,travelLineCodes[hotel]);
+      const code = travelLineCodes[hotel];
+      async function offers(nights) {
+        const params = new URLSearchParams(shambalaParams(q, code, nights));
+        const data = await json(TL+'hotel_availability?'+params,signal);
+        return normalizeShambala(hotelInfo,data,q,code,nights);
+      }
+      result = await offers(1);
+      if (hotel === 'ainlan' && !result.some(c => c.available > 0 && c.tariffs.length)) {
+        result = await offers(3);
+        for (const category of result) {
+          for (const tariff of category.tariffs) {
+            tariff.total = tariff.price;
+            tariff.price = Math.round(tariff.total * 100 / 3) / 100;
+          }
+        }
+        return {categories:result, checked_at:new Date().toISOString(), nights:3};
+      }
     }
     return {categories:result,checked_at:new Date().toISOString()};
   }

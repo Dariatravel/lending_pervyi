@@ -69,6 +69,18 @@ function harness(hotel = 'shambala', date = '2026-11-24') {
 
 (async()=>{
   let passed=0;
+  await test('Аинлан показывает среднюю цену и сумму за три ночи только для длинного расчёта',async()=>{
+    const h=harness('ainlan');
+    const data=h.data(5500);
+    data.nights=3;
+    data.categories.forEach(c=>{c.tariffs[0].total=16500;});
+    h.requests[0].resolve(data);await flush();
+    assert.match(h.status.textContent,/от трёх ночей/);
+    assert.equal(h.price().replace(/\s/g,''),'5500₽');assert.match(h.output.textContent.replace(/\s/g,''),/16500₽/);
+    h.submit();h.requests[1].resolve(h.data(6100));await flush();
+    assert.equal(h.status.hidden,true);
+    assert.equal(h.price().replace(/\s/g,''),'6100₽');
+  });
   async function test(name,callback){await callback();passed++;console.log('OK '+name);}
 
   await test('Гега показывает «Без завтрака» только с 1 по 25 декабря',async()=>{
