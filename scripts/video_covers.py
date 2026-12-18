@@ -1,5 +1,6 @@
 """Generate only missing previews for published videos. Never replace a CRM choice."""
 import hashlib
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -26,6 +27,19 @@ def sources(html):
         if not re.fullmatch("[a-f0-9-]{36}", name):
             name = hashlib.sha256(path.encode()).hexdigest()
         yield "media/video-covers/v1/" + name + ".jpg", path
+
+
+def catalog_sources(client):
+    prefix = "media/crm-catalog/v1/hotels/"
+    for page in client.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix=prefix):
+        for item in page.get("Contents", []):
+            if not item["Key"].endswith(".json"):
+                continue
+            body = client.get_object(Bucket=BUCKET, Key=item["Key"])["Body"]
+            for row in json.loads(body.read()):
+                if (row.get("kind") == "video" and re.fullmatch("[a-f0-9-]{36}", row.get("id", ""))
+                        and re.fullmatch(r"media/photobank/[a-f0-9-]{36}/web-v1/[a-f0-9]{64}\.webm", row.get("key", ""))):
+                    yield "media/video-covers/v1/" + row["id"] + ".jpg", row["key"]
 
 
 def ensure(client, target, key):
@@ -58,8 +72,10 @@ if __name__ == "__main__":
         html = page.read_text()
         if "<video" in html:
             jobs.update(sources(html))
-    print("Video covers:", len(jobs))
     client = _s3_client()
+    for target, key in catalog_sources(client):
+        jobs.setdefault(target, key)
+    print("Video covers:", len(jobs))
     failed = []
     for target, key in jobs.items():
         try:
