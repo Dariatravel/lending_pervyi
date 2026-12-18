@@ -53,8 +53,17 @@ PROJECTS = {
                   "https://abhazbereg.online/api/public/parus-layout"),
     "lazurit": ("lazurit-novyy-otel-s-zavtrakami-2583", "a34b23a3-25a8-41f8-a5e2-8654f5a41b0f",
                   "https://abhazbereg.online/api/public/lazurit-layout"),
+    "sirius": ("sirius-otel-u-sosnovogo-plyazha-otkrytye-basseyna-s-1-iyulya-3390", "4458d0bc-134b-4228-8b21-19dfcb17ed44",
+                  "https://abhazbereg.online/api/public/sirius-layout"),
+    "grant-apartments": ("grant-apartamenty-2801", "b63e10ef-d4f6-4c3a-b8d6-aabd066a6e99",
+                  "https://abhazbereg.online/api/public/grant-apartments-layout"),
+    "grant-hotel": ("grant-otel-nomera-2820", "f656cddc-43f9-4c3c-aa9f-2c1ecbe5e9a3",
+                  "https://abhazbereg.online/api/public/grant-hotel-layout"),
+    "grant-cottages": ("grant-kompleks-domikov-s-zavtrakami-2811", "a9be6b0f-59d0-4915-be34-f793f96f56b6",
+                  "https://abhazbereg.online/api/public/grant-cottages-layout"),
 }
-CARD_ONLY_SLUGS = {PROJECTS[name][0] for name in ("regina-first", "regina-second", "arash", "heppi-lend", "parus", "lazurit")}
+CARD_ONLY_SLUGS = {PROJECTS[name][0] for name in ("regina-first", "regina-second", "arash", "heppi-lend", "parus", "lazurit",
+    "sirius", "grant-apartments", "grant-hotel", "grant-cottages")}
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 
 

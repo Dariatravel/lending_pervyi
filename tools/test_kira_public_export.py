@@ -122,3 +122,35 @@ class SnapshotTest(unittest.TestCase):
                     k.main()
             self.assertEqual(snapshot.read_text(), "прежние тарифы")
             self.assertEqual(page.read_text(), "прежняя страница")
+
+    def test_sirius_and_grant_keep_separate_cards_and_prices(self):
+        projects = {"sirius": "3390", "grant-apartments": "2801", "grant-hotel": "2820", "grant-cottages": "2811"}
+        ids = set()
+        for name, post in projects.items():
+            with self.subTest(name=name):
+                slug, hotel, api = k.PROJECTS[name]
+                self.assertTrue(slug.endswith("-" + post))
+                self.assertTrue(k.is_crm_managed(slug))
+                self.assertIn(slug, k.CARD_ONLY_SLUGS)
+                self.assertTrue(api.endswith("/" + name + "-layout"))
+                ids.add(hotel)
+                data = dict(self.data, hotel_id=hotel, slug=slug, guest_title=name, guest_summary="",
+                            guest_highlights="", guest_description="Описание " + name,
+                            conditions={**self.data["conditions"], "Уборка": None, "Условия": "внутреннее"},
+                            media=[dict(self.rows[0], key=f"media/photobank/{hotel}/large/test.jpg"),
+                                   dict(self.rows[1], kind="video", key=f"media/photobank/{hotel}/video/test.mp4")],
+                            prices=dict(description="", groups=[dict(title="ЦЕНЫ 2027", note="будут известны в январе",
+                                                                    mode="rows", freeText="", rows=[])]))
+                page = (k.PAGE.parent.parent / slug / "index.html").read_text()
+                result = k.apply_snapshot(page, data, slug)
+                soup = BeautifulSoup(result, "html.parser")
+                self.assertNotIn("Условия", data["conditions"])
+                self.assertEqual(soup.h1.text, name)
+                self.assertIn("Описание " + name, soup.select_one("[data-crm-description]").text)
+                self.assertIn("будут известны в январе", soup.select_one("#prices").text)
+                self.assertFalse(soup.select("#prices li, #supplemental-comments, #room-overviews"))
+                self.assertEqual(len(soup.select(".hotel-media-section [data-crm-media-id]")), 2)
+                self.assertEqual(k.apply_snapshot(result, data, slug), result)
+                with self.assertRaises(ValueError):
+                    k.apply_snapshot(page, dict(data, hotel_id=k.HOTEL), slug)
+        self.assertEqual(len(ids), 4)
