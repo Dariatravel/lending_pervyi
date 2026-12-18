@@ -76,8 +76,9 @@
       .filter(period => period.start <= q.night && q.night <= period.end)
       .map(period => period.meal));
     const publishedMeal = matchingMeals.size === 1 ? [...matchingMeals][0] : '';
+    const three = hotel === 'ainlan' && result.nights === 3;
     const head=element('thead',''),titles=element('tr','');
-    for (const text of ['Категория номера','Тариф и питание','За ночь']) {
+    for (const text of ['Категория номера','Тариф и питание',three?'В среднем за сутки':'За ночь']) {
       const th=element('th',text);th.scope='col';titles.append(th);
     }
     head.append(titles);table.append(head);
@@ -91,10 +92,14 @@
       const mealLabel = hotel === 'gega' ? publishedMeal || tariff?.meal : tariff?.meal;
       row.append(element('td',tariff?[tariff.name,mealLabel,tariff.notes].filter(Boolean).join('. '):'Нет предложения для выбранного состава и питания'));
       const price=element('td',tariff?`${new Intl.NumberFormat('ru-RU').format(tariff.price)} ₽`:'Уточнить');
+      if (three && tariff) {
+        row.children[1].append(element('div', 'За 3 ночи ' + new Intl.NumberFormat('ru-RU').format(tariff.total) + ' ₽'));
+      }
       price.className='gega-price-amount';row.append(price);body.append(row);
     }
     table.append(body);output.append(table);
-    if (count) {status.textContent='';status.hidden=true;}
+    if (count && three) message('Бронирование от трёх ночей. Показана средняя стоимость за сутки при заезде на 3 ночи.');
+    else if (count) {status.textContent='';status.hidden=true;}
     else message('Отель не вернул подтверждённых предложений для выбранного состава и питания. Уточните у менеджера.');
   }
   function accept(data,q,token) {
