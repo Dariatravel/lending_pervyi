@@ -1,0 +1,458 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Нет, микроволновка на этаже",
+    "Место для курения": null,
+    "Минимум ночей": 7,
+    "Парковка": "есть",
+    "Питание": "собственная столовая с лучшим поваром и демократичными ценами",
+    "С питомцами": "можно с маленькими собачками, доплата 500₽/сутки",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Фото и видео",
+      "title": ""
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Двухместный с балконом и видом на море"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Новый двухместный с балконом и видом на море"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Семья-мини, без балкона"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Семейный четырехместный без балкона"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Семейный четырехместный с балконом и видом на море"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Семейный четырехместный с выходом на террасу"
+    }
+  ],
+  "guest_address": "Гагра, пр. Ардзинба, 65а",
+  "guest_description": "✔️НОМЕРА:\nПросторные светлые номера. Есть варианты с балконами и видом на море. Белоснежное постельное бельё. Размещение от 2 до 5 человек.\nКондиционер, холодильник, вайфай, спутниковое и цифровое тв в каждом номере.\nКатегории номеров:\nДвухместный с балконом и видом на море.\nСемья-мини, без балкона (двуспальная кровать, диван-полуторка).\nСемейный четырехместный без балкона.\n(двуспальная кровать, второе место двуспальный диван либо двухъярусная кровать).\nСемейный четырехместный с балконом и видом на море (двусп кровать + двусп диван).\nВозможно дополнительное место - раскладная кровать или одноместный диванчик.\n\n✔️ТЕРРИТОРИЯ:\nПодогреваемый бассейн с душем и вечерней подсветкой. Лаунж-зона с креслами и столиками. (Бассейн работает с 7 утра до 9 вечера).\nНа первом этаже есть собственное кафе-столовая с очень вкусной едой и демократичными ценами. Отдельная территория двора с зоной мангала.\nНа этажах есть также чайные зоны. Есть гладильная/утюг. Стиральная машина с безлимитной стиркой.\nСвоя охраняемая парковка.\nОтель расположен на небольшом возвышении, поэтому из центральных номеров открывается красивый вид на море.",
+  "guest_highlights": "Подогреваемый бассейн с душем и вечерней подсветкой. Лаунж-зона с креслами и столиками. (Бассейн работает с 7 утра до 9 вечера).\nНа первом этаже есть собственное кафе-столовая с очень вкусной едой и демократичными ценами. Отдельная территория двора с зоной мангала.\nСвоя охраняемая парковка.",
+  "guest_nearby": "До набережной - 2 минуты, до пляжа 5 минут. Это центр старой Гагры. Аквапарк и дельфинарий, центральный рынок - 10 минут на авто. Магазин продукты и аптека - 3 минуты пешком. Остановка транспорта - 2 минуты.\nP.S. Рядом с отелем проходит железная дорога, как вы знаете, движение поездов в Абхазии - это шесть поездов в день, без ночных 🙂\nОтель не страдает от шума и вибрации, это я лично проверила 👍",
+  "guest_summary": null,
+  "guest_title": "\"ПАРУС\" видовой отель с бассейном и столовой",
+  "hotel_id": "480cc7b1-153f-4b56-90ec-5bbeb1f29215",
+  "media": [
+    {
+      "group": "",
+      "id": "648e455e-6451-4efd-bded-1edd75b539dc",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/4a41a8263b85901c7cbc5065955b09245c2afa601ca63739687022f157142d67.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "78f3005b-4039-4ad3-9f68-606891151a5c",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/video/07c7510b-0659-4d8d-9af9-a26c363c0080.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "6e33e050-e37f-469c-9cb9-5c91afb00897",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/c83843b24f2c29ae05f3d7cb7dad8748f9e83776bebd6f168195da14a2c2288c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "9618a83c-399f-4229-a54d-89d9984b754d",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/c59fb71a51e14f690879d47a4866e0892206a2fe4b24c5be221136402bc7c782.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "17fe4f0c-65a2-484a-b0ad-8b1cc35b10c8",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/fad94d0140fdb402778565cfe58c9bb992bd435e9b88bb03fc6d1617e87d957c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "0da34b6d-04a3-462d-8776-f89151f74bd6",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/d54a0791c552ccd698495ad6587cd4062929db795d71c2c305358b5a3b32f5eb.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "33e01c31-2c59-41e8-87ee-fe01fea54c24",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/e37d9227f1673d6c3cf1a940e994c6e587c7f0c85cbd10fe453546a889d43c8f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "7bcf79eb-8da7-47a0-b4be-c42dc7ffecc1",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/656f0c49022c5334de431bfaef8037ca1efbdc78307493c9198d134e48e3f54b.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухместный с балконом и видом на море",
+      "id": "2b6163ee-17d0-4b4b-bbb9-7c5eff9603d3",
+      "key": "media/hotels/parus-vidovoy-otel-s-basseynom-i-stolovoy-2602/supplemental/block-01/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Семья-мини, без балкона",
+      "id": "c4d032d3-3024-45fc-afa9-193cf301d6e6",
+      "key": "media/hotels/parus-vidovoy-otel-s-basseynom-i-stolovoy-2602/supplemental/block-02/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Семейный четырехместный без балкона",
+      "id": "6cd095ce-ea73-46f0-a49b-f895ad4f2ddf",
+      "key": "media/hotels/parus-vidovoy-otel-s-basseynom-i-stolovoy-2602/supplemental/block-03/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Семейный четырехместный с балконом и видом на море",
+      "id": "95de26d2-c85c-4096-8247-dc58104b730c",
+      "key": "media/hotels/parus-vidovoy-otel-s-basseynom-i-stolovoy-2602/supplemental/block-04/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Семейный четырехместный с выходом на террасу",
+      "id": "b2c18363-4b22-4f86-b23e-1814906f922c",
+      "key": "media/hotels/parus-vidovoy-otel-s-basseynom-i-stolovoy-2602/supplemental/block-05/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "3214c960-309e-4650-a8b7-ec75fc8924c7",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/video/004e127b-bee9-40ee-99ac-118f600ff99b.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "e6a5293c-9896-4943-aa9b-1967553c109a",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/5b6f1b717934e7a2c5d1c359326cd1d5afbf90e162c14817ada4dbfc4ffd69ac.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "16b57840-0b9b-409f-be89-fa64155f8370",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/a6f6fecbaded9a35720b0a65bac4c5d41075c30c164f76d7e0df2fb1ed7b40ae.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "dd8df8da-1166-497b-bdc0-dc373e7807e0",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/c4a12c42964aaf828d5b8b838406f4ee4f7c5cdae2ff5bb454b01d9e14d45053.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "c15e1f34-92fb-46dc-9bd7-a56286246993",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/adc85884eed2059279fb715217cd67d31b45040ad3238b9ba4ca7a4c8f227fd3.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "eb4db34b-7398-4d4e-971d-bf6e0be7b78a",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/d187a131a39e233398aa2f48b85fd9b184744f16d2420b89e79f69b2b53d9103.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "4d71d3f0-7dc3-47fe-84d1-3c3116d23270",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/58e69df9d59db950efbd1ddaf1f5b9c061013e924d7fe5212fe21911a1ede632.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "b08776e9-a281-4506-97e3-f07ca9b03e77",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/e25ab272dabfa2fc3a7b484fbf7f73bd0c816d6d2ecffef9ec97e3fe39bcb991.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Новый двухместный с балконом и видом на море",
+      "id": "e262d280-ef49-4f71-9d12-7f3271120213",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/26a6767a469caab3fd84c0f7e02d8bd100835ec63b36697b54eb28d076e65be6.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "e5b7437f-0123-405b-86e5-a2c1d1ee345d",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/3b78f7e02b67d0f1def6af1f8a07a3b49d462243812305899600e3b790f8d9e7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "4106fda7-b053-4944-98ba-f1bb3687ef4a",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/5c6988f32193e17cc89dcb56848b465bb926b14cfff8edff898f3c5b01f36ace.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "9a2ab94c-5739-4384-a2d8-296a31e7531f",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/55b9d1122131c5f7fb44d161db49b51e202b1fbc2725aad97196727bc1cb61a1.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "87843309-a013-4116-8575-7dff7fdef83b",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/8ca11757b9b2ec44b98d8ac987e1ace3f7eb6435920bebc9895c560b29aa4411.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "7fabbf3e-00ee-4257-a97c-7d3881fa1891",
+      "key": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/large/cd081560bae827e22747efcd8e57c30f14a30b04287f996c59ee8e16cbb6726a.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "будут доступны в январе",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ 2027"
+      },
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ 2026:"
+      },
+      {
+        "freeText": "3500₽ - с 1 по 12 мая\n2500₽ - с 12 по 31 мая\n3500₽ - июнь до 25.06\n5000₽ - с 25 июня\n6000₽ - июль, август\n5000₽ - сентябрь",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "с 1 по 12 мая"
+          },
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "с 12 по 31 мая"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "июнь до 25.06"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "с 25 июня"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Двухместный с балконом и видом на море:"
+      },
+      {
+        "freeText": "4000₽ - с 1 по 12 мая\n3500₽ - с 12 по 31 мая\n4000₽ - июнь до 25.06\n5500₽ - с 25 июня\n6500₽ - июль, август\n5500₽ - сентябрь",
+        "mode": "rows",
+        "note": "(двуспальная кровать, диван-полуторка):",
+        "rows": [
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "с 1 по 12 мая"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "с 12 по 31 мая"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "июнь до 25.06"
+          },
+          {
+            "amount": "5500",
+            "extra": false,
+            "note": "",
+            "period": "с 25 июня"
+          },
+          {
+            "amount": "6500",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "5500",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          }
+        ],
+        "title": "Семья-мини, без балкона"
+      },
+      {
+        "freeText": "4000₽ - с 1 по 12 мая\n3500₽ - с 12 по 31 мая\n4000₽ - июнь до 25.06\n6000₽ - с 25 июня\n7000₽ - июль, август\n6000₽ - сентябрь",
+        "mode": "rows",
+        "note": "(двуспальная кровать, второе место двуспальный диван либо двухъярусная кровать):",
+        "rows": [
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "с 1 по 12 мая"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "с 12 по 31 мая"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "июнь до 25.06"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "с 25 июня"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Семейный четырехместный без балкона"
+      },
+      {
+        "freeText": "5000₽ - с 1 по 12 мая\n4200₽ - с 12 по 31 мая\n5000₽ - июнь до 25.06\n7000₽ - с 25 июня\n8000₽ - июль, август\n7000₽ - сентябрь",
+        "mode": "rows",
+        "note": "(двусп кровать + двусп диван):",
+        "rows": [
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "с 1 по 12 мая"
+          },
+          {
+            "amount": "4200",
+            "extra": false,
+            "note": "",
+            "period": "с 12 по 31 мая"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "июнь до 25.06"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "с 25 июня"
+          },
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          }
+        ],
+        "title": "Семейный четырехместный с балконом и видом на море"
+      }
+    ]
+  },
+  "slug": "parus-vidovoy-otel-s-basseynom-i-stolovoy-2602",
+  "web_media": {
+    "16b57840-0b9b-409f-be89-fa64155f8370": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/52149ecb96d74ffc9050fa6e55ccf1f86ae895b44ccc84c7ccd0b0f75144eb35.webp",
+    "3214c960-309e-4650-a8b7-ec75fc8924c7": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/66974cdb86a03f5675731b5bb6984f371a9366d859dca2b8dfef2edc47f92c1a.webm",
+    "4106fda7-b053-4944-98ba-f1bb3687ef4a": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/121e04fcc3c793d6969fc64601123f324d7540f4a4c45b5d5cc5d2db41cb9f1a.webp",
+    "4d71d3f0-7dc3-47fe-84d1-3c3116d23270": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/d2f5a1695c20bfc653d577ef065a7dfe64bd34ae209f9926bc31f46a709f1114.webp",
+    "78f3005b-4039-4ad3-9f68-606891151a5c": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/9950467c46bca677efd9b9cb952c224a174b11dd861b6f930db0e1f6c9b02bd0.webm",
+    "7bcf79eb-8da7-47a0-b4be-c42dc7ffecc1": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/87f7463e99b5e9a8005ad9c93ccbea075360a5b6036a33928d0a6bcf9c01acac.webp",
+    "7fabbf3e-00ee-4257-a97c-7d3881fa1891": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/17dc2de00130324744ee05dd756c6a6433890be4d48cf09e010337c0d4f0ccd9.webp",
+    "87843309-a013-4116-8575-7dff7fdef83b": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/3dbfb1417f049a0a7d41b23d98a82d2d5e3ea46b095e33fc65f94189a531bf5a.webp",
+    "9a2ab94c-5739-4384-a2d8-296a31e7531f": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/462520017788415dc6eb7d53ef10fe55e7390bac6303ee199b746a33540e022d.webp",
+    "b08776e9-a281-4506-97e3-f07ca9b03e77": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/0ca6f0ed9a02e00352a69055e48ae2506d35e42035a437b78f0cf77c7294b817.webp",
+    "c15e1f34-92fb-46dc-9bd7-a56286246993": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/ae19d57850a3baff32b8b4f304ddfae16423918ae909489c9a39ff1493fba7fd.webp",
+    "dd8df8da-1166-497b-bdc0-dc373e7807e0": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/e469249fa386550233f5047b1d9df1d44556c7503a8e2bc1eff0464de56ef736.webp",
+    "e262d280-ef49-4f71-9d12-7f3271120213": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/4b892eb69b5c996d6bc891241be00fee300107083f2da413efc3599f7aa4aa3a.webp",
+    "e5b7437f-0123-405b-86e5-a2c1d1ee345d": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/b367badd6213004efb01440b506d051b54889c5c7a248f9b36a21c78c9a6bec4.webp",
+    "e6a5293c-9896-4943-aa9b-1967553c109a": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/a1937efe9e53cfc8155769773b847653b566a4fb21c1513cbd697d6363b04585.webp",
+    "eb4db34b-7398-4d4e-971d-bf6e0be7b78a": "media/photobank/480cc7b1-153f-4b56-90ec-5bbeb1f29215/web-v1/0d1bc005731e7923fe65e4460098b411633692042e9ebb7437f5bcbb8720eba9.webp"
+  }
+}

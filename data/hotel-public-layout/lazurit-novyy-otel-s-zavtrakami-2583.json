@@ -1,0 +1,706 @@
+{
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Мангал на 3 этаже на веранде",
+    "Место для курения": null,
+    "Минимум ночей": 2,
+    "Парковка": "небольшая рядом",
+    "Питание": "Завтраки включены. При отеле есть кафе, работает по меню, европейска и национальная кухня",
+    "С питомцами": "Без животных",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Фото и видео",
+      "title": ""
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Стандарт двухместный"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Стандарт трехместный"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Полулюкс двухкомнатный четырёхместный"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Полулюкс двухкомнатный пятиместный"
+    },
+    {
+      "badge": "Обзор",
+      "title": "Лаундж зона 3 этаж"
+    },
+    {
+      "badge": "Обзор территории",
+      "title": "Территория"
+    },
+    {
+      "badge": "Обзор",
+      "title": "Ночная подсветка"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️ НОМЕРА:\nСовременные и уютные номера. Все комнаты с кондиционером, телевизором, холодильником, чайником и Wi-Fi. Качественный текстиль, стильные детали, всё новое.\nСтандарт однокомнатный на 2 человека двуспальная кровать.\nСтандарт однокомнатный на 3 человека двуспальная кровать и кресло-кровать.\nПолулюкс двухкомнатный на 4 человека двуспальная кровать и диван двухместный. \nПолулюкс комфорт двухкомнатный на 5 человек двуспальная кровать, диван двухместный и кресло-кровать. Доп место для 6 человека - раскладная кровать.\n\nДля обеспечения безупречной чистоты и гигиены в отеле регулярно проводится профессиональное озонирование номеров с использованием передового оборудования Ozonica. Это сертифицированная технология, которая эффективно очищает воздух и текстиль от бактерий, вирусов и аллергенов на молекулярном уровне. Отель гарантирует абсолютную безопасность, свежесть и здоровый микроклимат с первой минуты пребывания.\n\n✔️ТЕРРИТОРИЯ:\nИдеальное место для тех, кто ищет комфорт и качество. Расположен в живописной прибрежной зоне на первой линии.\nЗона отдыха на крытой веранде с красивым видом, где вы самостоятельно можете воспользоваться мангалом.\nКафе в закрытом прохладном помещении. Есть детские стульчики. Кухня работает по меню: ресторан с местной и международной кухней.\nПарковка для гостей.",
+  "guest_highlights": "она отдыха на крытой веранде с красивым видом, где вы самостоятельно можете воспользоваться мангалом.\nКафе в закрытом прохладном помещении. Есть детские стульчики. Кухня работает по меню: ресторан с местной и международной кухней.\nПарковка для гостей.",
+  "guest_nearby": "До пляжа Рыбзаводского и Лидзава 3 минуты пешком (250 метров). На пляже все виды водных и надводных развлечений: батут, катамаран, скутер, водные мотоциклы, сапборды и доски.\nШезлонги, навесы от солнца в аренду.\nСамая чистая Пицундская бухта, закрытая от ветров и шторма, ровный заход в воду.",
+  "guest_summary": null,
+  "guest_title": "\"ЛАЗУРИТ\" отель с завтраками",
+  "hotel_id": "a34b23a3-25a8-41f8-a5e2-8654f5a41b0f",
+  "media": [
+    {
+      "group": "",
+      "id": "0ad8f4dd-3ca8-42e3-8180-43b641b5b89e",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/8acf6d2fd4b6eac25c1a465872ae4377efe7898d7f0bb10ce6453a42f5f2f5d4.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "35323d28-9aa8-4dc8-80f3-8814f48f0371",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/video/c4b3e85e-8c8a-4c57-9854-8f20fef11305.mov",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "fdf63b83-5b32-4254-a35d-93577cbe32c7",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/c8fd786c81f48e8e628eed7bf9e7580aa8467592935b436275e061711d2d654e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "9d4991e1-ae59-4f3f-8b33-d6341cd86292",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/799ccbd680a750e694543f846ba6fe6bb1c8665e0a1b7adfc9575241dff51691.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "ebdb7d1e-6d5b-4956-b81f-8a27a2f208ae",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/569ffa6b46e3e76efd9cc491dcc90366850c4c638d6c3c4099661fc05ae684f2.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "84a299d5-ce92-4ac5-b7ee-2cafaa25b9c0",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/310fcedc99d84813c0d390a22a99365ec5f3591f3a74cf279f9ca85918d0f1a8.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "eb23daa3-a942-4e43-8cec-b906204e7ac9",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/1f5c9705855b782713bf0bb5ee332122cff9450c3b29a729656a80fa28af7fd8.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c7352e93-dae0-4291-8e55-a0668b7f3c13",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/605e61f2146ca00df9758607728913cb349fd03bfef5fa8a4f7fefb13061bd69.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "03947dcc-8bb7-4845-8449-ee6a97296de5",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/558a4cb8cd013456a3c5ea93b69bcd093b36f126c4320f13c95505aa34c07b84.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "024a2cdb-258b-4d37-8d96-9380990f2aea",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/25ff02e8e52e8e1bc857a2cc4d211f74e298f89b050d9d67dfb70ec437f44eca.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "69a219d9-1ee6-4717-b002-4b1e310c47b3",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/21b455f832e0ab5324df43b1e43b97d04e51a8fcf0c7f43f50ebd27ddc86adb9.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "18b895f3-3cb4-472e-8317-002bd63c8124",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/video/6b23f88f-466f-46cf-b1ad-aeec1f124083.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "ab8b9cc8-226a-4642-afd8-d0a89eda2f71",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/794d37e45b2e51dfd946ed8541032b4b77af10ae495fbda985f4f68a734f27db.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "ff69ab15-91c8-4f5b-985f-39ad6e6b63c7",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/58afe4d5c5378c41197393204ef14f8a026ad006750cf9e0af004cbd7836a58a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "5556fbe5-7b6f-4707-8a63-7f40fd932f58",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/a7602fe1390e010e5410693493467e328c7694d951e9df111bdb9d55aef9e2ee.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "7588369d-8726-4e29-894f-dc0fb816c627",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/fdd10aaf6b50ecdc7d65322ce4d04ca89881752908e4fccddaed214729830af0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "ec8398ed-4595-4169-8ca1-9c973d2d5dc8",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/e4a9923d42c0711ef23020a4cbb6bb4487a2b3a14701db4d87e7679368adcce4.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт двухместный",
+      "id": "fdd96462-df46-4aa4-8eaf-5e9828fe6d95",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/eea30e731ba2b50458dbdefefce194ecf9a58a2e0be838e3cbc5f75ce252f1f0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт трехместный",
+      "id": "0d1db0f5-0bb5-4418-8442-43a0c32ff653",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/21b8698e1fd5dcb7f04985b6c76488cbb2a5d14eb274595a8b492ce65321080d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт трехместный",
+      "id": "e9f92ae7-867b-42de-93cc-e9e9f63a50c3",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/video/d0c23ec2-434a-4a37-a33d-3c02219db241.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Стандарт трехместный",
+      "id": "b19982f6-e1d7-406d-a7cb-dbfb8bb6d0bf",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/1b6d9c1888befe2d4866e67fb3e4303e60d75560a5aa84d7b7b541d05b8302d9.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт трехместный",
+      "id": "49f42804-91ad-4e5f-b703-01eed7d6b23d",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/3f0d35a4c923a4fa5be067896b541b5c86d5e919dfd444aee88dd26d2cca2059.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт трехместный",
+      "id": "f400be97-8feb-45fd-9c08-3d1ceedda792",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/53907e9f784d0d3abf606234070ab9d231357014649d0666bc110ebe66ac03e5.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт трехместный",
+      "id": "53306e9e-93e7-4306-abf3-97e09549afdf",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/0a42df6e9f61eb86d754d4996340ca9df8c55224470fc5d37f656fbc90728d68.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт трехместный",
+      "id": "6ca2875e-fda8-4497-b0fa-fcb9109d9899",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/6e5303e33b98bc30b549629ce7daff68025e30115c3eace31803a9c7f9647937.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный четырёхместный",
+      "id": "feb56acc-5542-49d7-bc16-269b5ba80c39",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/696013168a0d85ae45ef13c1ca779ce3db2e25279bceb7b6446de09e2726fd55.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный четырёхместный",
+      "id": "96d22c87-c964-4998-8664-fcc62143216a",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/video/a6f0914e-4f02-442c-92c3-fd861167c2fd.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Полулюкс двухкомнатный четырёхместный",
+      "id": "80722350-5e18-4665-af00-b3984d64154f",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/e68e531416ec3abee58653aa2e94a25fb383116430bc9ba7799a295fae172a6e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный четырёхместный",
+      "id": "08b0e474-f985-455a-9c06-0566bfc8a38e",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/d8ee14f27359eaf704d5eb1df75d148b96ad57aedbef48d5eef8ef8980723659.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный четырёхместный",
+      "id": "781db685-ff52-434f-862c-b0d61f3c97ff",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/a58a95db31f36045f4ecd34e923890b69f1b00901efc289c01e241f9c83432cc.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный четырёхместный",
+      "id": "a3808364-2fc0-45a0-be91-c7ca33a061dd",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/ae6838c90313ac70f3b1a99ae1d4352c01ca79aafe9b6bc417222f7bd9d9d427.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный четырёхместный",
+      "id": "41f2932f-595e-4791-9aa9-ef85f61b56a0",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/f2de98ae7e7640fbf882e82aad32d4e07587e4e3a67e6d75f36de3364a429788.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "7743a519-d791-4cbc-abde-79403b795a48",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/b2e901e486f513a5d5b20b8fc26f78f8dfda56f493764bf9ff2a9f229ff269fb.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "f3a6fbe4-fd19-4a21-b599-efbb47b17057",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/video/3db2f8c8-59e5-4b2b-945d-a8cbf6a98f79.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "27d19398-3fa6-4c98-8e08-cc52de1cc41d",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/e7f41c5a25ab65e13ac87533197dc042fdc910764036b81893d287c7b1ad0565.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "38284ae1-3607-4baa-be91-27035afa9c1e",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/c5b2e1d655ba5b40064869c5f89548ff0945c41636249363b770fd8887bfd6a7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "32fcf198-e9b4-45a0-852b-8ff3d81dcee7",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/b7dbcd19a7aeb5e2b6f701ccbf2c5e42d664e99dda84b16af9fc6f8f31b1ac2b.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "691f8034-ac90-43e6-ab62-83607ef5c4d3",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/e3c6f53f1b14a38bf024f7aa8fe78f4d6d6aaceed92d6cd8600b2e8d08912735.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "968bd7d6-3afb-45ca-91b8-3dedff5c0534",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/1d851cd678dd5a9fac2ba449fa1a2fc3f3c5ae1a4da4a9919f2c49e48c2024f0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "fad3a57d-b883-4342-bc43-62a30d69ccb7",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/2a94b8e128130d32cb500f34aea37076d762ca3e14088bec8be25bc14dc06252.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс двухкомнатный пятиместный",
+      "id": "c7297884-27b6-4d03-9df4-6b6bc6c1dedc",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/642880c0c0b5af233e37e4e959c2d6b683cf8b7bf98708d3792d35e65bb50538.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "82166faf-87d1-4eb4-8817-7df18d4bb75a",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/c6d345f4e1862a49973aca4f280a5e00393ebe9e6f994c2c28baa346a2a5a354.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "7203d763-6cfa-45f0-a952-55254ae24cf9",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/a5589acf5e7d51616af728216bd3ca2a7ca9a97a929c636ced8d5b490ba3f870.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "51c48bd1-5265-436e-83ec-840e918340d6",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/6afc33b3610cb856a6f1f2cb735fb5a6d391ce832a6b55c9d009ce99106dac27.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "b7db2b78-0488-454c-a021-cc6bc99874b6",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/15570bc40a6a8280564d35e4bc69676586b33142043420f27db2129aeca6af11.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "59dc9fe6-0d0e-42e6-a37a-ecc5071a3512",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/316116f74f432103201aa161d13ebc11d18b5c2f00339b47e323afabb85531fb.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "1b02ddb1-c684-468c-ad5d-12edb448144d",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/aff46d01f019b6b067a166a1107368ff8bef41c240dc5bf40c9f718a5775149a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "e5a3e7ab-c1e0-4e62-ae56-a4d5eb17be64",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/93788b3513c529f07faed47a5e79a92cc3c77efca2ab732d1c8c9db738b0e015.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "3098e878-666d-491c-b12f-377a81021e47",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/f2572bf61a8ceb55be569aa77a2f13c1983cbf5c5c15d4ab249f38e55da83790.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "a9cfae47-0bce-4705-9eca-093039c4a969",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/5ffc7356b6280df30b758e9c7580a87ea61ae23d088b48cc2306413a15796220.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "73c17ac8-66ad-4ff1-8da1-92ff187dd920",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/d2e87532d66bcce8f1aae58e5d034668943afb134c660ac20ec97d2e034de44a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Лаундж зона 3 этаж",
+      "id": "896fa418-f5cf-44e0-abc6-4921c2248dc0",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/8e511536550b8086d056e26bbc9b3530b228ae79c19e1e6f4ec31a157d1771bb.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "9de9587d-f5cc-43e2-a405-f62b4ec4714c",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/28b6f842cf9704dd63554de7d959d100109f0d0df1d694c3d9ce19537145a173.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "89555de7-b21c-41dc-a71f-4b81b15f5ded",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/f9430d0c49717a2013336394f2c46a913b622242f3203ec43efd2d501fe3a041.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "0afbda9c-44c8-49ec-beb3-54ef5c2a00af",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/e99f3e88ab1ef5067f7d8ec94ef6f8a4140b85f03dc367d5d9f032052ed701d8.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "abcef78e-e0e7-45f5-8117-90be59b02ce7",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/b769904f0a0f1838bd55b104a267ff5838852a56bb0fd7044b22b2ae5efb8b60.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "f3166cd5-e17b-4935-b14d-305a9f1724f9",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/3cba37c0a2893ba58f136f4e37ab5debe760b571c3ce13f5b7d7abb55bec5fcc.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "c08e2996-f9a6-4b94-a616-c78368725927",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/aa16957f9bdafabec8759e822aaae53b7a9ed43d98fa54f81b451094edf4c438.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "a9355adf-a2f9-4cc0-b60c-78f2538b46fd",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/c5891246359d7317598e94d817f96b57e78216a8f1016425af87302a960de21b.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "b74dd5ec-442b-4a58-8765-912b33f1b60b",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/8d6ddb8b0eaf370f12d49e56f8b488a7dd04491b435185c076555de39b2fc321.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "dcf491a6-b4f0-439e-be17-9db5a78f4a3a",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/d5821414d3603b2038d0a56c2707d849e5d9f7020b4675090a70f92928707fa5.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "06e85cb5-2a91-4d27-a9f7-e2255d759df5",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/772d20d34be134581f9e20010e41d668cf856f461286a845151d9690bad07ced.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "cb3f881a-9db5-4804-a381-817854be48e8",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/48bf4e9b9354ab0ba604568e45d5b60b2055b76b934dfe115ea79f5c4bc40083.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Ночная подсветка",
+      "id": "d154851c-a732-496a-8cf4-9bff4a687006",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/83b112020fb7beb38d7d318422484328a305661cd1499d4a2f1863cd19e0bc2d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Ночная подсветка",
+      "id": "98700b4b-45d7-4b3b-9434-c324a5610d2d",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/video/35eb7f00-e354-4bbb-88ce-5623b53e590c.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Ночная подсветка",
+      "id": "cb1463fd-a527-46ff-a6df-58d73d1168c4",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/db512234e0ee32a10c84fb6c71b14aaa320a1be057391e89f6c504189a6b4971.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Ночная подсветка",
+      "id": "189119c7-20d9-420e-866c-3549b9f7ba21",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/64412075f543aeaeb5102d468283ad3fe665cee9f1d403a426879076b991d6be.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Ночная подсветка",
+      "id": "56e70a83-f7e9-42c1-8ad8-93b45bf42071",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/ba8b3c69ec895727edb551326975fb43d84ecd6cdd48a9f2e75879f94fdc8138.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Ночная подсветка",
+      "id": "09d60dc5-aca0-4c78-82cc-fc5398fb782d",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/large/76422e7f36d009b0ce186229d73268bc051367fed3492ddc90586ea563402d91.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f1914da3-7154-4e5c-8340-2c194ab1aaf0",
+      "key": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/video/e19f3ced-6abc-42e7-b35f-716fa2b8ea59.mov",
+      "kind": "video"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "(завтраки включены в стоимость)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ (РАННЕЕ БРОНИРОВАНИЕ 2027):"
+      },
+      {
+        "freeText": "4000₽ - май, июнь\n7000₽ - июль, август\n4800₽ - сентябрь\n4000₽ - октябрь\n1000₽ - доп место",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "4800",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          }
+        ],
+        "title": "Двухместный стандарт"
+      },
+      {
+        "freeText": "4500₽ - май, июнь\n9000₽ - июль, август\n5500₽ - сентябрь\n4500₽ - октябрь",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь"
+          },
+          {
+            "amount": "9000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "5500",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          }
+        ],
+        "title": "Трёхместный стандарт"
+      },
+      {
+        "freeText": "7000₽ - май, июнь\n12000₽ - июль, август\n8000₽ - сентябрь\n7000₽ - октябрь",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          }
+        ],
+        "title": "Полулюкс двухкомнатный до 4 человек"
+      },
+      {
+        "freeText": "8000₽ - май, июнь\n14000₽ - июль, август\n9000₽ - сентябрь\n8000₽ - октябрь",
+        "mode": "rows",
+        "note": "(за пятиместное размещение)",
+        "rows": [
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь"
+          },
+          {
+            "amount": "14000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "9000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место для 6 человека"
+          }
+        ],
+        "title": "Полулюкс комфорт двухкомнатный до 5 человек"
+      }
+    ]
+  },
+  "slug": "lazurit-novyy-otel-s-zavtrakami-2583",
+  "web_media": {
+    "024a2cdb-258b-4d37-8d96-9380990f2aea": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/c381d4c8d0287fb75602a7936d138ba556bda54cb2444414789fc9dfc38792a2.webp",
+    "03947dcc-8bb7-4845-8449-ee6a97296de5": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/afb0f5616cf62011a4bf67e11f93381c6f3f0fe9a99baf26be53db692649ca70.webp",
+    "06e85cb5-2a91-4d27-a9f7-e2255d759df5": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/242b64f4846d89a7138b3848b20fd341866b733722f7745cea6628a20946f3ec.webp",
+    "08b0e474-f985-455a-9c06-0566bfc8a38e": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/e3bc9ad72fb7d8aaf667be306d5239926822cc095caf5d236060fba0d8b1052b.webp",
+    "09d60dc5-aca0-4c78-82cc-fc5398fb782d": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/d88ed59e7f2eaa1ea7deff9573ac6ced23882f3a6975f79e6f12c9fa7808ef74.webp",
+    "0ad8f4dd-3ca8-42e3-8180-43b641b5b89e": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/bf340e85339a88e9382e50bb8d6dc93b9b82d0038d6bba938afcbbb84a279594.webp",
+    "0afbda9c-44c8-49ec-beb3-54ef5c2a00af": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/e5b3cce1c4d8431024ab3328603deee2495e0db179c1e36536a7ab924cce4764.webp",
+    "0d1db0f5-0bb5-4418-8442-43a0c32ff653": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/de6016c19af879f73fe3cc1fca61eb480a24f58874506361b5b89232d69f02b5.webp",
+    "189119c7-20d9-420e-866c-3549b9f7ba21": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/a065e97478f9b029af3be347b086f1077a1b87c33f96975150fd8c9a0b73cad8.webp",
+    "18b895f3-3cb4-472e-8317-002bd63c8124": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/8f115d40825b7018413a9c84597007576750f47c9302b9f51eeef70217c34f56.webm",
+    "1b02ddb1-c684-468c-ad5d-12edb448144d": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/6ac6d581265e7607ca8b6339128e1d5e834bb88f2ef33709bd21edebc4b5f268.webp",
+    "27d19398-3fa6-4c98-8e08-cc52de1cc41d": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/c480f047b54b7e37660902f068441a4cd214cf5af206f998e21e02826e9343a5.webp",
+    "3098e878-666d-491c-b12f-377a81021e47": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/9de7365e4e9e5f18daa8658188a694fe946c711b92ca09efe14035736bac20a6.webp",
+    "32fcf198-e9b4-45a0-852b-8ff3d81dcee7": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/d54dd63964ccf726edc9d4c10b1812c0dca16df3638f9481d73030ba16a2fa6a.webp",
+    "35323d28-9aa8-4dc8-80f3-8814f48f0371": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/bc22867227753426e6baedd8b84061c2f8f5f71de299585a2a0d8e5244a6547e.webm",
+    "38284ae1-3607-4baa-be91-27035afa9c1e": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/cd39485664460d1afb283c285eef3a9fd3575d6532b0cc3b0e8a9c8aae45eab6.webp",
+    "41f2932f-595e-4791-9aa9-ef85f61b56a0": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/1f6f3926f6ce766d4c25f52e8ce4ac36862a05952a2cc9cce85a6c39d83a4da1.webp",
+    "49f42804-91ad-4e5f-b703-01eed7d6b23d": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/7d306402af3eb693946aaf476ebc083b17827e28a831af7783af0d2f31d065fb.webp",
+    "51c48bd1-5265-436e-83ec-840e918340d6": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/2552bb4854b68804ce97e29e1db2d70d296a13411b6dbe6e7d538ad2d6bfe1cd.webp",
+    "53306e9e-93e7-4306-abf3-97e09549afdf": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/01d3e9f5e3dcace4703a2679e42d683df1c885ae639dab49a874f62297af416a.webp",
+    "5556fbe5-7b6f-4707-8a63-7f40fd932f58": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/2cef0c2915f069501d5af1c897aa42ea3e241e79e2102052c6ee61233c05ed62.webp",
+    "56e70a83-f7e9-42c1-8ad8-93b45bf42071": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/17fdc49ccf753a775ea3314095e23622677153476986958e55ab3c79499c9ce6.webp",
+    "59dc9fe6-0d0e-42e6-a37a-ecc5071a3512": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/7d65d705e0c20beb907876ad442c4b6da46e3a1177733dc82eaaeef847a826df.webp",
+    "691f8034-ac90-43e6-ab62-83607ef5c4d3": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/7cf82f5e2cf0730fa4e0e0478adca00448ae89bdf40f2d54bf4b7c330bd86536.webp",
+    "69a219d9-1ee6-4717-b002-4b1e310c47b3": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/8ca86c41dcb9e190e33ee148612cba9e1550c3a8fb55b09f7540d70e36d91df4.webp",
+    "6ca2875e-fda8-4497-b0fa-fcb9109d9899": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/5c1be1883882fd4cc7ab7d1f58a209595d03739ba4f0580fe2a9d1b04abc9567.webp",
+    "7203d763-6cfa-45f0-a952-55254ae24cf9": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/ec6cdaa158f02de186fa12aee67f609516bf50221e4fbd48b7f5992c6a2b4899.webp",
+    "73c17ac8-66ad-4ff1-8da1-92ff187dd920": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/a05e189ec12df6a1931c435644009957a567350e9ea79123da9d97d281e113aa.webp",
+    "7588369d-8726-4e29-894f-dc0fb816c627": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/1d216c2c07ec24deab657247efc642bdfa555fe97ca45b9a8707dc486ea527f0.webp",
+    "7743a519-d791-4cbc-abde-79403b795a48": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/13da39f7ea2cd9f0496ae97c872b26cf9fdb934084494f3c3e7f1f686a32a074.webp",
+    "781db685-ff52-434f-862c-b0d61f3c97ff": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/54ae1a7f1a2d50d7a3749ca797bc9822051f924799e3063369f451806997c0a1.webp",
+    "80722350-5e18-4665-af00-b3984d64154f": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/ca51b217390bf237b76d75b931320657c833f30f367ce57909fbdc842ca291f2.webp",
+    "82166faf-87d1-4eb4-8817-7df18d4bb75a": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/62e606ee1ca7c23e35214c8c075a61e21e68819f231a42f8cfaf4ab04a30be9b.webp",
+    "84a299d5-ce92-4ac5-b7ee-2cafaa25b9c0": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/da8eca893eb099d551c1ac0edb11ca4984e2c6879d44d2c4d7c13c6089481509.webp",
+    "89555de7-b21c-41dc-a71f-4b81b15f5ded": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/b0ea8dbf8204d4f042de5f3f7a2ee880ce3779d9e5f0b2139bb4c7a18fa0ba38.webp",
+    "896fa418-f5cf-44e0-abc6-4921c2248dc0": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/c87fde1a0491662a51c8d5202807ff2929983df1d241685fae999008b62c76ec.webp",
+    "968bd7d6-3afb-45ca-91b8-3dedff5c0534": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/72d7d661d9a033b3965537541e14200fab5e5694b7f3381712937ea4eb0e1257.webp",
+    "96d22c87-c964-4998-8664-fcc62143216a": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/64c100e5dd83a41cabfbb3935baa17fa54bd76a8bc294295ad460d2b28ec3947.webm",
+    "98700b4b-45d7-4b3b-9434-c324a5610d2d": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/01e2320231ac0f613339ca15e92d7f382a5e62c4490bb41e3bb3942d5132cea6.webm",
+    "9d4991e1-ae59-4f3f-8b33-d6341cd86292": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/9befc9e2b8c557cd525d438d5f8c68ae8df6ec661dace216939a29151e7726df.webp",
+    "9de9587d-f5cc-43e2-a405-f62b4ec4714c": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/acfb9882b19e358e920d83ddf5253c8c8bf878ca75068221b85bd6fa1969135d.webp",
+    "a3808364-2fc0-45a0-be91-c7ca33a061dd": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/950d644df8fcb73e0d1cc25c0cf8aeb281e16f2acef58b4e2213cda7442c35f1.webp",
+    "a9355adf-a2f9-4cc0-b60c-78f2538b46fd": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/b693875d6d546e476d67fecbb755396783ca2b714b13d7bc8d76ae7e9125edfa.webp",
+    "a9cfae47-0bce-4705-9eca-093039c4a969": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/a590a520f5b232ca48cfab1574e53e1a4b88ba80fecf461b501f7bed55b921c9.webp",
+    "ab8b9cc8-226a-4642-afd8-d0a89eda2f71": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/f5228ab26c299bce963ec150a662ad90424ff5171b4734c22d03d9776beebdac.webp",
+    "abcef78e-e0e7-45f5-8117-90be59b02ce7": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/f0b3cdb87a6166be6ed20c99ae35b8a18a816caa5003d9042688c6251f08825c.webp",
+    "b19982f6-e1d7-406d-a7cb-dbfb8bb6d0bf": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/2ce348d4ca31d5d4e0ce3d874201baba6f0858d3fde70d97a327dd6f71559518.webp",
+    "b74dd5ec-442b-4a58-8765-912b33f1b60b": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/f7b94eeaa068fe7d48f504205c455aeb6df857691ac4e11e6176f0dbb31dd346.webp",
+    "b7db2b78-0488-454c-a021-cc6bc99874b6": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/becc362e2b2e8ae4d3719dcdabb3a5b47e61f0bd6f48e4ef0e5edcbbdee7e734.webp",
+    "c08e2996-f9a6-4b94-a616-c78368725927": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/31c74e105ecfcf6d49a6c8429f1388ddcc65d0e7f525419402628f971f7d00dd.webp",
+    "c7297884-27b6-4d03-9df4-6b6bc6c1dedc": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/fdd4dcbd91cb35f07090807f637d6b0676504f79c660a01ea38c3dfe8c9e349e.webp",
+    "c7352e93-dae0-4291-8e55-a0668b7f3c13": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/b59c5778111bd860e2c761e5d6dcc131f0944c3a8d2d378934eefa1e09e9fe23.webp",
+    "cb1463fd-a527-46ff-a6df-58d73d1168c4": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/34797cd8012b323c274e88cf47d4e47389eba2fd430ae73a76fb04fda1940407.webp",
+    "cb3f881a-9db5-4804-a381-817854be48e8": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/af134269fa09fac4a71dd60e6ffcd47663090bedc4367aa3c6b813bfb92cd432.webp",
+    "d154851c-a732-496a-8cf4-9bff4a687006": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/fb64cb052e9dc2b9c53e12fc9be3d32974b866fde0437a3783200e64e59d0535.webp",
+    "dcf491a6-b4f0-439e-be17-9db5a78f4a3a": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/a9ee94848548ba1653af2edf157e3149cf75aa19546ff8283f7473ca095af3fb.webp",
+    "e5a3e7ab-c1e0-4e62-ae56-a4d5eb17be64": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/2bd379768fe3e4c3b212f2f67a6846bdefccf2d8ae996a0f357ee7344343b900.webp",
+    "e9f92ae7-867b-42de-93cc-e9e9f63a50c3": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/f53235c713ea0123ebd0910e09794ad6aa817e5f8601a4a6f15425e36b33c34c.webm",
+    "eb23daa3-a942-4e43-8cec-b906204e7ac9": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/d97a28606e02b17b0bb2b56913f811d642b80350e43e81dfaa85d6bfbd8f69d2.webp",
+    "ebdb7d1e-6d5b-4956-b81f-8a27a2f208ae": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/39374f87c31c1841f3d237783d882e3672b4e0394c856508c93ea307646d3555.webp",
+    "ec8398ed-4595-4169-8ca1-9c973d2d5dc8": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/1c3a68af573483fcfaf69be18f480b8a489b87798bafba494e1a993d8baef049.webp",
+    "f1914da3-7154-4e5c-8340-2c194ab1aaf0": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/e455b99de4dbd87aa9d221b5f96c35de2a0a7cef3c67b9de968e44308aba0d2e.webm",
+    "f3166cd5-e17b-4935-b14d-305a9f1724f9": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/8ad6fe7f3c77235d8967ae12c83375ea7590a2a04cd581699135a39e4efe5bd1.webp",
+    "f3a6fbe4-fd19-4a21-b599-efbb47b17057": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/855ead3217bf94ffb7b1f0e9663d53a94baae111793bb2a50ec45271660b9849.webm",
+    "f400be97-8feb-45fd-9c08-3d1ceedda792": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/1477687710ddebaa57a0ea858c1c18f2386d61444897ea825c3936c6fdfc653b.webp",
+    "fad3a57d-b883-4342-bc43-62a30d69ccb7": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/e44090a2d21ee4b1570c01931747b281e00044d9af5a9ffaf61dd9050d673415.webp",
+    "fdd96462-df46-4aa4-8eaf-5e9828fe6d95": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/aca12453bdeefc30e9789d80383df1506022d800af32c080a8fb0badd910fdba.webp",
+    "fdf63b83-5b32-4254-a35d-93577cbe32c7": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/500e2c13610cf651a85041220cbe29c6cefc01348a83c27de73ff356b815a2b4.webp",
+    "feb56acc-5542-49d7-bc16-269b5ba80c39": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/74f4c49d24b552ea712a75fe6bbd7895afeabc457a153f195f425539b7b57759.webp",
+    "ff69ab15-91c8-4f5b-985f-39ad6e6b63c7": "media/photobank/a34b23a3-25a8-41f8-a5e2-8654f5a41b0f/web-v1/14ca02b61cef527f1684ad6221818d811a31ee1840f4cea2f2d0bb312f7f7cbd.webp"
+  }
+}
