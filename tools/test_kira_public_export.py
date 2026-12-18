@@ -19,6 +19,7 @@ class SnapshotTest(unittest.TestCase):
         for item in self.soup.select("[data-crm-media-id]"):
             del item["data-crm-media-id"]
         for i, image in enumerate(self.soup.select(".media-group-card img")[:2], 1):
+            image.attrs.pop("data-crm-original-key", None)
             image["src"] = f"https://storage.yandexcloud.net/abhazbereg-media/media/hotels/{k.SLUG}/photo-{i:02}.jpg"
         self.page = str(self.soup)
         keys = [k.media_key(item) for item in self.soup.select(".media-group-card img")][:2]

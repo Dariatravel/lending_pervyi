@@ -49,8 +49,12 @@ PROJECTS = {
                   "https://abhazbereg.online/api/public/arash-layout"),
     "heppi-lend": ("heppi-lend-domiki-dvuhetazhnye-3313", "808e3ce6-b4c4-4766-bdd3-f452b160fa86",
                   "https://abhazbereg.online/api/public/heppi-lend-layout"),
+    "parus": ("parus-vidovoy-otel-s-basseynom-i-stolovoy-2602", "480cc7b1-153f-4b56-90ec-5bbeb1f29215",
+                  "https://abhazbereg.online/api/public/parus-layout"),
+    "lazurit": ("lazurit-novyy-otel-s-zavtrakami-2583", "a34b23a3-25a8-41f8-a5e2-8654f5a41b0f",
+                  "https://abhazbereg.online/api/public/lazurit-layout"),
 }
-CARD_ONLY_SLUGS = {PROJECTS[name][0] for name in ("regina-first", "regina-second", "arash", "heppi-lend")}
+CARD_ONLY_SLUGS = {PROJECTS[name][0] for name in ("regina-first", "regina-second", "arash", "heppi-lend", "parus", "lazurit")}
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 
 
