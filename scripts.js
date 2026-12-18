@@ -274,7 +274,7 @@
   initDeferredAnalytics();
 
   const CDN_MEDIA_BASE = "https://media.xn--80aacbklan7f0b.xn--p1ai/media";
-  const ASSET_VERSION = "202612021548";
+  const ASSET_VERSION = "202612182014";
   const CATALOG_INDEX_URL = `/data/catalog-index.json?v=${ASSET_VERSION}`;
   const SCREENSHOT_REVIEW_GLOBAL_URL = `${CDN_MEDIA_BASE}/reviews/global.json?v=${ASSET_VERSION}`;
   /** Контракт `data-filter-*` и порядок URL не меняем; здесь описание групп для UI и поддержки. */
@@ -2299,63 +2299,55 @@
     return raw;
   }
 
-  function pickLocalVideoFallbackPoster(video) {
-    const grid = video.closest(".media-grid, .hotel-card__gallery, .hotel-media-section");
-    const img = grid?.querySelector("img[src]:not(.local-video-preview)");
-    if (img) return gallerySrcFromImage(img);
+  const videoCoverBase = "https://storage.yandexcloud.net/abhazbereg-media/media/video-covers/v1/";
+
+  async function videoCoverUrl(video) {
+    // Match the source file even when playback uses an optimized WebM.
+    const source = video.querySelector("source") || video;
+    const src = source.getAttribute("src") || source.dataset.videoSrc;
+    if (!src) return "";
+    const key = decodeURIComponent(new URL(src, location.href).pathname)
+      .replace(/^\/(abhazbereg-media\/)?/, "");
+    const id = video.dataset.crmMediaId;
+    if (key.startsWith("media/photobank/") && /^[a-f0-9-]{36}$/.test(id)) return videoCoverBase + id + ".jpg";
+    if (!key.startsWith("media/") || !window.crypto?.subtle) return "";
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+    return videoCoverBase + Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2, "0")).join("") + ".jpg";
+  }
+
+  async function loadVideoCover(video) {
+    const url = await videoCoverUrl(video).catch(() => "");
+    if (url) {
+      const probe = new Image();
+      probe.src = url;
+      try {
+        await probe.decode();
+        video.removeAttribute("data-gallery-poster");
+        video.poster = url;
+        return;
+      } catch { /* No generated cover yet. */ }
+    }
+    if (video.poster || video.dataset.galleryPoster || !video.paused || video.closest(".lightbox")) return;
+    // New files may be waiting for conversion. Show their own first frame.
     const src = gallerySrcFromVideo(video);
-    // Тот же ролик ниже на странице уже со своей обложкой — берём её: у части
-    // объектов кадр назван «…-source-poster.jpg», и угаданный «…-poster.jpg»
-    // отдавал 404 — верхнее превью было чёрным («Сухум» дом, 18.10.2026).
-    if (src) {
-      const twin = Array.from(document.querySelectorAll("video[poster]")).find(
-        (other) => other !== video && gallerySrcFromVideo(other) === src && !other.poster.startsWith("data:")
-      );
-      if (twin) return twin.getAttribute("poster");
+    if (!src || video.getAttribute("role") !== "button") return;
+    video.preload = "metadata";
+    video.src = src.split("#")[0] + "#t=0.1";
+  }
+
+  const videoObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      videoObserver.unobserve(entry.target);
+      loadVideoCover(entry.target);
     }
-    // Допблоки: рядом с видео нет фото, но пайплайн всегда кладёт
-    // <name>-poster.jpg рядом с <name>.mp4 — берём его по соглашению об именах.
-    if (/\.mp4(\?|$)/i.test(src)) return src.replace(/\.mp4(\?|$)/i, "-poster.jpg$1");
-    return "";
-  }
-
-  function applyLocalVideoPoster(video, posterUrl, kind) {
-    if (!video || !posterUrl) return;
-    if (video.dataset.posterReady === "frame") return;
-    video.poster = posterUrl;
-    video.dataset.posterReady = kind || "fallback";
-  }
-
-  function captureVideoFrameToPoster(targetVideo, probeVideo) {
-    const width = probeVideo.videoWidth;
-    const height = probeVideo.videoHeight;
-    if (!width || !height) return false;
-
-    try {
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      canvas.getContext("2d").drawImage(probeVideo, 0, 0, width, height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
-      if (dataUrl && dataUrl.length > 1200) {
-        targetVideo.poster = dataUrl;
-        targetVideo.dataset.posterReady = "frame";
-        return true;
-      }
-    } catch (error) {
-      /* tainted canvas (CORS) */
-    }
-
-    return false;
-  }
+  }, {rootMargin: "240px"}) : null;
 
   function wireLocalVideoPoster(video) {
-    if (!video || !video.classList.contains("local-video")) return;
-    if (video.dataset.posterWired === "1" || video.dataset.posterReady === "frame") return;
-
-    if (video.hasAttribute("data-gallery-poster") || video.poster) return;
+    if (!video?.classList.contains("local-video") || video.dataset.posterWired) return;
     video.dataset.posterWired = "1";
-    applyLocalVideoPoster(video, pickLocalVideoFallbackPoster(video), "fallback");
+    if (videoObserver) videoObserver.observe(video);
+    else loadVideoCover(video);
   }
 
   function revealGalleryMedia(node) {
@@ -3566,7 +3558,7 @@
           video.playsInline = true;
           video.src = resolvedUrl;
           if (deferred && !video.dataset.galleryPoster) {
-            const poster = item.details?.poster || item.poster || pickLocalVideoFallbackPoster(video);
+            const poster = item.details?.poster_url || item.details?.poster || item.poster;
             if (poster) video.dataset.galleryPoster = poster;
           }
           fragment.appendChild(video);
@@ -5810,6 +5802,13 @@
           button.type = "button";
           figure.classList.add("hotel-video-tile");
           button.textContent = "Смотреть видео";
+          if (/^[a-f0-9-]{36}$/.test(item.id)) {
+            const cover = new Image();
+            cover.alt = "Смотреть видео";
+            cover.style.cssText = "width:100%;height:100%;object-fit:cover";
+            cover.onload = () => button.replaceChildren(cover);
+            cover.src = videoCoverBase + item.id + ".jpg";
+          }
           button.addEventListener("click", () => {
             const video = document.createElement("video");
             video.controls = true;
