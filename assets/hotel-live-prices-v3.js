@@ -90,7 +90,8 @@
       const tariff=offers[0];if (tariff) count++;
       const row=element('tr',''),room=element('th',category.category);room.scope='row';row.append(room);
       const mealLabel = hotel === 'gega' ? publishedMeal || tariff?.meal : tariff?.meal;
-      row.append(element('td',tariff?[tariff.name,mealLabel,tariff.notes].filter(Boolean).join('. '):'Нет предложения для выбранного состава и питания'));
+      const mealText = hotel === 'ainlan' && tariff?.name === mealLabel ? '' : mealLabel;
+      row.append(element('td',tariff?[tariff.name,mealText,tariff.notes].filter(Boolean).join('. '):'Нет предложения для выбранного состава и питания'));
       const price=element('td',tariff?`${new Intl.NumberFormat('ru-RU').format(tariff.price)} ₽`:'Уточнить');
       if (three && tariff) {
         row.children[1].append(element('div', 'За 3 ночи ' + new Intl.NumberFormat('ru-RU').format(tariff.total) + ' ₽'));

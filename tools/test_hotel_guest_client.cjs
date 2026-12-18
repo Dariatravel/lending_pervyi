@@ -73,9 +73,10 @@ function harness(hotel = 'shambala', date = '2026-11-24') {
     const h=harness('ainlan');
     const data=h.data(5500);
     data.nights=3;
-    data.categories.forEach(c=>{c.tariffs[0].total=16500;});
+    data.categories.forEach(c=>{c.tariffs[0].total=16500;c.tariffs[0].name='Без питания';});
     h.requests[0].resolve(data);await flush();
     assert.match(h.status.textContent,/от трёх ночей/);
+    assert.doesNotMatch(h.output.textContent,/Без питания\. Без питания/);
     assert.equal(h.price().replace(/\s/g,''),'5500₽');assert.match(h.output.textContent.replace(/\s/g,''),/16500₽/);
     h.submit();h.requests[1].resolve(h.data(6100));await flush();
     assert.equal(h.status.hidden,true);
