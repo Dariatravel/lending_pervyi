@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T07:22:32.807358+00:00",
+  "generated_at": "2026-12-18T12:59:36.217276+00:00",
   "schema_version": 1,
   "source": "local-sync",
   "listings_total": 260,
@@ -51854,7 +51854,9 @@
             "tv",
             "five-plus"
           ],
-          "stay": []
+          "stay": [
+            "pets"
+          ]
         }
       },
       "id": 1016,
