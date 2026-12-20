@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-18T19:12:14.191009+00:00",
+  "generated_at": "2026-12-20T10:22:30.943438+00:00",
   "schema_version": 1,
   "source": "local-sync",
-  "listings_total": 260,
-  "listings_hotels": 207,
+  "listings_total": 259,
+  "listings_hotels": 206,
   "listings_kvartira": 53,
   "listings": [
     {
@@ -43420,7 +43420,7 @@
       "published_at": "2026-01-28",
       "has_video": false,
       "cover_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/rita-domiki-i-apartamenty-s-pitaniem-3171.jpg",
-      "is_active": true,
+      "is_active": false,
       "details": {
         "lead": "Алахадзы. пляж галечный 2 минуты, вместимость 4-5 человек.",
         "sections": [
