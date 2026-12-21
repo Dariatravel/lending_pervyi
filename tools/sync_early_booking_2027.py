@@ -32,6 +32,16 @@ def read_statuses(book):
     return {key: value for key, value in statuses.items() if key not in duplicates}
 
 
+# Подтверждено вручную для летнего сезона 2027 до обновления таблицы.
+MANUAL_2027 = {
+    "apsa-park-otel-v-zapovednike-2611",
+    "regina-otel-vtoroy-korpus-4987",
+    "regina-pervyy-korpus-otel-s-zavtrakami-4957",
+    "san-amra-lyuks-nomera-s-vidom-na-more-2631",
+    "studio-san-amra-studiya-na-plyazhe-4270",
+}
+
+
 def refresh(statuses, mapping, previous):
     mapped_names = {normalized(name) for names in mapping.values() for name in names}
     if len(mapped_names & statuses.keys()) < len(mapped_names) * 0.9:
@@ -48,7 +58,7 @@ def refresh(statuses, mapping, previous):
             result.add(slug)
         else:
             result.discard(slug)
-    return sorted(result), missing
+    return sorted(result | MANUAL_2027), missing
 
 
 def main():
