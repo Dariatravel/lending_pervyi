@@ -23,10 +23,10 @@ class GuestPageTest(unittest.TestCase):
         media = [{"kind": "photo", "source_url": "https://example.org/one.jpg",
                   "category_title": "Домик", "category_badge": "<вид>"},
                  {"kind": "photo", "source_url": "https://example.org/two.jpg"}]
-        conditions = dict.fromkeys(export.PUBLIC_CONDITIONS)
+        conditions = dict.fromkeys((*export.PUBLIC_CONDITIONS, "Уборка"))
         conditions["Заезд с"] = "14"
         sample = dict(hotel_id=export.HOTEL, slug=export.SLUG, guest_title=None, guest_address=None,
-                      guest_description=None, guest_nearby=None, media=[], groups=[], conditions=conditions, prices=None)
+                      guest_summary=None, guest_highlights=None, guest_description=None, guest_nearby=None, media=[], groups=[], conditions=conditions, prices=None)
         with TemporaryDirectory() as folder:
             snapshot = Path(folder, "sample.json")
             snapshot.write_text(json.dumps(sample))
@@ -38,13 +38,12 @@ class GuestPageTest(unittest.TestCase):
         soup = self.page("kira-gostevoy-kompleks-2725")
         main = soup.select_one(".hotel-site-concept__detail-main")
         self.assertEqual([el.text.strip() for el in main.select("h2")],
-                         ["Об объекте", "Фото и видео", "Отель", "✔️ Рядом", "✔️ВАЖНО:"])
-        self.assertEqual(main.select_one(".media-group-badge").text, "<вид>")
-        self.assertEqual(len(main.select(".media-group-card")), 2)
-        self.assertEqual(len(main.select(".media-grid img")), 2)
+                         ["Фото и видео", "✔️ВАЖНО:"])
+        self.assertFalse(main.select(".media-group-card, .media-grid img"))
+        self.assertNotIn("Короткий текст", main.text)
         self.assertTrue(soup.select_one("#prices + .guest-conditions"))
         self.assertIn("14:00", soup.select_one(".guest-conditions").text)
-        self.assertIn("4000", soup.select_one("#prices").text)
+        self.assertNotIn("4000", soup.select_one("#prices").text)
 
     def test_other_objects_keep_original_layout(self):
         soup = self.page("drugoy-obekt")
@@ -73,7 +72,8 @@ class GuestPageTest(unittest.TestCase):
         with TemporaryDirectory() as folder, patch.object(export, "SNAPSHOT", Path(folder, export.SLUG + ".json")):
             def render():
                 return render_detail_page("hotel", slug, "", "", parsed, media, "/hotels/" + slug + "/")
-            self.assertIn("Описание из Telegram.", render())
+            with self.assertRaises(FileNotFoundError):
+                render()
             export.snapshot_path(slug).write_text(json.dumps(sample))
             page = render()
             self.assertNotIn("Описание из Telegram.", page)
@@ -86,10 +86,10 @@ class GuestPageTest(unittest.TestCase):
             self.assertEqual([image["src"].split("/")[-1] for image in gallery.select("img")], ["photo-01.jpg"])
             self.assertEqual(export.apply_snapshot(page, sample, slug), page)
             partial = dict(sample, guest_title=None, guest_address=None, prices=None, media=[], groups=[])
-            restored = export.keep_last_published_fields(partial, sample)
-            self.assertEqual(restored, sample)
-            self.assertEqual(export.apply_snapshot(page, restored, slug), page)
-            export.snapshot_path(slug).write_text(json.dumps(restored))
+            cleared = export.apply_snapshot(page, partial, slug)
+            self.assertNotIn("4500", cleared)
+            self.assertNotIn("photo-01.jpg", cleared)
+            self.assertEqual(export.apply_snapshot(cleared, partial, slug), cleared)
             self.assertEqual(render(), page)
             other = render_detail_page("hotel", "other-hotel", "", "", parsed, media, "/hotels/other-hotel/")
             self.assertIn("Описание из Telegram.", other)
