@@ -76,3 +76,29 @@ test("Все 17 карточек, проверка цен и перезапис�
     }
   } finally {global.fetch=original; delete global.document; delete global.location;}
 });
+
+test("Раннее бронирование выделяется при открытии и замене цен из CRM", async () => {
+  const script = readFileSync("scripts.js", "utf8");
+  const block = script.slice(script.indexOf("/* Выделение раннего бронирования"),script.indexOf("/* Виртуальный 3D-тур:"));
+  const dom = new JSDOM('<div id="prices">Раннее бронирование 2027</div>',{runScripts:"outside-only"});
+  const doc = dom.window.document;
+  const observers = [];
+  dom.window.MutationObserver = class extends dom.window.MutationObserver {
+    constructor(callback) { super(callback); observers.push(this); }
+  };
+  try {
+    await new Promise(resolve => dom.window.addEventListener("load",resolve,{once:true}));
+    dom.window.eval(block);
+    const prices = doc.querySelector("#prices");
+    assert.equal(prices.querySelector("strong.early-booking-emphasis").textContent,"Раннее бронирование 2027");
+    const line = doc.createElement("li");
+    line.textContent = "Июль · раннее бронирование";
+    prices.replaceChildren(line);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(prices.querySelector("strong.early-booking-emphasis").textContent,"раннее бронирование");
+    assert.equal(prices.textContent,"Июль · раннее бронирование");
+  } finally {
+    observers.forEach(observer => observer.disconnect());
+    dom.window.close();
+  }
+});

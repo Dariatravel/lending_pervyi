@@ -6385,7 +6385,7 @@
       const fragment = document.createDocumentFragment();let start = 0;
       for (const match of text.matchAll(pattern)) {
         fragment.append(document.createTextNode(text.slice(start,match.index)));
-        const strong = createElement('strong');strong.className = 'early-booking-emphasis';
+        const strong = document.createElement('strong');strong.className = 'early-booking-emphasis';
         strong.textContent = match[0];fragment.append(strong);start = match.index + match[0].length;
       }
       fragment.append(document.createTextNode(text.slice(start)));node.replaceWith(fragment);
