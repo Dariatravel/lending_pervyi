@@ -223,15 +223,19 @@ def check_size_budgets(base_url: str, timeout: int) -> tuple[list[dict[str, obje
     size = len(body) if status == 200 else 0
     if status == 200 and not body.startswith(b"\x1f\x8b"):
         size = len(gzip.compress(body, compresslevel=9))
-    results.append({"name": "index_html_gzip", "url": index_url, "bytes": size, "budget": SIZE_BUDGETS["index_html_gzip"]})
-    if status != 200 or size > SIZE_BUDGETS["index_html_gzip"]:
+    results.append({"name": "index_html_gzip", "url": index_url, "status": status, "bytes": size, "budget": SIZE_BUDGETS["index_html_gzip"]})
+    if status != 200:
+        errors.append(f"index.html: HTTP {status}; размер не проверен")
+    elif size > SIZE_BUDGETS["index_html_gzip"]:
         errors.append(f"index.html gzip {size} байт, лимит {SIZE_BUDGETS['index_html_gzip']}")
     for name, path in (("styles_min_css", "/styles.min.css"), ("scripts_min_js", "/scripts.min.js")):
         url = urljoin(base_url.rstrip("/") + "/", path.lstrip("/"))
         asset_status, asset_body = fetch_bytes(url, timeout)
         asset_size = len(asset_body)
-        results.append({"name": name, "url": url, "bytes": asset_size, "budget": SIZE_BUDGETS[name]})
-        if asset_status != 200 or asset_size > SIZE_BUDGETS[name]:
+        results.append({"name": name, "url": url, "status": asset_status, "bytes": asset_size, "budget": SIZE_BUDGETS[name]})
+        if asset_status != 200:
+            errors.append(f"{path}: HTTP {asset_status}; размер не проверен")
+        elif asset_size > SIZE_BUDGETS[name]:
             errors.append(f"{path} {asset_size} байт, лимит {SIZE_BUDGETS[name]}")
     return results, errors
 
