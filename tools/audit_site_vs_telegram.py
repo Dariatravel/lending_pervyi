@@ -27,6 +27,9 @@ import json
 import os
 import re
 import sys
+import copy
+import html
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -105,6 +108,25 @@ def tariff_report_label(row: dict, telegram_text: str) -> str:
     return tariff_summary(current, expected)
 
 
+def published_price_row(row: dict) -> dict:
+    """Цены для сверки берём из опубликованной карточки, не из снимка."""
+    url = row.get("page_url")
+    if not url:
+        kind = "hotels" if row.get("source_kind") == "hotel" else "kvartira"
+        url = f"https://xn--80aacbklan7f0b.xn--p1ai/{kind}/{row['slug']}/"
+    url = url.replace("абхазберег.рф", "xn--80aacbklan7f0b.xn--p1ai")
+    with urllib.request.urlopen(url, timeout=30) as response:
+        page = response.read().decode("utf-8")
+    block = re.search(r'<ul[^>]*class="price-card__seasons"[^>]*>(.*?)</ul>', page, re.S)
+    if not block:
+        raise ValueError(f"{url}: опубликованный блок цен не найден; сверка цен не выполнена")
+    lines = [html.unescape(re.sub(r"<[^>]+>", "", line)).strip()
+             for line in re.findall(r"<li[^>]*>(.*?)</li>", block.group(1), re.S)]
+    result = copy.deepcopy(row)
+    result.setdefault("details", {})["prices"] = lines
+    return result
+
+
 async def run(limit: int) -> int:
     load_env_files()
     api_id = int(os.getenv("TELEGRAM_API_ID", str(DEFAULT_API_ID)))
@@ -175,7 +197,10 @@ async def run(limit: int) -> int:
                         else:
                             orphaned.append(f"{label} — пост удалён, замены нет (объект на сайте висит)")
                         continue
-                    parts = notification_mismatch_parts(rows.get(item.key), message.message or "")
+                    published = rows[item.key]
+                    if item.slug not in LIVE_PRICE_SLUGS:
+                        published = await asyncio.to_thread(published_price_row, published)
+                    parts = notification_mismatch_parts(published, message.message or "")
                     if parts:
                         # Пост правили только что — часовой автосинк ещё не успел.
                         # Такое не расхождение, а очередь: иначе утренний отчёт
@@ -185,7 +210,7 @@ async def run(limit: int) -> int:
                             pending.append(f"{item.title} — пост правлен {edited_at.astimezone().strftime('%H:%M')}, ждёт автосинка — {item.telegram_url}")
                         else:
                             if "цены сайта" in parts:
-                                parts = [tariff_report_label(rows[item.key], message.message or "")
+                                parts = [tariff_report_label(published, message.message or "")
                                          if part == "цены сайта" else part for part in parts]
                             parts = [part for part in parts if part]
                             if not parts:

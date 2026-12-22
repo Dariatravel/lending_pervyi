@@ -18,17 +18,22 @@ jobs:
         with:
           python-version: "3.11"
       - name: Check production pages
+        id: production
         run: python tools/post_deploy_smoke.py
 
       # Отдельно следим за страницами, которые Вебмастер показывает в топе:
       # код ответа, скорость, title, canonical, запрет индексации.
       - name: Check key pages from Yandex Webmaster
+        id: pages
+        if: ${{ !cancelled() }}
         run: python tools/webmaster_recommended_pages_check.py --strict
 
       # Фото и видео из комментариев («Дополнительные материалы») заливаются
       # отдельно от галереи объекта, поэтому битая ссылка тут заметна только
       # гостю. Проверяем их каждым прогоном смоука.
       - name: Check supplemental media
+        id: media
+        if: ${{ !cancelled() }}
         run: python tools/check_supplemental_media_prod.py
 
       - name: Upload health report
@@ -37,7 +42,9 @@ jobs:
         with:
           retention-days: 14
           name: webmaster-pages-health
-          path: output/webmaster_pages_health.txt
+          path: |
+            output/webmaster_pages_health.txt
+            output/post-deploy-smoke-*.json
           if-no-files-found: ignore
 
       # До 05.09.2026 смоук падал молча: истёкший сертификат медиа-домена
@@ -48,16 +55,10 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_REPORT_CHAT_ID: ${{ secrets.TG_REPORT_CHAT_ID }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          if [ -z "$TG_BOT_TOKEN" ] || [ -z "$TG_REPORT_CHAT_ID" ]; then
-            echo "TG_BOT_TOKEN/TG_REPORT_CHAT_ID не заданы — уведомление пропущено."
-            exit 0
-          fi
-          MSG=$(printf '🚨 Проверка прода (smoke) упала — сайт может отдавать гостям ошибки.\n\nПодробности: %s' "$RUN_URL")
-          curl -sS "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TG_REPORT_CHAT_ID}" \
-            --data-urlencode "text=${MSG}" >/dev/null
-          echo "Уведомление отправлено."
+          SMOKE_OUTCOME: ${{ steps.production.outcome }}
+          PAGES_OUTCOME: ${{ steps.pages.outcome }}
+          MEDIA_OUTCOME: ${{ steps.media.outcome }}
+        run: python tools/notify_smoke_failure.py
 
       # Та же тревога — дежурному агенту на Mac mini (см. .github/actions/incident).
       - name: Передать инцидент дежурному
@@ -65,7 +66,7 @@ jobs:
         uses: ./.github/actions/incident
         with:
           source: сайт
-          text: "Post-deploy smoke упал — сайт может отдавать гостям ошибки. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          text: "Проверка сайта выявила проблему; причина и результаты шагов — в отчёте. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           key: сайт-smoke
           url: ${{ secrets.INCIDENT_WEBHOOK_URL }}
           secret: ${{ secrets.INCIDENT_WEBHOOK_SECRET }}
