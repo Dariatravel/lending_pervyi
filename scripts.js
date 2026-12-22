@@ -1,4 +1,8 @@
 (() => {
+  const createElement = (tag) => document.createElement(tag);
+  const selectOne = (selector) => document.querySelector(selector);
+  const selectAll = (selector) => document.querySelectorAll(selector);
+  const byId = (id) => document.getElementById(id);
   const body = document.body;
   if (!body) return;
   const catalogMediaClass = "catalog-card__media-wrap";
@@ -108,7 +112,7 @@
   function applyCatalogRobotsPolicy() {
     const path = window.location.pathname || "/";
     if (!/^\/(?:kvartira\/)?$/.test(path)) return;
-    const tag = document.querySelector('meta[name="robots"]');
+    const tag = selectOne('meta[name="robots"]');
     if (!tag) return;
     const base = String(tag.getAttribute("content") || "");
     // Страница закрыта от индексации в самом HTML — не переоткрываем её.
@@ -137,21 +141,21 @@
 
   function initListingPageShareLink() {
     const match = window.location.pathname.match(/^\/(?:hotels|kvartira)\/([^/]+)\/?$/);
-    if (!match || document.getElementById("copy-listing-link")) return;
+    if (!match || byId("copy-listing-link")) return;
 
-    const topline = document.querySelector(".hotel-card__topline");
+    const topline = selectOne(".hotel-card__topline");
     const catalogBtn = topline?.querySelector(".save-button");
     if (!topline || !catalogBtn) return;
 
     let actions = topline.querySelector(".hotel-card__topline-actions");
     if (!actions) {
-      actions = document.createElement("div");
+      actions = createElement("div");
       actions.className = "hotel-card__topline-actions";
       catalogBtn.replaceWith(actions);
       actions.appendChild(catalogBtn);
     }
 
-    const btn = document.createElement("button");
+    const btn = createElement("button");
     btn.type = "button";
     btn.className = "save-button";
     btn.id = "copy-listing-link";
@@ -185,8 +189,8 @@
 
   function initMetrika() {
     setupMetrikaQueue();
-    if (!document.querySelector(`script[src*="mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}"]`)) {
-      const script = document.createElement("script");
+    if (!selectOne(`script[src*="mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}"]`)) {
+      const script = createElement("script");
       script.async = true;
       script.src = `https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}`;
       document.head.appendChild(script);
@@ -211,8 +215,8 @@
 
   function initGA4() {
     setupGA4Queue();
-    if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${GA4_ID}"]`)) {
-      const script = document.createElement("script");
+    if (!selectOne(`script[src*="googletagmanager.com/gtag/js?id=${GA4_ID}"]`)) {
+      const script = createElement("script");
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
       document.head.appendChild(script);
@@ -390,7 +394,7 @@
 
     function restoreCardsToGrid() {
       if (!grid) return;
-      const cards = Array.from(document.querySelectorAll(catalogCardsSelector));
+      const cards = Array.from(selectAll(catalogCardsSelector));
       cards.sort((a, b) => {
         const ai = Number(a.dataset.catalogAnchorIndex || cardAnchorIndex.get(a) || 0);
         const bi = Number(b.dataset.catalogAnchorIndex || cardAnchorIndex.get(b) || 0);
@@ -409,7 +413,7 @@
       if (!wrap) return;
       let badge = wrap.querySelector(".catalog-card__badge--rank");
       if (!badge) {
-        badge = document.createElement("span");
+        badge = createElement("span");
         badge.className = "catalog-card__badge catalog-card__badge--rank";
         wrap.insertBefore(badge, wrap.firstChild);
       }
@@ -419,12 +423,12 @@
 
     function appendRegionBlock(parent, label, cards, startRank) {
       if (!cards.length) return startRank;
-      const region = document.createElement("h2");
+      const region = createElement("h2");
       region.className = "podborki-region";
       region.textContent = label;
       parent.appendChild(region);
 
-      const regionGrid = document.createElement("div");
+      const regionGrid = createElement("div");
       regionGrid.className = "catalog-grid podborki-catalog-grid";
       let rank = startRank;
       cards.forEach((card) => {
@@ -734,7 +738,7 @@
   let screenshotReviewBank = null;
   let screenshotReviewBankPromise = null;
 
-  const lightbox = document.createElement("div");
+  const lightbox = createElement("div");
   lightbox.className = "lightbox";
   lightbox.setAttribute("hidden", "");
   lightbox.innerHTML = `
@@ -899,7 +903,7 @@
   }
 
   function collectObjectGalleryItems() {
-    const grids = document.querySelectorAll(
+    const grids = selectAll(
       ".hotel-site-concept .media-grid, .hotel-site-concept .comment-media-grid, .hotel-site-concept .comment-review-grid, .blog-article__media-gallery"
     );
     if (!grids.length) return [];
@@ -1013,11 +1017,11 @@
     lightboxImage.alt = "";
 
     if (item.type === "video" && lightboxVideo) {
-      const source = document.createElement("source");
+      const source = createElement("source");
       source.src = item.src;
       lightboxVideo.appendChild(source);
       if (item.fallback) {
-        const fallback = document.createElement("source");
+        const fallback = createElement("source");
         fallback.src = item.fallback;
         lightboxVideo.appendChild(fallback);
       }
@@ -1025,7 +1029,7 @@
       lightboxVideo.hidden = false;
       const itemKey = normalizeGallerySrc(item.src);
       const gridVideo = Array.from(
-        document.querySelectorAll(
+        selectAll(
           ".hotel-site-concept .media-grid video.local-video, .hotel-site-concept .comment-media-grid video.local-video, .hotel-site-concept .comment-review-grid video.local-video, .blog-article__media-gallery video"
         )
       ).find((node) => {
@@ -1430,14 +1434,14 @@
     if (!scroller) return;
     const fragment = document.createDocumentFragment();
     reviews.forEach((review) => {
-      const item = document.createElement("div");
+      const item = createElement("div");
       item.className = "review-item";
 
-      const head = document.createElement("p");
+      const head = createElement("p");
       head.className = "review-head";
       head.textContent = String(review.name || "").toUpperCase();
 
-      const text = document.createElement("p");
+      const text = createElement("p");
       text.className = "review-text";
       text.textContent = cleanReviewTextForDisplay(review.text || "");
 
@@ -1448,19 +1452,19 @@
   }
 
   function createObjectReviewCard(review) {
-    const card = document.createElement("article");
+    const card = createElement("article");
     card.className = "review-card";
 
-    const top = document.createElement("div");
+    const top = createElement("div");
     top.className = "review-card__top";
 
-    const author = document.createElement("strong");
+    const author = createElement("strong");
     author.textContent = String(review.name || "Гость").toUpperCase();
 
-    const kind = document.createElement("span");
+    const kind = createElement("span");
     kind.textContent = "Гость";
 
-    const text = document.createElement("p");
+    const text = createElement("p");
     text.textContent = cleanReviewTextForDisplay(review.text || "");
 
     top.append(author, kind);
@@ -1500,15 +1504,15 @@
     if (!grid.id) grid.id = `reviews-grid-${Math.random().toString(36).slice(2, 8)}`;
     let nav = panel.querySelector(".reviews-carousel-nav");
     if (!nav) {
-      nav = document.createElement("div");
+      nav = createElement("div");
       nav.className = "reviews-carousel-nav";
-      const prev = document.createElement("button");
+      const prev = createElement("button");
       prev.type = "button";
       prev.className = "reviews-carousel-nav__btn";
       prev.setAttribute("aria-label", "Предыдущие отзывы");
       prev.setAttribute("aria-controls", grid.id);
       prev.textContent = "‹";
-      const next = document.createElement("button");
+      const next = createElement("button");
       next.type = "button";
       next.className = "reviews-carousel-nav__btn";
       next.setAttribute("aria-label", "Следующие отзывы");
@@ -1542,7 +1546,7 @@
   }
 
   function renderObjectReviewPanels(context, objectPool) {
-    const panels = Array.from(document.querySelectorAll(".reviews-panel"));
+    const panels = Array.from(selectAll(".reviews-panel"));
     if (!panels.length || !objectPool.length) return false;
     let hydrated = false;
     const poolKey = `${context.slug || window.location.pathname}:${objectPool.length}`;
@@ -1951,17 +1955,17 @@
     const slug = row?.slug || extractObjectSlugFromPathname();
     const title =
       row?.title ||
-      document.querySelector(".hotel-hero-v2 h1")?.textContent?.trim() ||
-      document.querySelector(".hotel-site-concept__intro h1")?.textContent?.trim() ||
-      document.querySelector("h1")?.textContent?.trim() ||
+      selectOne(".hotel-hero-v2 h1")?.textContent?.trim() ||
+      selectOne(".hotel-site-concept__intro h1")?.textContent?.trim() ||
+      selectOne("h1")?.textContent?.trim() ||
       "";
     const summarySource = [
       row?.summary,
       row?.excerpt,
       row?.details?.lead,
-      document.querySelector(".hotel-hero-v2 .lead")?.textContent,
-      document.querySelector(".hotel-card__description")?.textContent,
-      document.querySelector(".location")?.textContent,
+      selectOne(".hotel-hero-v2 .lead")?.textContent,
+      selectOne(".hotel-card__description")?.textContent,
+      selectOne(".location")?.textContent,
     ]
       .filter(Boolean)
       .join(" ");
@@ -1969,7 +1973,7 @@
     const locationText = cleanReviewFact(
       row?.location_text ||
         summaryLines.location ||
-        document.querySelector(".hotel-card__rating strong")?.textContent ||
+        selectOne(".hotel-card__rating strong")?.textContent ||
         ""
     );
     const beachText = cleanReviewFact(row?.beach_text || summaryLines.beach || "");
@@ -1993,7 +1997,7 @@
   function renderGenericReviews() {
     /* Не трогаем блоки с ручными отзывами из /data/guest-reviews.json (data-random-reviews). */
     const scrollers = Array.from(
-      document.querySelectorAll(".reviews-scroller:not([data-random-reviews])")
+      selectAll(".reviews-scroller:not([data-random-reviews])")
     );
     const genericPool = getGlobalReviewPool();
     if (!genericPool.length) return;
@@ -2012,11 +2016,11 @@
     const context = extractObjectReviewContext(row);
     const objectPool = getObjectReviewPool(context.slug);
     const pool = objectPool.length ? objectPool : getGlobalReviewPool();
-    document.querySelectorAll(".reviews-panel").forEach(panel => {
+    selectAll(".reviews-panel").forEach(panel => {
       panel.hidden = !pool.length;
       let label = panel.querySelector(".reviews-other-objects");
       if (!label && !objectPool.length && pool.length) {
-        label = document.createElement("p");
+        label = createElement("p");
         label.className = "reviews-other-objects";
         label.textContent = "Отзывы о других объектах";
         panel.prepend(label);
@@ -2025,7 +2029,7 @@
     });
     renderObjectReviewPanels(context, pool);
     const scrollers = Array.from(
-      document.querySelectorAll(".reviews-scroller:not([data-random-reviews])")
+      selectAll(".reviews-scroller:not([data-random-reviews])")
     );
     if (!pool.length) return;
 
@@ -2039,7 +2043,7 @@
       renderReviewItems(scroller, reviews);
       let label = scroller.previousElementSibling;
       if (!label?.classList.contains("reviews-other-objects")) {
-        label = document.createElement("p");
+        label = createElement("p");
         label.className = "reviews-other-objects";
         label.textContent = "Отзывы о других объектах";
         scroller.before(label);
@@ -2108,7 +2112,7 @@
       if (!link) return;
       const id = decodeURIComponent(link.getAttribute("href").slice(1));
       if (!id) return;
-      const target = document.getElementById(id);
+      const target = byId(id);
       if (!target) return;
       event.preventDefault();
       if (typeof history.pushState === "function") {
@@ -2118,7 +2122,7 @@
     });
 
     if (window.location.hash) {
-      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      const target = byId(decodeURIComponent(window.location.hash.slice(1)));
       if (target) {
         window.setTimeout(() => settleScrollTo(target), 150);
       }
@@ -2127,7 +2131,7 @@
 
   function getScreenshotReviewTargets() {
     return Array.from(
-      document.querySelectorAll(".reviews-panel, .reviews-scroller:not([data-random-reviews])")
+      selectAll(".reviews-panel, .reviews-scroller:not([data-random-reviews])")
     );
   }
 
@@ -2272,8 +2276,8 @@
   /** Локальные медиа уже лежат на сайте, поэтому только инициируем перезагрузку video после гидрации. */
   function absolutizeHotelSiteConceptMedia() {
     const roots = [
-      document.querySelector(".hotel-site-concept"),
-      document.querySelector(".site-concept"),
+      selectOne(".hotel-site-concept"),
+      selectOne(".site-concept"),
     ].filter(Boolean);
 
     roots.forEach((root) => {
@@ -2377,12 +2381,12 @@
   }
 
   function labelHotelGalleryVideos(root) {
-    if (!document.querySelector(".hotel-site-concept") || !location.pathname.startsWith("/hotels/")) return;
+    if (!selectOne(".hotel-site-concept") || !location.pathname.startsWith("/hotels/")) return;
     for (const video of root.querySelectorAll("video")) {
       if (!video.closest(".media-grid, .comment-media-grid, .comment-review-grid, .hotel-card__gallery, .hotel-media-section")) continue;
       let tile = video.closest(".video-embed, .hotel-video-tile");
       if (!tile) {
-        tile = document.createElement("span");
+        tile = createElement("span");
         video.before(tile);
         tile.append(video);
       }
@@ -2772,7 +2776,7 @@
   }
 
   function createTextNode(tag, text) {
-    const node = document.createElement(tag);
+    const node = createElement(tag);
     node.textContent = text || "";
     return node;
   }
@@ -2892,7 +2896,7 @@
   }
 
   function appendCardFacts(card, row) {
-    const desc = document.createElement("p");
+    const desc = createElement("p");
     const facts = formatCardFactLines(row);
     if (facts) {
       desc.className = "catalog-card__facts";
@@ -3008,23 +3012,23 @@
     const fragment = document.createDocumentFragment();
 
     rows.forEach((row) => {
-      const card = document.createElement("a");
+      const card = createElement("a");
       card.className = "catalog-card";
       card.href = pathnameFromUrl(row.page_url, `/hotels/${row.slug}/`);
       if (row.has_video) card.dataset.hasVideo = "1";
       applyFilterData(card, row.details?.filters);
 
-      const mediaWrap = document.createElement("div");
+      const mediaWrap = createElement("div");
       mediaWrap.className = catalogMediaClass;
 
       if (row.has_video) {
-        const badge = document.createElement("span");
+        const badge = createElement("span");
         badge.className = "catalog-card__badge";
         badge.textContent = "Видео";
         mediaWrap.appendChild(badge);
       }
 
-      const image = document.createElement("img");
+      const image = createElement("img");
       image.loading = "lazy";
       image.alt = row.title || "";
       image.src = pickCoverUrl(row);
@@ -3047,21 +3051,21 @@
     const fragment = document.createDocumentFragment();
 
     rows.forEach((row) => {
-      const card = document.createElement("a");
+      const card = createElement("a");
       card.className = "catalog-card";
       card.href = pathnameFromUrl(row.page_url, row.telegram_url || "/kvartira/");
 
-      const mediaWrap = document.createElement("div");
+      const mediaWrap = createElement("div");
       mediaWrap.className = catalogMediaClass;
 
       if (row.has_video) {
-        const badge = document.createElement("span");
+        const badge = createElement("span");
         badge.className = "catalog-card__badge";
         badge.textContent = "Видео";
         mediaWrap.appendChild(badge);
       }
 
-      const image = document.createElement("img");
+      const image = createElement("img");
       image.loading = "lazy";
       image.alt = row.title || "";
       image.src = pickCoverUrl(row);
@@ -3187,7 +3191,7 @@
   }
 
   function buildSimilarCatalogCard(row, sourceKind) {
-    const card = document.createElement("a");
+    const card = createElement("a");
     card.className = "catalog-card";
     card.href = pathnameFromUrl(
       row.page_url,
@@ -3195,17 +3199,17 @@
     );
     applyFilterData(card, row.details?.filters);
 
-    const mediaWrap = document.createElement("div");
+    const mediaWrap = createElement("div");
     mediaWrap.className = catalogMediaClass;
 
     if (row.has_video) {
-      const badge = document.createElement("span");
+      const badge = createElement("span");
       badge.className = "catalog-card__badge";
       badge.textContent = "Видео";
       mediaWrap.appendChild(badge);
     }
 
-    const image = document.createElement("img");
+    const image = createElement("img");
     image.loading = "lazy";
     image.alt = row.title || "";
     image.src = pickCoverUrl(row);
@@ -3313,17 +3317,17 @@
   }
 
   function buildSimilarBlogCard(post) {
-    const article = document.createElement("article");
+    const article = createElement("article");
     article.className = "blog-card";
     const href = `/blog/${post.slug}/`;
     const date = formatPublishedDate(post.iso_date);
     const imageSrc = blogCardImageSrc(post);
 
-    const imageLink = document.createElement("a");
+    const imageLink = createElement("a");
     imageLink.className = "blog-card__image-link";
     imageLink.href = href;
     if (imageSrc) {
-      const image = document.createElement("img");
+      const image = createElement("img");
       image.loading = "lazy";
       image.decoding = "async";
       image.alt = post.title || "";
@@ -3336,24 +3340,24 @@
     }
     article.appendChild(imageLink);
 
-    const body = document.createElement("div");
+    const body = createElement("div");
     body.className = "blog-card__body";
 
-    const meta = document.createElement("p");
+    const meta = createElement("p");
     meta.className = "blog-card__meta";
-    const tag = document.createElement("span");
+    const tag = createElement("span");
     tag.textContent = post.card_tag || "блог";
     meta.appendChild(tag);
     if (date) {
-      const time = document.createElement("time");
+      const time = createElement("time");
       time.dateTime = date.machine;
       time.textContent = date.human;
       meta.appendChild(time);
     }
     body.appendChild(meta);
 
-    const title = document.createElement("h3");
-    const titleLink = document.createElement("a");
+    const title = createElement("h3");
+    const titleLink = createElement("a");
     titleLink.href = href;
     titleLink.textContent = post.title || "";
     title.appendChild(titleLink);
@@ -3361,7 +3365,7 @@
 
     body.appendChild(createTextNode("p", post.excerpt || ""));
 
-    const cta = document.createElement("a");
+    const cta = createElement("a");
     cta.className = "blog-card__cta";
     cta.href = href;
     cta.textContent = "Читать статью";
@@ -3378,13 +3382,13 @@
     const slug = decodeURIComponent(match[1]);
     if (!slug) return;
 
-    const main = document.querySelector("main.blog-article-page");
+    const main = selectOne("main.blog-article-page");
     const anchor = main?.querySelector("article.blog-article");
     if (!main || !anchor) return;
 
     let section = main.querySelector("[data-similar-blog]");
     if (!section) {
-      section = document.createElement("section");
+      section = createElement("section");
       section.className = "site-concept__section-block blog-article__similar";
       section.setAttribute("data-similar-blog", "");
       section.hidden = true;
@@ -3408,7 +3412,7 @@
       const posts = await fetchBlogPosts();
       if (posts.length < 2) return;
 
-      const currentTags = [...document.querySelectorAll(".blog-article .blog-tags span")]
+      const currentTags = [...selectAll(".blog-article .blog-tags span")]
         .map((node) => node.textContent.trim())
         .filter(Boolean);
       const similarPosts = pickSimilarBlogPosts(slug, currentTags, posts, 3);
@@ -3433,13 +3437,13 @@
     const sourceKind = hotelMatch ? "hotel" : "kvartira";
     if (sourceKind === "kvartira" && KVARTIRA_EXCLUDED_SLUGS.has(slug)) return;
 
-    const main = document.querySelector("main.hotel-site-concept");
+    const main = selectOne("main.hotel-site-concept");
     const anchor = main?.querySelector(".hotel-site-concept__detail-grid");
     if (!main || !anchor) return;
 
     let section = main.querySelector("[data-similar-listings]");
     if (!section) {
-      section = document.createElement("section");
+      section = createElement("section");
       section.className = "section hotel-site-concept__similar";
       section.setAttribute("data-similar-listings", "");
       section.hidden = true;
@@ -3512,7 +3516,7 @@
 
     const fragment = document.createDocumentFragment();
     lines.forEach((line, index) => {
-      if (index > 0) fragment.appendChild(document.createElement("br"));
+      if (index > 0) fragment.appendChild(createElement("br"));
       fragment.appendChild(document.createTextNode(line));
     });
     element.replaceChildren(fragment);
@@ -3551,7 +3555,7 @@
           const resolvedUrl = resolveMediaUrl(item, row);
           if (!resolvedUrl) return;
           const previous = existing.get(resolvedUrl);
-          const video = previous?.cloneNode(false) || document.createElement("video");
+          const video = previous?.cloneNode(false) || createElement("video");
           video.className = "local-video";
           video.controls = true;
           video.preload = "none";
@@ -3566,10 +3570,10 @@
         }
 
         if ((item.details && item.details.telegram_post) || item.mime_type === "application/x-telegram-embed") {
-          const wrap = document.createElement("div");
+          const wrap = createElement("div");
           wrap.className = "video-embed video-embed--telegram";
 
-          const script = document.createElement("script");
+          const script = createElement("script");
           script.async = true;
           script.src = "https://telegram.org/js/telegram-widget.js?22";
           script.dataset.telegramPost = item.details?.telegram_post || "";
@@ -3585,7 +3589,7 @@
         const resolvedUrl = resolveMediaUrl(item, row);
         if (!resolvedUrl) return;
         const previous = existing.get(resolvedUrl);
-        const image = previous?.cloneNode(false) || document.createElement("img");
+        const image = previous?.cloneNode(false) || createElement("img");
         image.loading = "lazy";
         if (deferred) image.dataset.gallerySrc = resolvedUrl;
         else image.src = resolvedUrl;
@@ -3994,7 +3998,7 @@
 
   /** Крестик «×» на плашке снятия фильтра — элементом, без innerHTML. */
   function removablePillCross() {
-    const x = document.createElement("span");
+    const x = createElement("span");
     x.className = "filter-pill-removable__x";
     x.setAttribute("aria-hidden", "true");
     x.textContent = "×";
@@ -4013,7 +4017,7 @@
         [...d.filt.committedSel[group]].forEach((token) => {
           const label = d.resolveTokenLabel(group, token);
           if (!label) return;
-          const chip = document.createElement("button");
+          const chip = createElement("button");
           chip.type = "button";
           chip.className = "filter-pill-removable";
           chip.setAttribute("data-remove-group", group);
@@ -4028,7 +4032,7 @@
       });
 
       if (d.filt.committedCat && d.categoryLabels[d.filt.committedCat]) {
-        const pill = document.createElement("button");
+        const pill = createElement("button");
         pill.type = "button";
         pill.className = "filter-pill-removable filter-pill-removable--muted";
         pill.setAttribute("data-remove-category", "1");
@@ -4039,7 +4043,7 @@
 
       const nameQuery = String(d.filt.committedNameQuery || "").trim();
       if (nameQuery) {
-        const pill = document.createElement("button");
+        const pill = createElement("button");
         pill.type = "button";
         pill.className = "filter-pill-removable";
         pill.setAttribute("data-remove-name", "1");
@@ -4100,7 +4104,7 @@
       cabin: "Тип размещения: домики и коттеджи",
     };
 
-    const grid = document.getElementById("catalog-grid");
+    const grid = byId("catalog-grid");
     if (!grid) {
       const noopUnsub = () => {};
       return {
@@ -4117,13 +4121,13 @@
       };
     }
 
-    const selectionHero = document.getElementById("selection-podborka-hero");
-    const selectionView = document.getElementById("selection-podborka-view");
-    const selectionTitle = document.getElementById("selection-podborka-title");
-    const selectionCount = document.getElementById("selection-podborka-count");
-    const shareSelectionBtn = document.getElementById("share-selection-link");
-    const shareSelectionHeroBtn = document.getElementById("share-selection-link-hero");
-    const editSelectionFiltersBtn = document.getElementById("edit-selection-filters");
+    const selectionHero = byId("selection-podborka-hero");
+    const selectionView = byId("selection-podborka-view");
+    const selectionTitle = byId("selection-podborka-title");
+    const selectionCount = byId("selection-podborka-count");
+    const shareSelectionBtn = byId("share-selection-link");
+    const shareSelectionHeroBtn = byId("share-selection-link-hero");
+    const editSelectionFiltersBtn = byId("edit-selection-filters");
 
     function isMobileFiltersLayout() {
       return window.matchMedia(FILTER_SHEET_MOBILE_QUERY).matches;
@@ -4134,7 +4138,7 @@
     let suppressUrlSync = false;
 
     const chipCaptionBySig = new Map();
-    Array.from(document.querySelectorAll(".filter-chip")).forEach((chipEl) => {
+    Array.from(selectAll(".filter-chip")).forEach((chipEl) => {
       const grp = chipEl.dataset.group || "";
       const val = chipEl.dataset.value || "";
       if (!grp || !val) return;
@@ -4144,25 +4148,25 @@
       }
     });
 
-    const chips = Array.from(document.querySelectorAll(".filter-chip"));
-    const visibleCount = document.getElementById("visible-count");
-    const emptyNote = document.getElementById("filter-empty");
-    const emptyLead = document.getElementById("filter-empty-message");
-    const emptyRemoveLastBtn = document.getElementById("filter-empty-remove-last");
-    const emptyResetBtn = document.getElementById("filter-empty-reset");
-    const clearBtn = document.getElementById("clear-filters");
-    const activeFiltersWrap = document.getElementById("active-filters");
-    const activeFiltersList = document.getElementById("active-filters-list");
-    const openFiltersBtn = document.getElementById("open-filters");
-    const openFiltersLabel = document.getElementById("open-filters-label");
-    const openFiltersBadge = document.getElementById("open-filters-badge");
-    const filtersModal = document.getElementById("filters-modal");
-    const closeFilterEls = Array.from(document.querySelectorAll("[data-close-filters]"));
-    const applyFiltersBtn = document.getElementById("apply-filters");
-    const modalResetDraftBtn = document.getElementById("filters-modal-reset");
-    const mobileDraftHint = document.getElementById("filters-draft-hint-mobile");
-    const filtersDraftPreview = document.getElementById("filters-draft-preview");
-    const catalogExpandBtn = document.getElementById("catalog-expand-button");
+    const chips = Array.from(selectAll(".filter-chip"));
+    const visibleCount = byId("visible-count");
+    const emptyNote = byId("filter-empty");
+    const emptyLead = byId("filter-empty-message");
+    const emptyRemoveLastBtn = byId("filter-empty-remove-last");
+    const emptyResetBtn = byId("filter-empty-reset");
+    const clearBtn = byId("clear-filters");
+    const activeFiltersWrap = byId("active-filters");
+    const activeFiltersList = byId("active-filters-list");
+    const openFiltersBtn = byId("open-filters");
+    const openFiltersLabel = byId("open-filters-label");
+    const openFiltersBadge = byId("open-filters-badge");
+    const filtersModal = byId("filters-modal");
+    const closeFilterEls = Array.from(selectAll("[data-close-filters]"));
+    const applyFiltersBtn = byId("apply-filters");
+    const modalResetDraftBtn = byId("filters-modal-reset");
+    const mobileDraftHint = byId("filters-draft-hint-mobile");
+    const filtersDraftPreview = byId("filters-draft-preview");
+    const catalogExpandBtn = byId("catalog-expand-button");
 
     let draftPreviewCount = 0;
     let catalogExpanded = false;
@@ -4364,7 +4368,7 @@
       return countActivePins(filt.committedSel, filt.committedCat, filt.committedNameQuery) > 0;
     }
 
-    const catalogMatchTotal = document.getElementById("catalog-match-total");
+    const catalogMatchTotal = byId("catalog-match-total");
 
     function updateVisibleCountLabel(shown, totalMatching) {
       if (visibleCount) visibleCount.textContent = String(shown);
@@ -4498,7 +4502,7 @@
     function syncNameSearchInputs(value) {
       const normalized = String(value || "");
       ["search-name", "catalog-name-search"].forEach((id) => {
-        const input = document.getElementById(id);
+        const input = byId(id);
         if (input && input.value !== normalized) input.value = normalized;
       });
     }
@@ -4961,24 +4965,24 @@
   }
 
   function initSearchBar(filtersController) {
-    const form = document.getElementById("home-search-form");
+    const form = byId("home-search-form");
     if (!form || !filtersController) return;
 
-    const nameInput = document.getElementById("search-name");
-    const catalogNameInput = document.getElementById("catalog-name-search");
-    const citySelect = document.getElementById("search-city");
-    const distanceSelect = document.getElementById("search-distance");
-    const beachSelect = document.getElementById("search-beach");
-    const priceSelect = document.getElementById("search-price");
-    const guestsInput = document.getElementById("search-guests");
+    const nameInput = byId("search-name");
+    const catalogNameInput = byId("catalog-name-search");
+    const citySelect = byId("search-city");
+    const distanceSelect = byId("search-distance");
+    const beachSelect = byId("search-beach");
+    const priceSelect = byId("search-price");
+    const guestsInput = byId("search-guests");
 
     if (citySelect) {
-      const cities = Array.from(document.querySelectorAll('.filter-chip[data-group="city"]'));
+      const cities = Array.from(selectAll('.filter-chip[data-group="city"]'));
       const existing = new Set(Array.from(citySelect.options).map((o) => o.value));
       cities.forEach((chip) => {
         const value = chip.dataset.value || "";
         if (!value || existing.has(value)) return;
-        const option = document.createElement("option");
+        const option = createElement("option");
         option.value = value;
         option.textContent = chip.textContent?.trim() || value;
         citySelect.appendChild(option);
@@ -5018,7 +5022,7 @@
         room,
       });
 
-      document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      byId("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
       trackAnalytics("home_search_submit", {
         name: name || null,
         city,
@@ -5031,7 +5035,7 @@
   }
 
   function initHomeTopbarSticky() {
-    const shell = document.querySelector(".site-concept.site-concept--home");
+    const shell = selectOne(".site-concept.site-concept--home");
     const topbar = shell?.querySelector(":scope > .site-concept__topbar");
     const masthead = shell?.querySelector(":scope > .site-concept__masthead");
     if (!topbar || !masthead) return;
@@ -5055,7 +5059,7 @@
   }
 
   function initHeroVideoQuality() {
-    const video = document.querySelector(".site-concept__hero-video-player");
+    const video = selectOne(".site-concept__hero-video-player");
     if (!video) return;
 
     const inlineSrc = (video.getAttribute("src") || "").trim();
@@ -5125,13 +5129,13 @@
   }
 
   function initCategoryPicks(filtersController) {
-    document.querySelectorAll("a.site-concept__category-card[data-catalog-category]").forEach((link) => {
+    selectAll("a.site-concept__category-card[data-catalog-category]").forEach((link) => {
       link.addEventListener("click", (event) => {
         const slug = link.dataset.catalogCategory;
         if (!slug || slug === "apartment") return;
         event.preventDefault();
         filtersController.setCatalogCategory(slug);
-        document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        byId("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
         trackAnalytics("pick_stay_category", { category: slug });
       });
     });
@@ -5205,7 +5209,7 @@
     if (mediaWrap) return mediaWrap;
     const firstImage = card.querySelector("img");
     if (!firstImage) return null;
-    mediaWrap = document.createElement("div");
+    mediaWrap = createElement("div");
     mediaWrap.className = catalogMediaClass;
     firstImage.parentNode?.insertBefore(mediaWrap, firstImage);
     mediaWrap.appendChild(firstImage);
@@ -5214,21 +5218,21 @@
 
   function createCatalogMapPlaque(cityKey) {
     const geo = cityGeo(cityKey);
-    const plaque = document.createElement("span");
+    const plaque = createElement("span");
     plaque.className = `catalog-card__map-plaque catalog-card__map-plaque--${cityKey || "default"}`;
     plaque.dataset.mapCity = cityKey || "";
     plaque.setAttribute("role", "link");
     plaque.setAttribute("tabindex", "0");
 
-    const pin = document.createElement("span");
+    const pin = createElement("span");
     pin.className = "catalog-card__map-plaque-pin";
     pin.setAttribute("aria-hidden", "true");
 
-    const city = document.createElement("span");
+    const city = createElement("span");
     city.className = "catalog-card__map-plaque-city";
     city.textContent = geo.short || geo.label;
 
-    const mapLabel = document.createElement("span");
+    const mapLabel = createElement("span");
     mapLabel.className = "catalog-card__map-plaque-map";
     mapLabel.setAttribute("aria-hidden", "true");
     mapLabel.textContent = "карта";
@@ -5307,7 +5311,7 @@
   }
 
   function initObjectPageMapPlaque() {
-    const root = document.querySelector(".hotel-site-concept");
+    const root = selectOne(".hotel-site-concept");
     if (!root || root.dataset.mapPlaqueWired === "1") return;
 
     const cityKey = inferObjectPageCityKey(root);
@@ -5319,7 +5323,7 @@
     if (headerMain) {
       let row = headerMain.querySelector(".object-card__map-plaque-row");
       if (!row) {
-        row = document.createElement("div");
+        row = createElement("div");
         row.className = "object-card__map-plaque-row";
         // Кнопка карты живёт ПОД названием объекта.
         const title = headerMain.querySelector("h1, h2");
@@ -5340,7 +5344,7 @@
       if (!mediaWrap) {
         const firstImage = card.querySelector("img");
         if (firstImage) {
-          mediaWrap = document.createElement("div");
+          mediaWrap = createElement("div");
           mediaWrap.className = catalogMediaClass;
           firstImage.parentNode?.insertBefore(mediaWrap, firstImage);
           mediaWrap.appendChild(firstImage);
@@ -5348,7 +5352,7 @@
       }
       if (!mediaWrap || mediaWrap.querySelector(".catalog-card__badge")) return;
 
-      const badge = document.createElement("span");
+      const badge = createElement("span");
       badge.className = "catalog-card__badge";
       badge.textContent = "Видео";
       mediaWrap.prepend(badge);
@@ -5356,14 +5360,14 @@
   }
 
   async function hydrateHomeCatalog(filtersController) {
-    const grid = document.getElementById("catalog-grid");
+    const grid = byId("catalog-grid");
     if (!grid) return;
     // Главная уже содержит полную сетку карточек из статической сборки (разметка с 📍 / 🏖 и <br>).
     // Повторная отрисовка из Supabase заменяет DOM и даёт «мигание»: сначала верстка из HTML/CSS,
     // затем упрощённые карточки из formatHotelCardSummary. Не перезаписываем готовую сетку.
     // Важно: режим «подборка по параметрам» переносит карточки из сетки в
     // #selection-podborka-view — пустая сетка ещё не значит, что каталога нет.
-    if (grid.querySelector(".catalog-card") || document.querySelector("#selection-podborka-view .catalog-card")) {
+    if (grid.querySelector(".catalog-card") || selectOne("#selection-podborka-view .catalog-card")) {
       addHotelVideoBadges(grid);
       initCatalogMapPlaques(grid);
       return;
@@ -5389,13 +5393,13 @@
   }
 
   function initMobileReviewsPlacement() {
-    const reviewsPanel = document.querySelector(".hotel-site-concept .reviews-panel");
-    const priceSection = document.querySelector(".hotel-site-concept .hotel-price-section");
+    const reviewsPanel = selectOne(".hotel-site-concept .reviews-panel");
+    const priceSection = selectOne(".hotel-site-concept .hotel-price-section");
     if (!reviewsPanel || !priceSection) return;
 
-    let placeholder = document.querySelector("[data-reviews-placeholder]");
+    let placeholder = selectOne("[data-reviews-placeholder]");
     if (!placeholder) {
-      placeholder = document.createElement("div");
+      placeholder = createElement("div");
       placeholder.hidden = true;
       placeholder.setAttribute("data-reviews-placeholder", "");
       reviewsPanel.parentNode?.insertBefore(placeholder, reviewsPanel);
@@ -5420,7 +5424,7 @@
   }
 
   async function hydrateHotelPage() {
-    const hotelRoot = document.querySelector(".hotel-page-v2");
+    const hotelRoot = selectOne(".hotel-page-v2");
     if (!hotelRoot && !/^\/hotels\/[^/]+\/?$/.test(window.location.pathname)) return;
 
     const match = window.location.pathname.match(/^\/hotels\/([^/]+)\/?$/);
@@ -5436,10 +5440,10 @@
         return;
       }
 
-      const heroTitle = document.querySelector(".hotel-hero-v2 h1");
-      const heroLead = document.querySelector(".hotel-hero-v2 .lead");
-      const updatedTime = document.querySelector(".hotel-hero-v2 .updated time");
-      const mediaGrid = document.querySelector(".hotel-media-section .media-grid");
+      const heroTitle = selectOne(".hotel-hero-v2 h1");
+      const heroLead = selectOne(".hotel-hero-v2 .lead");
+      const updatedTime = selectOne(".hotel-hero-v2 .updated time");
+      const mediaGrid = selectOne(".hotel-media-section .media-grid");
 
       if (heroTitle && row.title) heroTitle.textContent = row.title;
       if (heroLead) {
@@ -5670,12 +5674,12 @@
   }
 
   function createGuestReviewItem(review) {
-    const wrap = document.createElement("div");
+    const wrap = createElement("div");
     wrap.className = "review-item";
-    const head = document.createElement("p");
+    const head = createElement("p");
     head.className = "review-head";
     head.textContent = review.head || "";
-      const text = document.createElement("p");
+      const text = createElement("p");
       text.className = "review-text";
       text.textContent = cleanReviewTextForDisplay(review.text || "");
     wrap.append(head, text);
@@ -5716,7 +5720,7 @@
   }
 
   async function initRandomGuestReviews() {
-    const nodes = document.querySelectorAll("[data-random-reviews]");
+    const nodes = selectAll("[data-random-reviews]");
     if (!nodes.length) return;
     let list;
     try {
@@ -5745,7 +5749,7 @@
     function correctScroll(hash) {
       const id = decodeURIComponent(String(hash || "").replace(/^#/, ""));
       if (!id) return;
-      const target = document.getElementById(id);
+      const target = byId(id);
       if (!target) return;
       const scroll = () => target.scrollIntoView({ block: "start" });
       window.requestAnimationFrame(scroll);
@@ -5773,7 +5777,7 @@
   async function appendPublishedCrmMedia() {
     const path = window.location.pathname.replace(/\/?$/, "/");
     if (!/^\/(hotels|kvartira)\/[a-z\d-]+\/$/.test(path)) return;
-    const main = document.querySelector(".hotel-site-concept");
+    const main = selectOne(".hotel-site-concept");
     const anchor = main?.querySelector(".media-group-frame, .media-grid, .hotel-site-concept__detail-main");
     if (!anchor) return;
     const base = "https://storage.yandexcloud.net/abhazbereg-media/";
@@ -5783,22 +5787,22 @@
       const items = await response.json();
       if (!Array.isArray(items)) return;
       const existing = new Set(Array.from(main.querySelectorAll("[data-crm-media-id]"), node => node.dataset.crmMediaId));
-      const section = document.createElement("section");
-      const grid = document.createElement("div");
+      const section = createElement("section");
+      const grid = createElement("div");
       grid.className = "media-grid";
       for (const item of items) {
         if (existing.has(item.id) || !/^media\/photobank\/[\da-f-]{36}\/web-v1\/[\da-f]{64}\.(webp|webm)$/.test(item.key)) continue;
         const url = base + item.key;
-        const figure = document.createElement("figure");
+        const figure = createElement("figure");
         if (item.kind === "photo" && item.key.endsWith(".webp")) {
-          const image = document.createElement("img");
+          const image = createElement("img");
           image.src = url;
           image.loading = "lazy";
           image.decoding = "async";
           image.alt = "Фото объекта";
           figure.append(image);
         } else if (item.kind === "video" && item.key.endsWith(".webm")) {
-          const button = document.createElement("button");
+          const button = createElement("button");
           button.type = "button";
           figure.classList.add("hotel-video-tile");
           button.textContent = "Смотреть видео";
@@ -5810,7 +5814,7 @@
             cover.src = videoCoverBase + item.id + ".jpg";
           }
           button.addEventListener("click", () => {
-            const video = document.createElement("video");
+            const video = createElement("video");
             video.controls = true;
             video.playsInline = true;
             video.preload = "none";
@@ -5826,7 +5830,7 @@
         grid.append(figure);
       }
       if (!grid.childElementCount) return;
-      const heading = document.createElement("h2");
+      const heading = createElement("h2");
       heading.textContent = "Фото и видео отеля";
       section.append(heading, grid);
       if (anchor.classList.contains("hotel-site-concept__detail-main")) anchor.prepend(section);
@@ -5921,7 +5925,7 @@
     let toastTimer = 0;
     function showFavToast(text) {
       if (!toastEl) {
-        toastEl = document.createElement("div");
+        toastEl = createElement("div");
         toastEl.className = "fav-toast";
         document.body.appendChild(toastEl);
       }
@@ -5936,7 +5940,7 @@
         await navigator.clipboard.writeText(text);
         return true;
       } catch {
-        const area = document.createElement("textarea");
+        const area = createElement("textarea");
         area.value = text;
         area.style.position = "fixed";
         area.style.opacity = "0";
@@ -5955,13 +5959,13 @@
 
     /* --- сердечки на карточках каталога --- */
     function repaintHearts() {
-      document.querySelectorAll(".fav-heart").forEach((btn) => {
+      selectAll(".fav-heart").forEach((btn) => {
         const active = hasFav(btn.dataset.favSlug || "");
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-pressed", active ? "true" : "false");
         btn.textContent = active ? "♥" : "♡";
       });
-      const pageBtn = document.querySelector(".fav-page-btn");
+      const pageBtn = selectOne(".fav-page-btn");
       if (pageBtn) {
         const active = hasFav(pageBtn.dataset.favSlug || "");
         pageBtn.classList.toggle("is-active", active);
@@ -5973,7 +5977,7 @@
         if (card.querySelector(".fav-heart")) return;
         const slug = favSlugFromPath(card.getAttribute("href"));
         if (!slug) return;
-        const btn = document.createElement("button");
+        const btn = createElement("button");
         btn.type = "button";
         btn.className = "fav-heart";
         btn.dataset.favSlug = slug;
@@ -5993,7 +5997,7 @@
 
     /* карточки дозагружаются чанками — следим за сеткой */
     function observeGrids() {
-      document.querySelectorAll(".catalog-grid").forEach((grid) => {
+      selectAll(".catalog-grid").forEach((grid) => {
         new MutationObserver(() => {
           wireCardHearts(grid);
           markPodborkaHits(grid);
@@ -6004,10 +6008,10 @@
     /* --- кнопка на странице объекта --- */
     function wireObjectPage() {
       const slug = favSlugFromPath(location.pathname);
-      if (!slug || document.querySelector(".fav-page-btn")) return;
-      const h1 = document.querySelector("h1");
+      if (!slug || selectOne(".fav-page-btn")) return;
+      const h1 = selectOne("h1");
       if (!h1) return;
-      const btn = document.createElement("button");
+      const btn = createElement("button");
       btn.type = "button";
       btn.className = "fav-page-btn";
       btn.dataset.favSlug = slug;
@@ -6029,7 +6033,7 @@
       fabEl.classList.toggle("is-empty", count === 0);
     }
     function mountFab() {
-      fabEl = document.createElement("button");
+      fabEl = createElement("button");
       fabEl.type = "button";
       fabEl.className = "fav-fab";
       fabEl.setAttribute("aria-label", "Избранное — ваша личная подборка");
@@ -6065,12 +6069,12 @@
     async function openFavPanel() {
       closeFavPanel();
       const slugs = readFavs();
-      overlayEl = document.createElement("div");
+      overlayEl = createElement("div");
       overlayEl.className = "fav-overlay";
       overlayEl.addEventListener("click", (event) => {
         if (event.target === overlayEl) closeFavPanel();
       });
-      const panel = document.createElement("div");
+      const panel = createElement("div");
       panel.className = "fav-panel";
       panel.setAttribute("role", "dialog");
       panel.setAttribute("aria-label", "Ваше избранное");
@@ -6116,7 +6120,7 @@
       listEl.innerHTML = "";
       const esc = (v) => String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
       items.forEach((it) => {
-        const row = document.createElement("div");
+        const row = createElement("div");
         row.className = "fav-item";
         row.innerHTML =
           (it.cover_url
@@ -6161,11 +6165,11 @@
     function initPodborkaMode() {
       const raw = new URLSearchParams(location.search).get("podborka") || "";
       const slugs = raw.split(",").map((s) => s.trim()).filter(Boolean);
-      const grid = document.getElementById("catalog-grid");
+      const grid = byId("catalog-grid");
       if (!slugs.length || !grid) return;
       podborkaSlugs = new Set(slugs);
       document.body.classList.add("podborka-mode");
-      const bar = document.createElement("div");
+      const bar = createElement("div");
       bar.className = "podborka-bar";
       bar.innerHTML =
         `<span>Показана присланная подборка: объектов — ${slugs.length}.</span> ` +
@@ -6191,7 +6195,7 @@
    * DOM на 222 карточки давал TBT>1s на слабых CPU). Остальные дорендериваются
    * из catalog-index.json чанками после загрузки страницы. */
   function initDeferredFullCatalog(controller) {
-    const grid = document.getElementById("catalog-grid");
+    const grid = byId("catalog-grid");
     if (!grid) return;
     const total = Number(grid.dataset.catalogTotal || 0);
     if (!total || grid.querySelectorAll(".catalog-card").length >= total) return;
@@ -6261,7 +6265,7 @@
     // совпавшие карточки уезжают в подборку, и без этого дедуп их дублировал.
     const presentSlugs = new Set(
       Array.from(
-        document.querySelectorAll(catalogCardsSelector)
+        selectAll(catalogCardsSelector)
       ).map((card) => {
         const parts = String(card.getAttribute("href") || "").split("/").filter(Boolean);
         return parts[parts.length - 1] || "";
@@ -6302,7 +6306,7 @@
 
   function buildIndexCatalogCard(row, priceMap, monthLabel, earlyBookings = {}) {
     const isKvartira = row.source_kind === "kvartira";
-    const card = document.createElement("a");
+    const card = createElement("a");
     card.className = "catalog-card";
     card.hidden = true;
     card.dataset.listingKind = isKvartira ? "kvartira" : "hotel";
@@ -6313,15 +6317,15 @@
     if (row.has_video) card.dataset.hasVideo = "1";
     applyFilterData(card, row.details?.filters);
 
-    const mediaWrap = document.createElement("div");
+    const mediaWrap = createElement("div");
     mediaWrap.className = catalogMediaClass;
     if (row.has_video) {
-      const badge = document.createElement("span");
+      const badge = createElement("span");
       badge.className = "catalog-card__badge";
       badge.textContent = "Видео";
       mediaWrap.appendChild(badge);
     }
-    const image = document.createElement("img");
+    const image = createElement("img");
     image.loading = "lazy";
     image.decoding = "async";
     image.alt = cleanCardTitle(row.title) || "";
@@ -6336,16 +6340,16 @@
 
     const priceValue = Number(priceMap[row.slug] || 0);
     const bookingYear = Number(earlyBookings[row.slug] || 0);
-    const price = document.createElement('p');
+    const price = createElement('p');
     price.className = 'catalog-card__price';
     if (priceValue > 0 && monthLabel) {
-      const strong = document.createElement('strong');
+      const strong = createElement('strong');
       strong.textContent = priceValue.toLocaleString('ru-RU') + ' ₽';
       price.append('Цена от ', strong, '/сутки ' + monthLabel);
     }
     if (Number.isInteger(bookingYear) && bookingYear > 2000 && bookingYear < 2100) {
-      if (price.hasChildNodes()) price.append(document.createElement('br'));
-      const badge = document.createElement('strong');
+      if (price.hasChildNodes()) price.append(createElement('br'));
+      const badge = createElement('strong');
       badge.className = 'early-booking-label';
       badge.textContent = 'Раннее бронирование ' + bookingYear;
       price.append(badge);
@@ -6375,7 +6379,7 @@
       const fragment = document.createDocumentFragment();let start = 0;
       for (const match of text.matchAll(pattern)) {
         fragment.append(document.createTextNode(text.slice(start,match.index)));
-        const strong = document.createElement('strong');strong.className = 'early-booking-emphasis';
+        const strong = createElement('strong');strong.className = 'early-booking-emphasis';
         strong.textContent = match[0];fragment.append(strong);start = match.index + match[0].length;
       }
       fragment.append(document.createTextNode(text.slice(start)));node.replaceWith(fragment);
@@ -6405,7 +6409,7 @@
     const url = wrap.getAttribute("data-tour-url");
     if (!url) return;
     wrap.dataset.loaded = "1";
-    const frame = document.createElement("iframe");
+    const frame = createElement("iframe");
     frame.src = url;
     frame.className = "virtual-tour__frame";
     frame.title = wrap.getAttribute("data-tour-title") || "Виртуальный 3D-тур";
