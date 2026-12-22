@@ -108,10 +108,10 @@ class DescriptionSectionsTest(unittest.TestCase):
         self.assertEqual(self.titles(page), ["НОМЕРА"])
         self.assertEqual(export.apply_snapshot(page, data), page)
 
-    def test_null_description_keeps_existing_content(self):
+    def test_null_description_clears_existing_content(self):
         page, data = self.apply("НОМЕРА:\nКровать.")
         data["guest_description"] = None
-        self.assertEqual(self.titles(export.apply_snapshot(page, data)), ["НОМЕРА"])
+        self.assertEqual(self.titles(export.apply_snapshot(page, data)), [])
 
 
 if __name__ == "__main__":
