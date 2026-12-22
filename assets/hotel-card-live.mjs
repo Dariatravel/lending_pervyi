@@ -48,7 +48,12 @@ function originalKey(node) {
 
 function tile(item, existing, title) {
   // Reuse WebP/WebM only while both the file and its source key still match.
-  if (existing && originalKey(existing) === item.key) return existing.cloneNode(true);
+  if (existing && originalKey(existing) === item.key) {
+    const clone = existing.cloneNode(true);
+    // Event listeners and the poster observer are attached to the old node only.
+    delete clone.dataset.posterWired;
+    return clone;
+  }
   const url = storage + item.key;
   const node = el(item.kind === "photo" ? "img" : "video");
   node.dataset.crmMediaId = item.id;
@@ -203,8 +208,8 @@ function descriptions(data) {
   const parts = [];
   const nearby = lines(data.guest_nearby);
   let title = "Об объекте", body = [];
-  function flush() {
-    if (!body.length || (title.toLowerCase() === "рядом" && nearby.length)) return;
+  function flush(explicitNearby = false) {
+    if (!body.length || (!explicitNearby && title.toLowerCase() === "рядом" && nearby.length)) return;
     const section = el("section","section hotel-site-concept__detail-section");
     section.dataset.crmDescription = "";
     const card = el("article","card");
@@ -226,7 +231,7 @@ function descriptions(data) {
     } else body.push(line);
   }
   flush();
-  if (nearby.length) { title = "Рядом"; body = nearby; flush(); }
+  if (nearby.length) { title = "Рядом"; body = nearby; flush(true); }
   return parts;
 }
 

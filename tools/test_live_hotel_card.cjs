@@ -34,8 +34,12 @@ test("Все 17 карточек, проверка цен и перезапис�
       const refresh = () => refreshCard(main,()=>{});
       await refresh();
       assert.equal(main.innerHTML,before);
+      main.querySelectorAll(".media-group-frame video").forEach(v => v.dataset.posterWired = "1");
       payload = data;
       await refresh();
+      assert(!main.querySelector(".media-group-frame video[data-poster-wired]"),data.slug);
+      const nearby = () => [...main.querySelectorAll("[data-crm-description]")].filter(s => s.querySelector("h2").textContent.includes("Рядом"));
+      if (data.guest_nearby?.trim()) assert.equal(nearby().length,1,data.slug);
       assert.equal(prices(),oldPrices,data.slug);
       assert.deepEqual(media(),oldFiles,data.slug);
       const id = "00000000-0000-0000-0000-000000000001";
@@ -44,9 +48,12 @@ test("Все 17 карточек, проверка цен и перезапис�
       payload = {...data,media:[photo,video],groups:[],guest_description:"Домики:\n**Новый текст**\n<img src=x>",guest_nearby:"",
         conditions:{"Заезд с":9,"Условия":"PRIVATE","Условия отмены":"PRIVATE","Условия предоплаты":"PRIVATE"},
         prices:{description:"Новые цены",groups:[{title:"Лето",note:"",mode:"rows",rows:[{amount:"7777",period:"Май",note:"",extra:true}]}]}};
+      payload = {...payload,guest_description:payload.guest_description+"\nРядом:\nСтарое",guest_nearby:"Набережная"};
       verified=false;
       await refresh();
       assert.deepEqual(media(),oldFiles);
+      assert.equal(nearby().length,1);
+      assert.equal(nearby()[0].querySelector("p").textContent,"Набережная");
       assert.match(prices(),/7777₽/);
       assert.equal(main.querySelector(".price-card__extra").textContent,"7777₽ - Май");
       assert(!main.textContent.includes("PRIVATE"));
