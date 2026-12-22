@@ -105,7 +105,47 @@ def tariff_report_label(row: dict, telegram_text: str) -> str:
     details = row.get("details")
     current = price_texts(details.get("prices") if isinstance(details, dict) else [])
     expected = price_texts(parse_post(telegram_text).get("prices"))
+    if tariff_format_equivalent(row.get("slug", ""), current, expected):
+        return ""
+    if any(re.search(r"будут (?:известны|доступны)|будут известны", line, re.I) for line in current):
+        return "ожидается прайс нового сезона; опубликованные суммы не подтверждены для сравнения с Telegram"
     return tariff_summary(current, expected)
+
+
+def price_lines_digest(lines: list[str]) -> str:
+    return hashlib.sha256(json.dumps(lines, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def tariff_format_equivalent(slug: str, current: list[str], expected: list[str]) -> bool:
+    """Только оформление: контекст, суммы и периоды не отбрасываются."""
+    def signature(lines):
+        result = []
+        for line in lines:
+            if re.match(r"Я работаю с ценами точь", line, re.I):
+                continue
+            if line.startswith(("Стоимость номера за одну ночь для выбранного состава гостей.",
+                                "Стоимость за одну ночь для двух взрослых без детей.",
+                                "Загружаем цены отеля", "Показываем самую низкую цену для выбранного питания.",
+                                "Питание указано, когда оно подтверждается названием тарифа.",
+                                "Окончательную стоимость поездки и условия бронирования подтвердит менеджер.",
+                                "Ранее опубликованный прайс может отличаться от актуальных цен выше.")):
+                continue
+            line = re.sub(r"\s+", " ", line).strip().casefold().replace("ё", "е")
+            line = re.sub(r"^цены\s*", "", line).strip(" ():.")
+            if line in {"домик", "домики"}:
+                line = "домик"
+            if line in {"номер", "номера"}:
+                line = "номер"
+            if line:
+                result.append(line)
+        return result
+    if signature(current) == signature(expected):
+        return True
+    path = ROOT / "data" / "reviewed-tariff-formatting.json"
+    registry = json.loads(path.read_text()) if path.exists() else {}
+    entry = registry.get(slug, {})
+    return bool(entry and entry.get("published_sha256") == price_lines_digest(current)
+                and entry.get("telegram_sha256") == price_lines_digest(expected))
 
 
 def published_price_row(row: dict) -> dict:
@@ -141,6 +181,7 @@ async def run(limit: int) -> int:
     load_env_files()
     registry_path = ROOT / "data" / "known-price-discrepancies.json"
     registry = json.loads(registry_path.read_text()) if registry_path.exists() else {}
+    formatting: list[str] = []
     known: list[str] = []
     updates: list[str] = []
     state_path = ROOT / "output" / "known-price-observations.json"
@@ -236,8 +277,10 @@ async def run(limit: int) -> int:
                             pending.append(f"{item.title} — пост правлен {edited_at.astimezone().strftime('%H:%M')}, ждёт автосинка — {item.telegram_url}")
                         else:
                             if "цены сайта" in parts:
-                                parts = [tariff_report_label(published, message.message or "")
-                                         if part == "цены сайта" else part for part in parts]
+                                price_label = tariff_report_label(published, message.message or "")
+                                if not price_label:
+                                    formatting.append(f"{label}: проверенное различие оформления, суммы и контекст сохранены")
+                                parts = [price_label if part == "цены сайта" else part for part in parts]
                             parts = [part for part in parts if part]
                             if not parts:
                                 continue
@@ -255,6 +298,7 @@ async def run(limit: int) -> int:
         ("Свежие правки, ждут автосинка (не расхождение):", pending),
         ("Известные расхождения цен, ожидают обновления Telegram:", known),
         ("Обновились тарифы ранее известного случая:", updates),
+        ("Проверенные различия оформления (без тревоги):", formatting),
         ("Не удалось проверить:", errors),
     ):
         if bucket:

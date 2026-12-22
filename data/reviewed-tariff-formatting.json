@@ -1,0 +1,38 @@
+{
+  "belaya-dacha-otel-s-pitaniem-4630": {
+    "telegram_url": "https://t.me/abhazbooking/4630",
+    "telegram_sha256": "762eefc4fc716fd17c4b24d01288169ab610811b218ac5b0febc5ad10a645ce2",
+    "published_sha256": "e8bc51b9ae9b02438f2faf035d01980d17e0efda58cc1e2786c22307312c953c",
+    "reason": "Проверено по всем строкам: суммы, периоды и категории сохранены; изменена запись доплат, единиц или группировка заголовков."
+  },
+  "heppi-lend-domiki-dvuhetazhnye-3313": {
+    "telegram_url": "https://t.me/abhazbooking/3313",
+    "telegram_sha256": "9a2704346aa3aea223720e8068afa41003c2bf841eaf1ee4cf69a8417c69be7e",
+    "published_sha256": "c8ad4cab2644560e0ca40603f4db159cc13e70267b729184c8648fdefef78093",
+    "reason": "Проверено по всем строкам: суммы, периоды и категории сохранены; изменена запись доплат, единиц или группировка заголовков."
+  },
+  "lazurit-novyy-otel-s-zavtrakami-2583": {
+    "telegram_url": "https://t.me/abhazbooking/2583",
+    "telegram_sha256": "609441f298998da91019a40c1cc971bceca2cda959a13eec395a5a85378ae53d",
+    "published_sha256": "ea79c57946b5ef395361544e03272a6bd3b3ea931864fd844f874772d2974e87",
+    "reason": "Проверено по всем строкам: суммы, периоды и категории сохранены; изменена запись доплат, единиц или группировка заголовков."
+  },
+  "mulberri-otel-na-plyazhe-s-basseynom-i-kafe-3074": {
+    "telegram_url": "https://t.me/abhazbooking/5099",
+    "telegram_sha256": "1b33545bf565aaf34ad674137394969685e9150fc274c6462320211a905ee55e",
+    "published_sha256": "57888477af7b91f122d7ee81beed98c06b6ecc2a2b7667afb2e2e5e502ea3bcd",
+    "reason": "Проверено по всем строкам: суммы, периоды и категории сохранены; изменена запись доплат, единиц или группировка заголовков."
+  },
+  "regina-otel-vtoroy-korpus-4987": {
+    "telegram_url": "https://t.me/abhazbooking/4987",
+    "telegram_sha256": "acbb9993d5423e775b651d1a38c5f73c1f4cdf1d131f18aaf81240730547b864",
+    "published_sha256": "045aa7fe4029193c30870e5ee05c32a676cb3638c91ba104d5ed6608b5e88293",
+    "reason": "Проверено по всем строкам: суммы, периоды и категории сохранены; изменена запись доплат, единиц или группировка заголовков."
+  },
+  "regina-pervyy-korpus-otel-s-zavtrakami-4957": {
+    "telegram_url": "https://t.me/abhazbooking/4957",
+    "telegram_sha256": "99138b566cce8aea1a8c560588c3a4aec2810b75438363cd2c60ffc2b3a442b9",
+    "published_sha256": "90c385c2651f8a39095053cc1ebbad2158d794b07b49b2163462d5a0a23b70a3",
+    "reason": "Проверено по всем строкам: суммы, периоды и категории сохранены; изменена запись доплат, единиц или группировка заголовков."
+  }
+}
