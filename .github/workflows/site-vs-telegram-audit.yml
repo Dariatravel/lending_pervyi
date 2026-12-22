@@ -63,6 +63,13 @@ jobs:
         if: steps.gate.outputs.enabled == 'true'
         run: pip install --quiet -r requirements-site-update-bot.txt
 
+      - uses: actions/cache/restore@v4
+        if: steps.gate.outputs.enabled == 'true'
+        with:
+          path: output/known-price-observations.json
+          key: known-price-observations-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: known-price-observations-
+
       - name: Сверить сайт с Telegram
         id: audit
         if: steps.gate.outputs.enabled == 'true'
@@ -74,6 +81,12 @@ jobs:
           if [ -n "$OPT_API_HASH" ]; then export TELEGRAM_API_HASH="$OPT_API_HASH"; fi
           TELEGRAM_OBSERVATIONS="$RUNNER_TEMP/telegram-sync-observations.json" python tools/audit_site_vs_telegram.py
           echo "findings=$(cat output/site-vs-telegram-findings.txt 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache/save@v4
+        if: always() && steps.audit.outcome == 'success'
+        with:
+          path: output/known-price-observations.json
+          key: known-price-observations-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Сохранить отчёт
         if: always() && steps.gate.outputs.enabled == 'true'
@@ -96,7 +109,7 @@ jobs:
             exit 0
           fi
           REPORT=$(python -c "from pathlib import Path; print(Path('output/site-vs-telegram-alert.txt').read_text()[:1800])")
-          MSG=$(printf '🔎 Сверка сайта с Telegram: есть расхождения.\n\n%s\n\nПолный отчёт: %s' "$REPORT" "$RUN_URL")
+          MSG=$(printf '🔎 Сверка сайта с Telegram: результаты требуют внимания.\n\n%s\n\nПолный отчёт: %s' "$REPORT" "$RUN_URL")
           curl --fail-with-body -sS "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TG_REPORT_CHAT_ID}" \
             --data-urlencode "text=${MSG}" >/dev/null

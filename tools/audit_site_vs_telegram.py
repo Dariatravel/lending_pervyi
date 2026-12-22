@@ -127,8 +127,24 @@ def published_price_row(row: dict) -> dict:
     return result
 
 
+def tariff_fingerprint(text: str) -> str:
+    prices = price_texts(parse_post(text).get("prices"))
+    return hashlib.sha256(json.dumps(prices, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def known_tariff_issue(key: str, text: str, registry: dict) -> bool:
+    entry = registry.get(key, {})
+    return bool(entry.get("prices_sha256") and entry["prices_sha256"] == tariff_fingerprint(text))
+
+
 async def run(limit: int) -> int:
     load_env_files()
+    registry_path = ROOT / "data" / "known-price-discrepancies.json"
+    registry = json.loads(registry_path.read_text()) if registry_path.exists() else {}
+    known: list[str] = []
+    updates: list[str] = []
+    state_path = ROOT / "output" / "known-price-observations.json"
+    state = json.loads(state_path.read_text()) if state_path.exists() else {}
     api_id = int(os.getenv("TELEGRAM_API_ID", str(DEFAULT_API_ID)))
     api_hash = os.getenv("TELEGRAM_API_HASH", DEFAULT_API_HASH)
     session = os.getenv("TG_SESSION", str(ROOT / "tg_session"))
@@ -201,6 +217,16 @@ async def run(limit: int) -> int:
                     if item.slug not in LIVE_PRICE_SLUGS:
                         published = await asyncio.to_thread(published_price_row, published)
                     parts = notification_mismatch_parts(published, message.message or "")
+                    if item.key in registry:
+                        fingerprint = tariff_fingerprint(message.message or "")
+                        previous = state.get(item.key, registry[item.key]["prices_sha256"])
+                        if fingerprint != previous:
+                            verdict = "найдены расхождения" if "цены сайта" in parts else "цены совпадают с опубликованной карточкой"
+                            updates.append(f"{label}: тарифы Telegram изменились; повторная сверка: {verdict}")
+                        state[item.key] = fingerprint
+                    if "цены сайта" in parts and known_tariff_issue(item.key, message.message or "", registry):
+                        known.append(f"{label}: известное расхождение цен, тарифы Telegram не изменились")
+                        parts = [part for part in parts if part != "цены сайта"]
                     if parts:
                         # Пост правили только что — часовой автосинк ещё не успел.
                         # Такое не расхождение, а очередь: иначе утренний отчёт
@@ -227,18 +253,21 @@ async def run(limit: int) -> int:
         ("Пост удалён, объект на сайте остаётся:", orphaned),
         ("Сайт расходится с постом:", mismatched),
         ("Свежие правки, ждут автосинка (не расхождение):", pending),
+        ("Известные расхождения цен, ожидают обновления Telegram:", known),
+        ("Обновились тарифы ранее известного случая:", updates),
         ("Не удалось проверить:", errors),
     ):
         if bucket:
             lines.append(f"{title} {len(bucket)}")
             lines.extend(f"- {entry}" for entry in bucket)
             lines.append("")
-    findings = len(replaced) + len(orphaned) + len(mismatched)
-    if not findings and not errors:
+    findings = len(replaced) + len(orphaned) + len(mismatched) + len(updates)
+    if not findings and not errors and not known:
         lines.append("Расхождений нет: сайт совпадает с каналами.")
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    alert = replaced + orphaned + mismatched
+    state_path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+    alert = replaced + orphaned + mismatched + updates
     REPORT_PATH.with_name("site-vs-telegram-alert.txt").write_text("\n".join(alert), encoding="utf-8")
     REPORT_PATH.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     FINDINGS_PATH.write_text(str(findings) + "\n", encoding="utf-8")
