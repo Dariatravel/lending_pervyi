@@ -519,12 +519,20 @@ def apply_snapshot(page, data, slug=SLUG):
         page = page[:start] + summary_html + page[end:]
     marker = "data-samshit-guest" if slug == SAMSHIT_SLUG else "data-kira-guest" if slug == SLUG else "data-crm-guest"
     page = page.replace('<main class="hotel-site-concept">', f'<main class="hotel-site-concept" {marker}>')
-    page = re.sub(r'(src="[^"]*scripts\.min\.js)(?:\?[^"]*)?"',
-                  r'\1?gallery=1&amp;v=crm-video-on-demand-2"', page)
+    page = bind_live_card(page, slug)
     if not general_layout:
         page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
                       'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
     return page
+
+
+def bind_live_card(page, slug):
+    name = next(key for key, entry in PROJECTS.items() if entry[0] == slug)
+    marker = f'data-live-api="{name}" data-live-hotel="{HOTELS_BY_SLUG[slug]}"'
+    page = re.sub(r'(<main class="hotel-site-concept")(?: data-live-api="[^"]+" data-live-hotel="[^"]+")?',
+                  lambda match: match[1] + " " + marker, page, count=1)
+    return re.sub(r'(src="[^"]*scripts\.min\.js)(?:\?[^"]*)?"',
+                  r'\1?gallery=1&amp;v=crm-live-1"', page)
 
 
 def filter_bank_uploads(data, previous):
@@ -551,9 +559,10 @@ def main():
         data = previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
     else:
         with urlopen(api, timeout=20) as result:
+            verified = getattr(result, "headers", {}).get("X-Hotel-Media") == "published-v1"
             current = validate(json.loads(result.read(2_000_000)), slug)
         previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug) if snapshot.is_file() else {}
-        data = filter_bank_uploads(current, previous)
+        data = current if verified else filter_bank_uploads(current, previous)
     if args.optimize_media:
         from crm_web_media import optimize
         data["web_media"] = optimize(data, previous)

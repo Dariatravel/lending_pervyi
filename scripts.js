@@ -5423,7 +5423,13 @@
     window.addEventListener("resize", syncPlacement, { passive: true });
   }
 
+  const liveCard = selectOne("main.hotel-site-concept[data-live-api][data-live-hotel]");
   async function hydrateHotelPage() {
+    if (liveCard) {
+      // The Telegram catalog and its additional uploads must never replace a CRM gallery.
+      import("/assets/hotel-card-live.mjs?v=1").then(module => module.watchCard(liveCard, initLocalVideoPosters))
+        .catch(() => console.warn("Оставлена последняя публикация карточки"));
+    }
     const hotelRoot = selectOne(".hotel-page-v2");
     if (!hotelRoot && !/^\/hotels\/[^/]+\/?$/.test(window.location.pathname)) return;
 
@@ -5445,21 +5451,21 @@
       const updatedTime = selectOne(".hotel-hero-v2 .updated time");
       const mediaGrid = selectOne(".hotel-media-section .media-grid");
 
-      if (heroTitle && row.title) heroTitle.textContent = row.title;
-      if (heroLead) {
+      if (!liveCard && heroTitle && row.title) heroTitle.textContent = row.title;
+      if (!liveCard && heroLead) {
         const lead = formatLeadText(row);
         if (lead) replaceWithLines(heroLead, lead);
       }
 
       const published = formatPublishedDate(row.published_at);
-      if (updatedTime && published) {
+      if (!liveCard && updatedTime && published) {
         updatedTime.dateTime = published.machine;
         updatedTime.textContent = published.human;
       }
 
-      if (mediaGrid) renderHotelMedia(row, mediaGrid);
+      if (mediaGrid && !liveCard) renderHotelMedia(row, mediaGrid);
 
-      if (row.title) {
+      if (row.title && !liveCard) {
         const baseTitle = document.title.includes("—")
           ? document.title.split("—").slice(1).join("—").trim()
           : "обзор, фото, видео и цены";
@@ -5861,7 +5867,7 @@
   // Некритичное (видео, случайные отзывы, похожие объекты/посты, второстепенный
   // скролл) — после первого кадра, в простое: не блокирует интерфейс.
   whenIdle(() => {
-    void appendPublishedCrmMedia();
+    if (!liveCard) void appendPublishedCrmMedia();
     initHeroVideoQuality();
     initLocalVideoPosters();
     initLocalVideoNaturalPlayback();
