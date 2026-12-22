@@ -1,12 +1,10 @@
-"""Наложить опубликованные поля CRM на гостевую страницу Киры или Самшита."""
+"""Собрать гостевые разделы отелей из опубликованных карточек CRM."""
 import argparse
 import json
 import re
-from collections import Counter
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 from uuid import UUID
@@ -62,8 +60,6 @@ PROJECTS = {
     "grant-cottages": ("grant-kompleks-domikov-s-zavtrakami-2811", "a9be6b0f-59d0-4915-be34-f793f96f56b6",
                   "https://abhazbereg.online/api/public/grant-cottages-layout"),
 }
-CARD_ONLY_SLUGS = {PROJECTS[name][0] for name in ("regina-first", "regina-second", "arash", "heppi-lend", "parus", "lazurit",
-    "sirius", "grant-apartments", "grant-hotel", "grant-cottages")}
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 
 
@@ -79,8 +75,7 @@ def overlay_saved(page, slug):
     if slug not in HOTELS_BY_SLUG:
         return page
     path = snapshot_path(slug)
-    if not path.is_file():
-        return page
+    # Если снимок потерян, нельзя выпускать страницу из поста Telegram.
     return apply_snapshot(page, json.loads(path.read_text(encoding="utf-8")), slug)
 
 
@@ -97,7 +92,10 @@ def strings(row, keys):
 
 def validate(data, slug=SLUG):
     hotel = HOTELS_BY_SLUG[slug]
-    extra = ("guest_summary", "guest_highlights") if "guest_summary" in data else ()
+    extra = ("guest_summary", "guest_highlights")
+    # Старые снимки не содержали обе строки под адресом.
+    if "beach_text" in data or "capacity_text" in data:
+        extra += ("beach_text", "capacity_text")
     schema(data, ("hotel_id", "slug", "guest_title", "guest_address", "guest_description", "guest_nearby", "conditions", "media", "groups", "prices", *extra, *(("web_media",) if "web_media" in data else ())))
     if data["hotel_id"] != hotel or data["slug"] != slug:
         raise ValueError("Неверная привязка карточки")
@@ -107,7 +105,7 @@ def validate(data, slug=SLUG):
     # Старые выгрузки содержали внутренние условия. Исключаем их до записи снимка.
     for private_label in ("Правила проживания", "Условия", "Условия предоплаты", "Условия отмены"):
         data["conditions"].pop(private_label, None)
-    schema(data["conditions"], (*PUBLIC_CONDITIONS, "Уборка") if extra else PUBLIC_CONDITIONS)
+    schema(data["conditions"], (*PUBLIC_CONDITIONS, "Уборка"))
     if any(value is not None and type(value) not in (str, int) for value in data["conditions"].values()):
         raise ValueError("Некорректные условия")
     if not isinstance(data["groups"], list) or not isinstance(data["media"], list):
@@ -119,7 +117,7 @@ def validate(data, slug=SLUG):
     for row in data["media"]:
         strings(row, ("id", "key", "kind", "group"))
         UUID(row["id"])
-        own_bank = bool(extra and re.fullmatch(f"media/photobank/{hotel}/" + ("large" if row["kind"] == "photo" else "video") + r"/[\w-]+\.[A-Za-z0-9]+", row["key"]))
+        own_bank = bool(re.fullmatch(f"media/photobank/{hotel}/" + ("large" if row["kind"] == "photo" else "video") + r"/[\w-]+\.[A-Za-z0-9]+", row["key"]))
         if row["kind"] not in ("photo", "video") or not (own_bank or re.fullmatch("media/(?:videos/)?hotels/" + re.escape(slug) + r"/(?:supplemental/block-[0-9]+/)?[\w.-]+", row["key"])):
             raise ValueError("Недопустимый ключ медиа")
     if len({m["id"] for m in data["media"]}) != len(data["media"]):
@@ -166,43 +164,6 @@ def media_key(item):
     if url.scheme == "https" and url.hostname == "storage.yandexcloud.net" and path.startswith("abhazbereg-media/"):
         return path.split("/", 1)[1]
     return None
-
-
-def gallery(frame, data):
-    if "guest_summary" in data:
-        return crm_gallery(frame, data)
-    files = [item for grid in frame.select(".media-grid") for item in grid.find_all(recursive=False)]
-    if not files or not data["media"]:
-        return str(frame)
-    rows = data["media"]
-    by_id = {m["id"]: m for m in rows}
-    by_key = {m["key"]: m for m in rows}
-    counts = Counter(m["key"] for m in rows)
-    page_counts = Counter(media_key(f) for f in files)
-    groups = {m["title"]: [] for m in data["groups"]}
-    badges = {m["title"]: m["badge"] for m in data["groups"]}
-    matched = {}
-    unmatched = []
-    for item in files:
-        key = media_key(item)
-        explicit = item.get("data-crm-media-id")
-        row = by_id.get(explicit) if explicit else by_key.get(key) if counts[key] == page_counts[key] == 1 else None
-        kind = "photo" if item.name == "img" else "video"
-        if row and row["key"] == key and row["kind"] == kind and row["id"] not in matched:
-            item["data-crm-media-id"] = row["id"]
-            matched[row["id"]] = str(item)
-        else:
-            unmatched.append(str(item))
-    if not matched:
-        return str(frame)
-    for row in rows:
-        if row["id"] in matched:
-            groups.setdefault(row["group"], []).append(matched[row["id"]])
-    groups.setdefault("", []).extend(unmatched)
-    return '<div class="media-group-frame">' + "".join(
-        media_group(name, badges.get(name, ""), "\n".join(items))
-        for name, items in groups.items() if items
-    ) + "</div>"
 
 
 def crm_gallery(frame, data):
@@ -381,9 +342,6 @@ def render_prices(doc):
 def apply_snapshot(page, data, slug=SLUG):
     validate(data, slug)
     general_layout = slug != SLUG
-    if slug in CARD_ONLY_SLUGS:
-        data = {**data, "guest_highlights": data.get("guest_highlights") or "",
-                "prices": data["prices"] or {"description": "", "groups": []}}
     soup = BeautifulSoup(page, "html.parser")
     gallery_selector = ".media-group-frame, .media-grid" if general_layout else ".media-group-frame"
     gallery_section = soup.select_one(".hotel-media-section")
@@ -400,10 +358,9 @@ def apply_snapshot(page, data, slug=SLUG):
     replacements = [(section, "") for section in soup.select(
         "section#supplemental-comments, section#room-overviews"
     )]
-    if slug in CARD_ONLY_SLUGS or not general_layout or data["media"]:
-        replacements.append((owner, '<article class="card">' + str(owner.h2) + gallery(frame, data) + '</article>'))
+    replacements.append((owner, '<article class="card">' + str(owner.h2) + crm_gallery(frame, data) + '</article>'))
     preview = soup.select_one(".hotel-card__gallery")
-    if preview and "guest_summary" in data:
+    if preview:
         photos = [row for row in data["media"] if row["kind"] == "photo"][:4]
         main_photo = preview.select_one(".hotel-card__main-photo")
         thumbs = preview.select_one(".hotel-card__thumbs")
@@ -448,104 +405,79 @@ def apply_snapshot(page, data, slug=SLUG):
     elif not prices:
         raise ValueError("Нет блока цен для размещения условий")
 
-    if data["prices"] is not None:
-        prices_html = render_prices(data["prices"])
-        if prices:
-            replacements.append((prices, prices_html + (conditions_html if not conditions else "")))
-        else:
-            replacements[-1] = (conditions, prices_html + conditions_html)
-    elif not conditions:
-        replacements.append((prices, str(prices) + conditions_html))
+    prices_html = render_prices(data["prices"] or {"description": "", "groups": []})
+    if prices:
+        replacements.append((prices, prices_html + (conditions_html if not conditions else "")))
+    else:
+        replacements[-1] = (conditions, prices_html + conditions_html)
+    # До обновления выгрузки старые снимки содержали только переопределения.
+    # Полная карточка передаёт те же значения, которые видны при редактировании.
+    if "beach_text" in data and not (data["guest_title"] or "").strip():
+        raise ValueError("Нет названия отеля в полной карточке")
     if data["guest_title"]:
         title = soup.select_one("h1")
         if not title:
             raise ValueError("Не найден заголовок карточки")
         title.string = data["guest_title"]
         replacements.append((title, str(title)))
-    if data["guest_address"]:
+    if "beach_text" in data or data["guest_address"]:
         location = soup.select_one("p.location")
         if not location:
             raise ValueError("Не найдена строка адреса")
-        first = location.find(string=lambda value: str(value).strip().startswith("📍"))
-        if first:
-            first.replace_with("📍 " + data["guest_address"])
+        if "beach_text" in data:
+            location.clear()
+            for icon, key in (("📍", "guest_address"), ("🏖️", "beach_text"), ("👥", "capacity_text")):
+                value = (data[key] or "").strip().removeprefix(icon.rstrip("️")).lstrip("️ ").strip()
+                if value:
+                    if location.contents:
+                        location.append(soup.new_tag("br"))
+                    location.append(icon + " " + value)
         else:
-            location.insert(0, soup.new_tag("br"))
-            location.insert(0, "📍 " + data["guest_address"])
+            first = location.find(string=lambda value: str(value).strip().startswith("📍"))
+            if first:
+                first.replace_with("📍 " + data["guest_address"])
+            else:
+                location.insert(0, soup.new_tag("br"))
+                location.insert(0, "📍 " + data["guest_address"])
         replacements.append((location, str(location)))
     line_offsets = [0] + [m.end() for m in re.finditer("\n", page)]
     patches = []
     frame_section = soup.select_one(".hotel-site-concept__detail-main > .hotel-media-section")
     source_summaries = [block for block in frame_section.find_previous_siblings()
                         if block.find("h2") and block.h2.get_text(strip=True).rstrip(":").casefold() == "об объекте"]
-    if "guest_summary" in data:
-        text = "".join("<p>" + guest_inline(line) + "</p>" for line in (data["guest_summary"] or "").splitlines() if line.strip())
-        html = '<article class="section card" data-crm-summary><h2>Об объекте</h2>' + text + '</article>' if text else ""
-        if source_summaries:
-            replacements.extend((block, html if i == 0 else "") for i,block in enumerate(source_summaries))
-        elif html:
-            target = soup.select_one(".hotel-site-concept__detail-main > .hotel-media-section")
-            offset = line_offsets[target.sourceline - 1] + target.sourcepos
-            patches.append((offset, offset, html))
-    if data.get("guest_highlights") is not None:
-        highlights = next((a for a in soup.select(".benefit-grid article") if a.strong and
-                           a.strong.get_text(strip=True).rstrip(":") == "Почему выбирают"), None)
-        items = "".join("<li>" + guest_inline(line) + "</li>" for line in data["guest_highlights"].splitlines() if line.strip())
-        html = '<article' + ('' if items else ' hidden') + '><strong>Почему выбирают</strong><ul>' + items + '</ul></article>'
-        if highlights:
-            replacements.append((highlights, html))
-        else:
-            target = soup.select_one(".benefit-grid")
-            offset = line_offsets[target.sourceline - 1] + target.sourcepos
-            offset = page.index(">", offset) + 1
-            patches.append((offset, offset, html))
-    if general_layout:
-        sections = [section for section in frame_section.parent.select(":scope > section")
-                    if section is not frame_section and section.select_one(".paragraph-blocks")
-                    and not section.select_one("[data-static-important]")]
-        guest_text = render_description(data["guest_description"] or "", data["guest_nearby"])
-        nearby = "".join("<p>" + guest_inline(line) + "</p>"
-                         for line in (data["guest_nearby"] or "").splitlines() if line.strip())
-        if nearby:
-            guest_text += ('<section class="section hotel-site-concept__detail-section"><article class="card">'
-                           '<h2>✔️ Рядом</h2><div class="paragraph-blocks">' + nearby + "</div></article></section>")
-        if sections:
-            replacements.extend((section, guest_text if index == 0 else "") for index, section in enumerate(sections))
-        elif guest_text:
-            start = line_offsets[frame_section.sourceline - 1] + frame_section.sourcepos
-            offset = start + TagEnd(page[start:], frame_section.name).end
-            patches.append((offset, offset, guest_text))
-    legacy_details = () if general_layout else (("guest_description", "Об объекте"), ("guest_nearby", "✔️ Рядом"))
-    for key, label in legacy_details:
-        value = data[key]
-        if key == "guest_nearby" and "guest_summary" in data and value is None:
-            value = ""
-        if value is None:
-            continue
-        details = []
-        for block in soup.select("section.hotel-site-concept__detail-section"):
-            if block in source_summaries:
-                continue
-            heading = block.find("h2")
-            if not heading or not block.select_one(".paragraph-blocks"):
-                continue
-            title = heading.get_text(strip=True).strip("✔️: ").casefold()
-            generated_description = block.has_attr("data-crm-description")
-            if ((title == "рядом" and not generated_description) if key == "guest_nearby"
-                    else (generated_description or title not in ("важно", "рядом"))):
-                details.append(block)
-        body = "".join("<p>" + guest_inline(line) + "</p>" for line in value.splitlines() if line.strip())
-        html = ('<section class="section hotel-site-concept__detail-section"><article class="card"><h2>' +
-                label + '</h2><div class="paragraph-blocks">' + body + '</div></article></section>') if body else ""
-        if key == "guest_description":
-            html = render_description(value, data.get("guest_nearby"))
-        if details:
-            replacements.extend((detail, html if i == 0 else "") for i, detail in enumerate(details))
-        elif html:
-            parent = frame_section.parent
-            start = line_offsets[parent.sourceline - 1] + parent.sourcepos
-            offset = start + TagEnd(page[start:], parent.name).end - len("</div>")
-            patches.append((offset, offset, html))
+    text = "".join("<p>" + guest_inline(line) + "</p>" for line in (data["guest_summary"] or "").splitlines() if line.strip())
+    html = '<article class="section card" data-crm-summary><h2>Об объекте</h2>' + text + '</article>' if text else ""
+    if source_summaries:
+        replacements.extend((block, html if i == 0 else "") for i,block in enumerate(source_summaries))
+    elif html:
+        offset = line_offsets[frame_section.sourceline - 1] + frame_section.sourcepos
+        patches.append((offset, offset, html))
+    highlights = next((a for a in soup.select(".benefit-grid article") if a.strong and
+                       a.strong.get_text(strip=True).rstrip(":") == "Почему выбирают"), None)
+    items = "".join("<li>" + guest_inline(line) + "</li>" for line in (data["guest_highlights"] or "").splitlines() if line.strip())
+    html = '<article' + ('' if items else ' hidden') + '><strong>Почему выбирают</strong><ul>' + items + '</ul></article>'
+    if highlights:
+        replacements.append((highlights, html))
+    else:
+        target = soup.select_one(".benefit-grid")
+        offset = line_offsets[target.sourceline - 1] + target.sourcepos
+        offset = page.index(">", offset) + 1
+        patches.append((offset, offset, html))
+    sections = [section for section in frame_section.parent.select(":scope > section")
+                if section is not frame_section and section not in source_summaries
+                and section.select_one(".paragraph-blocks") and not section.select_one("[data-static-important]")]
+    guest_text = render_description(data["guest_description"] or "", data["guest_nearby"])
+    nearby = "".join("<p>" + guest_inline(line) + "</p>"
+                     for line in (data["guest_nearby"] or "").splitlines() if line.strip())
+    if nearby:
+        guest_text += ('<section class="section hotel-site-concept__detail-section"><article class="card">'
+                       '<h2>✔️ Рядом</h2><div class="paragraph-blocks">' + nearby + "</div></article></section>")
+    if sections:
+        replacements.extend((section, guest_text if index == 0 else "") for index, section in enumerate(sections))
+    elif guest_text:
+        start = line_offsets[frame_section.sourceline - 1] + frame_section.sourcepos
+        offset = start + TagEnd(page[start:], frame_section.name).end
+        patches.append((offset, offset, guest_text))
     for tag, replacement in replacements:
         offset = line_offsets[tag.sourceline - 1] + tag.sourcepos
         end = page.index(">", offset) + 1 - offset if tag.name == "link" else TagEnd(page[offset:], tag.name).end
@@ -587,31 +519,30 @@ def apply_snapshot(page, data, slug=SLUG):
         page = page[:start] + summary_html + page[end:]
     marker = "data-samshit-guest" if slug == SAMSHIT_SLUG else "data-kira-guest" if slug == SLUG else "data-crm-guest"
     page = page.replace('<main class="hotel-site-concept">', f'<main class="hotel-site-concept" {marker}>')
-    page = re.sub(r'(src="[^"]*scripts\.min\.js)(?:\?[^"]*)?"',
-                  r'\1?gallery=1&amp;v=crm-video-on-demand-2"', page)
+    page = bind_live_card(page, slug)
     if not general_layout:
         page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
                       'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
     return page
 
 
-def keep_last_published_fields(current, previous):
-    """Пустые необязательные поля не затирают значения прежней публикации."""
-    result = dict(current)
-    for key in ("guest_title", "guest_address", "prices"):
-        if result[key] is None:
-            result[key] = previous[key]
-    if not result["media"]:
-        result["media"] = previous["media"]
-        result["groups"] = previous["groups"]
-    # Новые загрузки фотобанка публикует отдельный поток после кнопки «На сайт».
-    # Здесь остаются файлы прежней галереи и импортированные с сайта материалы.
-    published_ids = {row["id"] for row in previous["media"]}
-    result["media"] = [
-        row for row in result["media"]
-        if not row["key"].startswith("media/photobank/") or row["id"] in published_ids
-    ]
-    return result
+def bind_live_card(page, slug):
+    name = next(key for key, entry in PROJECTS.items() if entry[0] == slug)
+    marker = f'data-live-api="{name}" data-live-hotel="{HOTELS_BY_SLUG[slug]}"'
+    page = re.sub(r'(<main class="hotel-site-concept")(?: data-live-api="[^"]+" data-live-hotel="[^"]+")?',
+                  lambda match: match[1] + " " + marker, page, count=1)
+    return re.sub(r'(src="[^"]*scripts\.min\.js)(?:\?[^"]*)?"',
+                  r'\1?gallery=1&amp;v=crm-live-1"', page)
+
+
+def filter_bank_uploads(data, previous):
+    # Выгрузка не содержит флага «На сайт». Новые загрузки по этой отметке
+    # публикует catalog_crm_media, а не импорт карточки. Удалённые не возвращаем.
+    published = {(m["id"], m["key"]) for m in previous.get("media", [])}
+    return {**data, "media": [
+        row for row in data["media"]
+        if not row["key"].startswith("media/photobank/") or (row["id"], row["key"]) in published
+    ]}
 
 
 def main():
@@ -622,34 +553,18 @@ def main():
     parser.add_argument("--hotel", choices=PROJECTS, default="kira")
     args = parser.parse_args()
     slug, _, api = PROJECTS[args.hotel]
-    general_layout = slug != SLUG
     page = ROOT / "hotels" / slug / "index.html"
     snapshot = snapshot_path(slug)
     if args.saved:
-        if general_layout and not snapshot.is_file():
-            return
-        data = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
+        data = previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
     else:
-        try:
-            with urlopen(api, timeout=20) as result:
-                data = validate(json.loads(result.read(2_000_000)), slug)
-        except HTTPError as error:
-            if general_layout and error.code == 404 and slug not in CARD_ONLY_SLUGS:
-                print(f"У {slug} пока нет разрешённой к публикации карточки")
-                return
-            raise
-        if snapshot.is_file() and slug not in CARD_ONLY_SLUGS:
-            previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug)
-            data = keep_last_published_fields(data, previous)
-        elif args.hotel in {"kira", "samshit", "sunny-home", "mulberry", "beach-151"}:
-            data["media"] = [
-                row for row in data["media"] if not row["key"].startswith("media/photobank/")
-            ]
-    if "guest_summary" not in data:
-        raise ValueError("Рабочая CRM ещё не отдаёт вторую версию публичного среза")
+        with urlopen(api, timeout=20) as result:
+            verified = getattr(result, "headers", {}).get("X-Hotel-Media") == "published-v1"
+            current = validate(json.loads(result.read(2_000_000)), slug)
+        previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug) if snapshot.is_file() else {}
+        data = current if verified else filter_bank_uploads(current, previous)
     if args.optimize_media:
         from crm_web_media import optimize
-        previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug) if snapshot.is_file() else {}
         data["web_media"] = optimize(data, previous)
         validate(data, slug)
     html = apply_snapshot(page.read_text(encoding="utf-8"), data, slug)
