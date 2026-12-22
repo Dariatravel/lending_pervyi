@@ -117,11 +117,11 @@ def published_price_row(row: dict) -> dict:
     url = url.replace("абхазберег.рф", "xn--80aacbklan7f0b.xn--p1ai")
     with urllib.request.urlopen(url, timeout=30) as response:
         page = response.read().decode("utf-8")
-    block = re.search(r'<ul[^>]*class="price-card__seasons"[^>]*>(.*?)</ul>', page, re.S)
+    block = re.search(r'<section\b[^>]*\bid="prices"[^>]*>(.*?)</section>', page, re.S)
     if not block:
         raise ValueError(f"{url}: опубликованный блок цен не найден; сверка цен не выполнена")
     lines = [html.unescape(re.sub(r"<[^>]+>", "", line)).strip()
-             for line in re.findall(r"<li[^>]*>(.*?)</li>", block.group(1), re.S)]
+             for line in re.findall(r"<(?:h3|p|li)\b[^>]*>(.*?)</(?:h3|p|li)>", block.group(1), re.S)]
     result = copy.deepcopy(row)
     result.setdefault("details", {})["prices"] = lines
     return result
