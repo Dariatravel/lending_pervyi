@@ -56,6 +56,7 @@ if str(ROOT) not in sys.path:
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
+from kira_public_export import is_crm_managed  # noqa: E402
 from sync_abhazbooking_2026 import build_slug, clean_line, parse_post, summary_text  # noqa: E402
 from telegram_runtime import connected_telegram_client, run_async_entrypoint  # noqa: E402
 from telegram_object_text import is_service_text  # noqa: E402
@@ -441,7 +442,8 @@ def load_watch_items(limit: int | None = None) -> list[WatchItem]:
         message_id = int(row.get("source_message_id") or 0)
         if kind not in {"hotel", "kvartira"} or channel not in {"abhazbooking", "abhkvartira"}:
             continue
-        if not slug or not message_id:
+        # Эти посты остаются известными в load_known_sources для защиты от дублей.
+        if not slug or not message_id or (kind == "hotel" and is_crm_managed(slug)):
             continue
         topic_raw = row.get("source_topic_id")
         topic_id = int(topic_raw) if topic_raw else None
@@ -619,6 +621,11 @@ async def scan_new_hotel_objects(
             continue
         title = object_title(text)
         repost_match = find_repost_match(known, title=title, message_id=message_id)
+        if repost_match and is_crm_managed(repost_match.slug):
+            if identity_key(title) == identity_key(repost_match.title):
+                continue
+            # Другой заголовок может быть отдельным спецпредложением.
+            repost_match = None
         if repost_match is not None:
             found.append(
                 NewObject(

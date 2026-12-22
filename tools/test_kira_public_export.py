@@ -26,15 +26,15 @@ class SnapshotTest(unittest.TestCase):
         self.rows = [dict(id="ab000000-0000-4000-8000-00000000000" + str(i),
                           key=key, kind="photo", group=name)
                      for i, (key, name) in enumerate(zip(keys, ["Домик", "Территория"]))]
-        self.data = dict(hotel_id=k.HOTEL, slug=k.SLUG, guest_title=None, guest_address=None, guest_description=None, guest_nearby=None, media=self.rows[::-1], prices=None,
-                         conditions={field: None for field in k.PUBLIC_CONDITIONS},
+        self.data = dict(hotel_id=k.HOTEL, slug=k.SLUG, guest_title=None, guest_address=None, guest_description=None, guest_nearby=None, guest_highlights=None, guest_summary=None, media=self.rows[::-1], prices=None,
+                         conditions={field: None for field in (*k.PUBLIC_CONDITIONS, "Уборка")},
                          groups=[dict(title="Территория", badge="<Обзор>"), dict(title="Домик", badge="")])
 
-    def test_order_matched_files_and_keep_prices_and_media(self):
+    def test_gallery_uses_only_card_files_and_clears_prices(self):
         result = k.apply_snapshot(self.page, self.data)
         soup = BeautifulSoup(result, "html.parser")
-        self.assertEqual(str(soup.select_one("#prices")), str(self.soup.select_one("#prices")))
-        self.assertCountEqual([i["src"] for i in soup.select("img")], [i["src"] for i in self.soup.select("img")])
+        self.assertFalse(soup.select("#prices li"))
+        self.assertEqual(len(soup.select(".media-group-card img")), 2)
         self.assertEqual([i.text for i in soup.select(".media-group-card h3")], ["Территория", "Домик"])
         self.assertEqual(soup.select_one(".media-group-card img")["data-crm-media-id"], self.rows[1]["id"])
         self.assertIn("&lt;Обзор&gt;", result)
@@ -64,8 +64,7 @@ class SnapshotTest(unittest.TestCase):
         self.assertIn(decorated["guest_address"], soup.select_one("p.location").get_text())
         self.assertEqual(soup.select_one("p.location").get_text("|").split("|")[1:],
                          self.soup.select_one("p.location").get_text("|").split("|")[1:])
-        self.assertEqual([tag.get_text() for tag in soup.select(".paragraph-blocks")],
-                         [tag.get_text() for tag in self.soup.select(".paragraph-blocks")])
+        self.assertFalse(soup.select("[data-crm-description]"))
 
     def test_important_lists_only_filled_guest_facts(self):
         self.data["conditions"]["Заезд с"] = "14"
@@ -109,7 +108,7 @@ class SnapshotTest(unittest.TestCase):
         unknown = copy.deepcopy(self.rows[0])
         unknown["key"] = "media/hotels/" + k.SLUG + "/new.jpg"
         new_page = BeautifulSoup(k.apply_snapshot(self.page, {**self.data, "media":[unknown]}), "html.parser")
-        self.assertNotIn("new.jpg", str(new_page.select_one(".media-group-frame")))
+        self.assertIn("new.jpg", str(new_page.select_one(".media-group-frame")))
 
     def test_failed_fetch_does_not_replace_last_snapshot_or_html(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -131,7 +130,6 @@ class SnapshotTest(unittest.TestCase):
                 slug, hotel, api = k.PROJECTS[name]
                 self.assertTrue(slug.endswith("-" + post))
                 self.assertTrue(k.is_crm_managed(slug))
-                self.assertIn(slug, k.CARD_ONLY_SLUGS)
                 self.assertTrue(api.endswith("/" + name + "-layout"))
                 ids.add(hotel)
                 data = dict(self.data, hotel_id=hotel, slug=slug, guest_title=name, guest_summary="",

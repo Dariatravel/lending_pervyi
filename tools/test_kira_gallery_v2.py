@@ -24,14 +24,16 @@ class GalleryV2Test(unittest.TestCase):
                 self.assertIn("Заезд с", clean["conditions"])
 
     def test_card_only_pages_drop_old_gallery_and_prices_on_first_export(self):
-        for slug in export.CARD_ONLY_SLUGS:
+        for slug in export.HOTELS_BY_SLUG:
             with self.subTest(slug=slug):
                 data = json.loads(export.SNAPSHOT.read_text())
                 data.update(slug=slug, hotel_id=export.HOTELS_BY_SLUG[slug], media=[],
-                            groups=[], prices=None, web_media={}, guest_description="Описание CRM")
+                            groups=[], prices=None, web_media={}, guest_description="Описание CRM",
+                            guest_highlights=None, guest_nearby=None, guest_summary=None)
                 source = (export.ROOT / "hotels" / slug / "index.html").read_text()
                 page = BeautifulSoup(export.apply_snapshot(source, data, slug), "html.parser")
-                self.assertFalse(page.select(".hotel-media-section img, .hotel-media-section video"))
+                self.assertFalse(page.select(".hotel-media-section img, .hotel-media-section video, .hotel-card__gallery img"))
+                self.assertFalse(page.select(".benefit-grid article:not(.guest-important) li, [data-crm-summary]"))
                 self.assertFalse(page.select("#prices li, #supplemental-comments, #room-overviews"))
                 self.assertIn("Описание CRM", page.get_text())
 
