@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-22T17:44:09.105058+00:00",
+  "generated_at": "2026-12-23T11:00:23.125457+00:00",
   "schema_version": 1,
   "source": "local-sync",
-  "listings_total": 259,
-  "listings_hotels": 206,
+  "listings_total": 260,
+  "listings_hotels": 207,
   "listings_kvartira": 53,
   "listings": [
     {
@@ -79374,6 +79374,295 @@
             "telegram_post": "abhazbooking/5569",
             "telegram_url": "https://t.me/abhazbooking/5569",
             "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/san-pino-domiki-s-basseynom-5560/video-01-poster.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "source_kind": "hotel",
+      "source_channel": "abhazbooking",
+      "source_message_id": 5573,
+      "source_topic_id": null,
+      "slug": "skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573",
+      "title": "\"СКАЗКА\" апарт-отель и эко-домики у Кындыгского источника",
+      "summary": "Кындыг. 5 минут до пляжа, размещение до 5 человек.",
+      "excerpt": "Три эко домика-студии, площадью 27 кв. м",
+      "city": "Кындыг",
+      "location_text": "Кындыг, ул. Береговая, 1",
+      "distance_text": "5 минут до пляжа",
+      "beach_text": "5 минут до пляжа",
+      "capacity_text": "Размещение до 5 человек",
+      "page_url": "https://абхазберег.рф/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/",
+      "telegram_url": "https://t.me/abhazbooking/5573",
+      "published_at": "2026-12-23",
+      "has_video": true,
+      "cover_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573.jpg",
+      "is_active": true,
+      "details": {
+        "lead": "Кындыг. 5 минут до пляжа, размещение до 5 человек.",
+        "sections": [
+          {
+            "label": "✔️ДОМИКИ:",
+            "lines": [
+              "Три эко домика-студии, площадью 27 кв. м.",
+              "Двуспальная кровать с ортопедическим матрасом шириной 160 см и раскладной диван, прикроватные тумбочки, шкаф. Размещение до 4 человек (либо 3 взрослых).",
+              "В домике есть собственная кухня со всем необходимым для самостоятельного приготовления, санузел с тропическим и гигиеническим душами, веранда.",
+              "Оснащение: сплит-система, телевизор с Алисой, Wi-Fi, мини-холодильник, варочная поверхность ( 3 комфорки), микроволновая печь, вытяжка, чайник с регулировкой режимов температуры, посуда, фен."
+            ]
+          },
+          {
+            "label": "✔️АПАРТАМЕНТЫ:",
+            "lines": [
+              "Апартаменты Барн-хаус номер Семейный, 38 кв. м, первый этаж. Размещение до 5 человек (либо 4 взрослых).",
+              "Двуспальная кровать 160х200, двухъярусная кровать с диваном шириной 120 см на 1 ярусе и дополнительная кровать 80х190 см, прикроватная тумбочка, стойка для хранения вещей, комод.",
+              "Апартаменты Барн-хаус номер С видом на горы, 38 кв. м, второй этаж. Размещение до 4 человек. Двуспальная кровать и раскладной диван, прикроватная тумбочка, стойка для хранения вещей, комод.",
+              "В каждых апартаментах есть собственная оборудованная кухня на лоджии с остекленением и теплым полом. Санузел с тропическим и гигиеническим душами и терраса.",
+              "Оснащение: водяной теплый пол, сплит-система, телевизор, Wi-Fi, мини-холодильник, чайник с регулировкой режимов температуры, микроволновая печь, варочная поверхность (2 комфорки), необходимая посуда, фен."
+            ]
+          },
+          {
+            "label": "✔️ТЕРРИТОРИЯ:",
+            "lines": [
+              "Зеленая территория с плодовыми деревьями, цветами.",
+              "Зона отдыха.",
+              "Мангальная зона и беседка.",
+              "Есть генератор.",
+              "Бесплатная парковка на 5 автомобилей.",
+              "Есь возможность заказать трансфер и экскурсии за доп плату."
+            ]
+          },
+          {
+            "label": "✔️РЯДОМ:",
+            "lines": [
+              "До моря можно дойти несколькими маршрутами 3-5 минут пешком. Среди них есть путь со ступенями и уклоном, а также вариант без лестницы.",
+              "Дорога до пляжа через эвкалиптовую рощу.",
+              "Примерно в 7 минутах ходьбы находится Кындыгский термальный источник. Источник находится в горе, а вода спускается по желобам. Гости купаются внизу и натирают тело лечебной грязью. Грязь и вода - это двойной исцеляющий эффект.",
+              "Температура воды различная в каждом из 6 бассейнов и каждый может подобрать комфортную для себя.",
+              "Имеются противопоказания, ознакомьтесь перед посещением.",
+              "В шаговой доступности от есть необходимая инфраструктура: кафе и столовые, продуктовые магазины.",
+              "Неподалеку есть русская баня с эвкалиптовыми вениками, массажами, домашние продукты и напитки, вкусная вода, национальная кухня (подходит для вегетарианцев)."
+            ]
+          },
+          {
+            "label": "✔️УСЛОВИЯ:",
+            "lines": [
+              "При заселении вносится возвратный депозит 5000₽. Возвращается при сохранности имущества отеля.",
+              "Возможно размещение с кошкой или небольшой собакой без доплаты по согласованию.",
+              "При проживании с питомцем предусмотрен дополнительный депозит 5000₽. Возвращается при сохранности имущества отеля.",
+              "По бронированию и наличию номеров пишите в телеграм:",
+              "@abhazbooking_online",
+              "(будьте внимательны ⚠️только этот контакт для брони)",
+              "Мой сайт: abhazbereg.ru"
+            ]
+          }
+        ],
+        "prices": [
+          {
+            "kind": "note",
+            "text": "(за двухместное размещение)"
+          },
+          {
+            "kind": "price",
+            "text": "При проживании от 15 дней 1 день сказочного отдыха В ПОДАРОК!🔥💛"
+          },
+          {
+            "kind": "price",
+            "text": "С 11 января по 31 марта"
+          },
+          {
+            "kind": "price",
+            "text": "3000₽ - эко домик-студия"
+          },
+          {
+            "kind": "price",
+            "text": "3500₽ - Апартаменты Барн-хаус"
+          },
+          {
+            "kind": "price",
+            "text": "Апрель, май"
+          },
+          {
+            "kind": "price",
+            "text": "3 500₽ - эко домик-студия"
+          },
+          {
+            "kind": "price",
+            "text": "4 000₽ - Апартаменты Барн-хаус"
+          },
+          {
+            "kind": "price",
+            "text": "Июнь до 15го"
+          },
+          {
+            "kind": "price",
+            "text": "4500₽ - эко домик-студия"
+          },
+          {
+            "kind": "price",
+            "text": "5000₽ - Апартаменты Барн-хаус"
+          },
+          {
+            "kind": "price",
+            "text": "500₽/сутки - доп место."
+          },
+          {
+            "kind": "price",
+            "text": "Дети до 5 лет без отдельного спального места размещаются бесплатно."
+          }
+        ],
+        "page_path": "/home/runner/work/lending_pervyi/lending_pervyi/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/index.html",
+        "filters": {
+          "distance": [
+            "up-to-5"
+          ],
+          "food": [],
+          "price": [
+            "economy"
+          ],
+          "city": [
+            "sukhum"
+          ],
+          "beach": [
+            "pebble"
+          ],
+          "room": [
+            "balcony",
+            "terrace",
+            "tv",
+            "kitchen",
+            "five-plus"
+          ],
+          "stay": [
+            "cottages",
+            "pets"
+          ]
+        }
+      },
+      "id": 1238,
+      "media": [
+        {
+          "id": 1238001,
+          "media_role": "card",
+          "sort_order": 0,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "cards/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238002,
+          "media_role": "gallery",
+          "sort_order": 1,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-01.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-01.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-01.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238003,
+          "media_role": "gallery",
+          "sort_order": 2,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-02.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-02.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-02.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238004,
+          "media_role": "gallery",
+          "sort_order": 3,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-03.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-03.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-03.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238005,
+          "media_role": "gallery",
+          "sort_order": 4,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-04.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-04.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-04.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238006,
+          "media_role": "gallery",
+          "sort_order": 5,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-05.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-05.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-05.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238007,
+          "media_role": "gallery",
+          "sort_order": 6,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-06.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-06.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-06.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238008,
+          "media_role": "gallery",
+          "sort_order": 7,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-07.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-07.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-07.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238009,
+          "media_role": "gallery",
+          "sort_order": 8,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-08.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-08.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-08.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238010,
+          "media_role": "gallery",
+          "sort_order": 9,
+          "mime_type": "image/jpeg",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-09.jpg",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-09.jpg",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/photo-09.jpg",
+          "details": {}
+        },
+        {
+          "id": 1238011,
+          "media_role": "gallery",
+          "sort_order": 10,
+          "mime_type": "video/mp4",
+          "source_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/video-01.mp4",
+          "storage_bucket": "abhazbereg-media",
+          "storage_path": "videos/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/video-01.mp4",
+          "public_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/video-01.mp4",
+          "details": {
+            "telegram_post": "abhazbooking/5582",
+            "telegram_url": "https://t.me/abhazbooking/5582",
+            "poster_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/videos/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/video-01-poster.jpg"
           }
         }
       ]
