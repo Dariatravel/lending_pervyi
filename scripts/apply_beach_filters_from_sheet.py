@@ -79,31 +79,13 @@ def has_value(value: str) -> bool:
 
 
 def infer_beach_filters(ad: str, ae: str, af: str) -> list[str]:
-    values: list[str] = []
-    ad_v = str(ad or "").strip()
-    ae_v = str(ae or "").strip()
-    af_v = str(af or "").strip()
+    # Один разбор для отдельного и общего импорта: пустота не означает гальку.
+    from apply_all_filters_from_sheet import COL, infer_beach
 
-    has_any_source = any([has_value(ad_v), has_value(ae_v), has_value(af_v)])
-
-    if has_value(ad_v):
-        values.append(PINE)
-
-    if has_value(ae_v):
-        low = ae_v.lower()
-        if "песок/мелкая галька" in low or "мелкая галька/песок" in low:
-            values.append(PITSUNDA_BAY)
-        elif "песок" in low and "мелк" not in low:
-            values.append(SAND_LDZAA)
-
-    if has_value(af_v):
-        values.append(SAND_SUKHUM)
-
-    if not has_any_source:
-        values.append(PEBBLE)
-
-    # Уникальные, в исходном порядке
-    return list(dict.fromkeys(values))
+    row = [''] * (max(COL.values()) + 1)
+    for key, value in (('beach_ad', ad), ('beach_ae', ae), ('beach_af', af)):
+        row[COL[key]] = str(value or '').strip()
+    return infer_beach(row)
 
 
 def fetch_sheet_rows(credentials_path: Path) -> list[list[str]]:

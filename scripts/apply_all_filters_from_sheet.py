@@ -212,28 +212,66 @@ def infer_distance(row: list[str]) -> list[str]:
     return dedupe(values)
 
 
+# Отрицания относятся к фактам в своей части фразы, а не ко всей ячейке.
+FOOD_PARTS = re.compile(r'[,;.()\n]+')
+FOOD_ITEMS = {
+    'breakfast': re.compile(r'завтрак\w*'),
+    'lunch': re.compile(r'обед\w*'),
+    'dinner': re.compile(r'ужин\w*'),
+    'full': re.compile(r'трехраз\w*|полный пансион|все включено'),
+    'half': re.compile(r'полупансион\w*'),
+    'cafe': re.compile(r'кафе|столов\w*|ресторан\w*|кофейн\w*'),
+    'food': re.compile(r'питани\w*'),
+}
+FOOD_NEG = re.compile(r'(?<![а-я])нет(?![а-я])|отсутств\w*|не\s+предусмотр\w*')
+FOOD_WITHOUT = re.compile(r'(?<![а-я])без\s+(\w+)')
+
+
+def food_facts(text: str) -> tuple[set[str], set[str]]:
+    present: set[str] = set()
+    denied: set[str] = set()
+    for part in FOOD_PARTS.split(text):
+        # Отсутствие сведений не доказывает отсутствие услуги.
+        if re.search(r'нет\s+(информации|сведений|данных)', part):
+            continue
+        mentioned = {key for key, pattern in FOOD_ITEMS.items() if pattern.search(part)}
+        negative = set()
+        for word in FOOD_WITHOUT.findall(part):
+            negative.update(key for key, pattern in FOOD_ITEMS.items() if pattern.fullmatch(word))
+        if FOOD_NEG.search(part):
+            negative.update(mentioned)
+            if not mentioned and FOOD_NEG.fullmatch(part.strip()):
+                negative.add('food')
+        present.update(mentioned - negative)
+        denied.update(negative)
+    return present - denied, denied
+
+
 def infer_food(row: list[str]) -> list[str]:
     label = get_cell(row, 'food_filter').lower().replace('ё', 'е')
     description = get_cell(row, 'food_description').lower().replace('ё', 'е')
     text = label or description
+    present, denied = food_facts(text)
     values: list[str] = []
-    if 'без питан' in text:
+    # Пустота, прочерк и кухня сами по себе не доказывают отсутствие питания.
+    if 'food' in denied or re.fullmatch(r'(нет|no|false|0)[.!]?', text):
         values.append('no-food')
-    if any(word in text for word in ('трехраз', 'полный пансион', 'все включено')) or (
-        label and all(word in label for word in ('завтрак', 'обед', 'ужин'))
-    ):
+    if 'full' in present or (label and {'breakfast', 'lunch', 'dinner'} <= present):
         values.append('full-board')
-    elif 'полупансион' in text or (label and 'завтрак' in label and 'ужин' in label):
+    elif 'half' in present or (label and {'breakfast', 'dinner'} <= present):
         values.append('half-board')
-    elif 'завтрак' in text and not any(word in text for word in ('без завтрак', 'завтрака нет')):
+    elif 'breakfast' in present:
         values.append('breakfast')
-    # Кафе в AV не описывает включённый в цену завтрак из AU.
-    breakfast_option = re.search(r'завтрак[иа]?\s*(?:,?\s*(?:либо|или)|включен)', description + ' ' + label)
-    if breakfast_option and 'breakfast' not in values and 'no-food' not in values:
+    # Сохраняем дополнение из AU при AV «кафе», только для явно
+    # включённого/альтернативного завтрака и без отрицания завтрака в AV.
+    description_present, _ = food_facts(description)
+    breakfast_option = re.search(r'завтрак[иа]?\s*(?:,?\s*(?:либо|или)|включен)', description)
+    if (breakfast_option and 'breakfast' in description_present
+            and 'breakfast' not in denied and 'no-food' not in values
+            and not any(value in values for value in ('breakfast', 'half-board', 'full-board'))):
         values.append('breakfast')
-    if any(word in text for word in ('кафе', 'столовая', 'столовой', 'ресторан', 'кофейня')):
+    if 'cafe' in present:
         values.append('cafe')
-
     return dedupe(values)
 
 
@@ -299,6 +337,12 @@ def infer_city(row: list[str]) -> list[str]:
     return dedupe(values)
 
 
+def beach_has_yes(value: str) -> bool:
+    return has_yes(value) and not re.fullmatch(
+        r'(–|\?+|неизвестно|не указано|уточнить)', value.lower().strip()
+    )
+
+
 def infer_beach(row: list[str]) -> list[str]:
     ad = get_cell(row, 'beach_ad')
     ae = get_cell(row, 'beach_ae')
@@ -306,11 +350,11 @@ def infer_beach(row: list[str]) -> list[str]:
 
     values: list[str] = []
 
-    if has_yes(ad):
+    if beach_has_yes(ad):
         values.append('pine-pebble-ldzaa-pitsunda')
 
     ae_low = ae.lower()
-    if has_yes(ae):
+    if beach_has_yes(ae):
         if 'песок/мелкая галька' in ae_low or 'мелкая галька/песок' in ae_low:
             values.append('pitsunda-bay-mixed')
         elif '(песок)' in ae_low:
@@ -318,10 +362,12 @@ def infer_beach(row: list[str]) -> list[str]:
         elif 'песок' in ae_low and 'мелк' not in ae_low:
             values.append('sand-ldzaa')
 
-    if has_yes(af):
+    if beach_has_yes(af):
         values.append('sand-sukhum')
 
-    if not any([has_yes(ad), has_yes(ae), has_yes(af)]):
+    # Галечный — прежний вывод только при трёх явных отрицаниях.
+    # Если хотя бы одна ячейка пуста, тип пляжа неизвестен.
+    if all(re.fullmatch(r'(нет|no|false|0)', value.lower()) for value in (ad, ae, af)):
         values.append('pebble')
 
     return dedupe(values)
