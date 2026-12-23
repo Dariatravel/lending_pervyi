@@ -225,19 +225,53 @@ FOOD_ITEMS = {
 }
 FOOD_NEG = re.compile(r'(?<![а-я])нет(?![а-я])|отсутств\w*|не\s+предусмотр\w*')
 FOOD_WITHOUT = re.compile(r'(?<![а-я])без\s+(\w+)')
+FOOD_ITEM_TEXT = '(?:' + '|'.join(pattern.pattern for pattern in FOOD_ITEMS.values()) + ')'
+FOOD_LIST_TEXT = FOOD_ITEM_TEXT + r'(?:(?:\s+(?:или|и)\s+|\s*/\s*)' + FOOD_ITEM_TEXT + ')*'
+FOOD_WITHOUT_LIST = re.compile(r'(?<![а-я])без\s+' + FOOD_LIST_TEXT)
+
+
+def food_parts(text: str):
+    """Не разрываем перечисления, но отделяем самостоятельные утверждения."""
+    assertion = re.compile(r'(?<![а-я])есть(?![а-я])|включен\w*|предусмотр\w*')
+    for part in FOOD_PARTS.split(text):
+        # Защищаем отрицательный список до разделения утверждений союзами.
+        part = FOOD_WITHOUT_LIST.sub(
+            lambda match: re.sub(r'\s+(?:или|и)\s+', '/', match.group()), part
+        )
+        pieces = re.split(r'\s+(?:и|а|но)\s+', part)
+        current = pieces[0]
+        for following in pieces[1:]:
+            if assertion.search(FOOD_NEG.sub('', current)) or (
+                assertion.search(FOOD_NEG.sub('', following))
+                and (FOOD_NEG.search(current) or FOOD_WITHOUT.search(current))
+            ):
+                yield current
+                current = following
+            else:
+                current += ' и ' + following
+        yield current
 
 
 def food_facts(text: str) -> tuple[set[str], set[str]]:
     present: set[str] = set()
     denied: set[str] = set()
-    for part in FOOD_PARTS.split(text):
-        # Отсутствие сведений не доказывает отсутствие услуги.
-        if re.search(r'нет\s+(информации|сведений|данных)', part):
+    for part in food_parts(text):
+        # Порядок слов не превращает отсутствие сведений в отсутствие услуги.
+        info_subject = r'(?:информаци[яи]|сведени[яй]|данны[ех])'
+        if (re.search(r'^\s*' + info_subject + r'\b.*(?:нет|отсутств\w*)', part)
+                or re.search(r'^\s*(?:нет|отсутств\w*)\s+' + info_subject + r'\b', part)):
             continue
         mentioned = {key for key, pattern in FOOD_ITEMS.items() if pattern.search(part)}
         negative = set()
-        for word in FOOD_WITHOUT.findall(part):
+        for match in FOOD_WITHOUT.finditer(part):
+            word = match.group(1)
             negative.update(key for key, pattern in FOOD_ITEMS.items() if pattern.fullmatch(word))
+            # Отрицание относится к списку, даже если после него есть
+            # пунктуация или уточнение: «без обеда и ужина на территории».
+            listed_match = re.match(FOOD_LIST_TEXT, part[match.start(1):])
+            if listed_match:
+                negative.update(key for key, pattern in FOOD_ITEMS.items()
+                                if pattern.search(listed_match.group()))
         if FOOD_NEG.search(part):
             negative.update(mentioned)
             if not mentioned and FOOD_NEG.fullmatch(part.strip()):

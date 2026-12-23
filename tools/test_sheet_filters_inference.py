@@ -48,6 +48,34 @@ class SheetFiltersTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(infer_food(row(food_filter=text)), expected)
 
+    def test_independent_review_regressions(self):
+        cases = [
+            ('Завтрак включен и ужина нет', ['breakfast']),
+            ('Завтрак включен без обеда и ужина', ['breakfast']),
+            ('Завтрак предусмотрен без обеда и ужина', ['breakfast']),
+            ('Завтрак включен по информации отеля', ['breakfast']),
+            ('По данным отеля завтрак включен', ['breakfast']),
+            ('По данным отеля питания нет', ['no-food']),
+            ('Не предусмотрены обед и ужин, завтрак включен', ['breakfast']),
+            ('Завтрак включен, без обеда и ужина!', ['breakfast']),
+            ('Завтрак включен, без обеда и ужина на территории', ['breakfast']),
+            ('Завтрак включен в цену и ужин не предусмотрен', ['breakfast']),
+            ('Ужина нет, завтрак включен', ['breakfast']),
+            ('Ужина нет и завтрак включен', ['breakfast']),
+            ('Информация о питании отсутствует', []),
+            ('Сведения о питании отсутствуют', []),
+            ('Данных о питании нет', []),
+            ('Завтрак включен, без обеда и ужина', ['breakfast']),
+            ('Завтрак включен и без обеда и ужина', ['breakfast']),
+            ('Завтрак включен и обед и ужин отсутствуют', ['breakfast']),
+            ('Завтрак и ужин не предусмотрены', []),
+            ('Завтрак включен и сведений об ужине нет', ['breakfast']),
+        ]
+        for text, expected in cases:
+            for source in ('food_filter', 'food_description'):
+                with self.subTest(text=text, source=source):
+                    self.assertEqual(infer_food(row(**{source: text})), expected)
+
     def test_description_and_label_priority(self):
         cases = [
             ('', 'Завтрак включен', ['breakfast']),
