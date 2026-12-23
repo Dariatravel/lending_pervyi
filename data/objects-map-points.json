@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:00:21.884459+00:00",
+  "generated_at": "2026-12-23T18:39:21.356059+00:00",
   "constructor_id": "47a048a54a4e4cf37fe78f17d5eda329d8c2953f90ff0882671cd20baa5dac33",
   "points": [
     {
@@ -24,6 +24,14 @@
       "lat": 42.857166,
       "lon": 41.75794,
       "url": "/hotels/radonovyy-istochnik-otel-v-gorah-3064/",
+      "cityKey": ""
+    },
+    {
+      "title": "\"СКАЗКА\" апарт-отель и эко-домики у Кындыгского источника",
+      "address": "Кындыг, ул. Береговая, 1",
+      "lat": 42.795265,
+      "lon": 41.261148,
+      "url": "/hotels/skazka-apart-otel-i-eko-domiki-u-kyndygskogo-istochnika-5573/",
       "cityKey": ""
     },
     {
@@ -2052,18 +2060,18 @@
     }
   ],
   "stats": {
-    "placemarks_total": 498,
-    "placemarks_unique": 249,
-    "pages_total": 510,
-    "pages_on_disk": 574,
-    "pages_excluded": 64,
-    "from_constructor": 275,
+    "placemarks_total": 500,
+    "placemarks_unique": 250,
+    "pages_total": 509,
+    "pages_on_disk": 575,
+    "pages_excluded": 66,
+    "from_constructor": 276,
     "from_page_coords": 0,
     "from_manual": 0,
-    "skipped_without_constructor": 235,
-    "skipped_without_coords": 235,
+    "skipped_without_constructor": 233,
+    "skipped_without_coords": 233,
     "shared_coordinate_groups": 36,
     "deduped_redirect_points": 19,
-    "points_total": 256
+    "points_total": 257
   }
 }
