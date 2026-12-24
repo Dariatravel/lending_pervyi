@@ -1,0 +1,24 @@
+name: Card tariff receiver tests
+on:
+  pull_request:
+    paths:
+      - 'scripts/card_tariff_*.py'
+      - 'tools/test_card_tariff*.py'
+      - 'tools/check_card_tariff_server_packet.py'
+      - 'tools/fixtures/card-tariff-server-sample.json'
+      - 'scripts/kira_public_export.py'
+      - 'scripts/public_guest_layout.py'
+      - '.github/workflows/card-tariff-receiver-test.yml'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install beautifulsoup4
+      - run: python -m unittest discover -s tools -p 'test_card_tariff*.py'
