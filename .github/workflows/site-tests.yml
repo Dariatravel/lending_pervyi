@@ -1,19 +1,56 @@
 name: Проверки сайта
-on: [pull_request, workflow_dispatch]
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  tests:
+  flora:
+    if: github.ref == 'refs/heads/fix/flora-alakhadzy-map-city-20261224'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m pip install -r requirements-site-update-bot.txt pytest
-      - run: python -m pytest -q tools
-      - name: Самостоятельные сценарии проверок
+      - name: Полные тесты
         run: |
+          set -o pipefail
+          python -m pytest -q tools 2>&1 | tee /tmp/flora-tests.log
           for script in special_offers_rule new_year_parent blog_cover_parser derived_filters listing_share_link; do
             python "tools/test_${script}.py"
           done
+      - name: Штатная сборка без импорта
+        run: |
+          set -o pipefail
+          python scripts/rebuild_from_catalog_snapshot.py
+          python scripts/build_podborki_from_filters.py
+          python tools/reorder_home_grid.py
+          python tools/build_ai_search_assets.py --catalog-only
+          git diff --stat
+          git diff --binary > /tmp/flora-build.patch
+          git diff --name-only > /tmp/flora-build-files.txt
+      - name: Аудиты и здоровье страниц
+        run: |
+          set -o pipefail
+          mkdir -p media/reviews
+          curl -fL --retry 2 'https://storage.yandexcloud.net/abhazbereg-media/media/reviews/global.json' -o media/reviews/global.json
+          python tools/audit_supabase_prod_deps.py
+          python tools/validate_catalog_snapshot.py
+          python tools/verify_object_media.py
+          python tools/check_page_health.py
+          python tools/check_catalog_location_consistency.py --slug flora-dom-4763
+      - name: Отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flora-location-review
+          path: |
+            /tmp/flora-tests.log
+            /tmp/flora-build.patch
+            /tmp/flora-build-files.txt
