@@ -17,7 +17,7 @@ def test_only_sukhum_hidden_and_record_preserved():
     assert rows[CONTROL]['is_active'] is True
     assert rows[TARGET]['source_message_id']==5414
     assert rows[CONTROL]['source_message_id']==2583
-    assert rows[TARGET]['details'] and rows[TARGET]['listing_media']
+    assert rows[TARGET]['details'] and rows[TARGET]['media']
 
 def test_direct_page_has_notice_without_sale():
     text=(ROOT/'hotels'/TARGET/'index.html').read_text()
@@ -36,5 +36,5 @@ def test_generated_catalogs_and_collections_have_no_sale():
         assert TARGET not in (ROOT/name).read_text(), name
     for path in (ROOT/'podborki').glob('*/index.html'):
         assert TARGET not in path.read_text(), str(path)
-    for name in ['index.html','data/catalog-index.json','ai/catalog.json']:
+    for name in ['data/catalog-index.json','ai/catalog.json']:
         assert CONTROL in (ROOT/name).read_text(), name

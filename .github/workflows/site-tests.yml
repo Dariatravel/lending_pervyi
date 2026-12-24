@@ -26,6 +26,34 @@ jobs:
           python scripts/hide_listings_from_site.py
           python scripts/build_objects_map_points.py
           python tools/build_ai_search_assets.py --catalog-only
+      - name: Зафиксировать точный состав выпускного дерева
+        run: |
+          python - <<'FREEZE'
+          import json,subprocess
+          from pathlib import Path
+          base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
+          target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
+          generated={'index.html','data/catalog-snapshot.json','data/catalog-index.json','data/objects-map-points.json','ai/catalog.json','llms.txt','sitemap.xml'}
+          chosen=[];excluded=[]
+          for name in subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines():
+              if name=='.github/workflows/site-tests.yml':continue
+              before=subprocess.run(['git','show',base+':'+name],capture_output=True,text=True).stdout
+              keep=name in generated or name=='tools/hidden_listings.json' or name=='docs/reviews/hide-lazurit-suhum-5414.md' or name=='tools/test_lazurit_suhum_visibility.py' or name=='hotels/'+target+'/index.html' or (name.startswith('podborki/') and target in before)
+              if keep:chosen.append(name)
+              else:
+                  assert name.endswith('/index.html') and name.startswith(('hotels/','kvartira/','podborki/')), 'Неожиданное изменение: '+name
+                  assert before, 'Неожиданная новая страница: '+name
+                  Path(name).write_text(before)
+                  excluded.append(name)
+          Path('release-selected.json').write_text(json.dumps(chosen))
+          Path('release-excluded.json').write_text(json.dumps(excluded,ensure_ascii=False,indent=2))
+          print('Восстановлены посторонние результаты общей пересборки:',len(excluded))
+          print('\n'.join(excluded))
+          remaining=set(subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines())-{'.github/workflows/site-tests.yml'}
+          assert remaining==set(chosen), 'Состав дерева отличается от пакета'
+          control='hotels/lazurit-novyy-otel-s-zavtrakami-2583/index.html'
+          assert Path(control).read_bytes()==subprocess.check_output(['git','show',base+':'+control]), 'Изменён HTML контрольного Лазурита'
+          FREEZE
       - name: Неизменность всех тарифов и контрольного объекта
         run: |
           python - <<'CHECK'
@@ -65,18 +93,10 @@ jobs:
           from pathlib import Path
           target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
           base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
-          generated={'index.html','data/catalog-snapshot.json','data/catalog-index.json','data/objects-map-points.json','ai/catalog.json','llms.txt','sitemap.xml'}
-          changed=subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines()
-          result=[]
-          for name in changed:
-              if name=='.github/workflows/site-tests.yml':continue
-              p=Path(name)
-              before=subprocess.run(['git','show',base+':'+name],capture_output=True,text=True).stdout
-              after=p.read_text() if p.is_file() else ''
-              keep=name in generated or name=='tools/hidden_listings.json' or name.startswith('docs/reviews/hide-lazurit-') or name=='tools/test_lazurit_suhum_visibility.py' or name=='hotels/'+target+'/index.html' or (name.startswith('podborki/') and target in before)
-              if keep:
-                  assert p.is_file(),name
-                  result.append({'path':name,'content':after})
+          chosen=json.loads(Path('release-selected.json').read_text())
+          changed=set(subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines())-{'.github/workflows/site-tests.yml'}
+          assert changed==set(chosen), 'После проверок изменён состав пакета'
+          result=[{'path':name,'content':Path(name).read_text()} for name in chosen]
           Path('release-files.json').write_text(json.dumps(result,ensure_ascii=False))
           Path('release-paths.txt').write_text('\n'.join(r['path'] for r in result))
           print(Path('release-paths.txt').read_text())
@@ -87,4 +107,5 @@ jobs:
           path: |
             release-files.json
             release-paths.txt
+            release-excluded.json
             output/hidden_listings_report.txt
