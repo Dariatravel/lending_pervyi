@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 10
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -33,7 +33,12 @@ jobs:
           from pathlib import Path
           base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
           target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
-          generated={'index.html','data/catalog-snapshot.json','data/catalog-index.json','data/objects-map-points.json','ai/catalog.json','llms.txt','sitemap.xml'}
+          generated={'index.html','data/catalog-snapshot.json','data/catalog-index.json','data/objects-map-points.json','ai/catalog.json','ai/llms.txt','llms.txt','sitemap.xml'}
+          def check_untracked():
+              allowed={'release-selected.json','release-excluded.json','release-hashes.json'}
+              extra=set(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines())-allowed
+              assert not extra, 'Неожиданные неотслеживаемые файлы: '+repr(sorted(extra))
+          check_untracked()
           chosen=[];excluded=[]
           for name in subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines():
               if name=='.github/workflows/site-tests.yml':continue
@@ -45,6 +50,8 @@ jobs:
                   assert before, 'Неожиданная новая страница: '+name
                   Path(name).write_text(before)
                   excluded.append(name)
+          import hashlib
+          Path('release-hashes.json').write_text(json.dumps({n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in chosen}))
           Path('release-selected.json').write_text(json.dumps(chosen))
           Path('release-excluded.json').write_text(json.dumps(excluded,ensure_ascii=False,indent=2))
           print('Восстановлены посторонние результаты общей пересборки:',len(excluded))
@@ -96,6 +103,11 @@ jobs:
           chosen=json.loads(Path('release-selected.json').read_text())
           changed=set(subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines())-{'.github/workflows/site-tests.yml'}
           assert changed==set(chosen), 'После проверок изменён состав пакета'
+          import hashlib
+          hashes=json.loads(Path('release-hashes.json').read_text())
+          assert hashes=={n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in chosen}, 'После проверок изменены байты пакета'
+          extra=set(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines())-{'release-selected.json','release-excluded.json','release-hashes.json'}
+          assert not extra, 'Неожиданные новые файлы: '+repr(sorted(extra))
           result=[{'path':name,'content':Path(name).read_text()} for name in chosen]
           Path('release-files.json').write_text(json.dumps(result,ensure_ascii=False))
           Path('release-paths.txt').write_text('\n'.join(r['path'] for r in result))
@@ -108,4 +120,5 @@ jobs:
             release-files.json
             release-paths.txt
             release-excluded.json
+            release-hashes.json
             output/hidden_listings_report.txt
