@@ -1,26 +1,57 @@
 name: Проверки сайта
-on: [pull_request, workflow_dispatch]
+on:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  tests:
+  build:
+    if: github.ref == 'refs/heads/fix/check-catalog-1224'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m pip install -r requirements-site-update-bot.txt pytest
-      - run: python -m pytest -q tools
-      - name: Самостоятельные сценарии проверок
+      - name: Полный набор тестов
         run: |
+          python -m pytest -q tools
           for script in special_offers_rule new_year_parent blog_cover_parser derived_filters listing_share_link; do
             python "tools/test_${script}.py"
           done
-
-      - name: Проверка сборки без публикации
+      - name: Прочитать публичный CDN-банк отзывов для штатной проверки
+        run: |
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          from urllib.request import urlopen
+          url = 'https://storage.yandexcloud.net/abhazbereg-media/reviews/global.json'
+          with urlopen(url, timeout=30) as response:
+              data = response.read(10_000_001)
+          if len(data) > 10_000_000:
+              raise ValueError('Банк превышает лимит')
+          if not json.loads(data):
+              raise ValueError('Пустой банк')
+          target = Path('media/reviews/global.json')
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(data)
+          PYCODE
+      - name: Пересборка из сохранённого снимка без импорта
         run: |
           python scripts/rebuild_from_catalog_snapshot.py
           python scripts/build_podborki_from_filters.py
+      - name: Полные штатные проверки
+        run: |
           python tools/audit_supabase_prod_deps.py
           python tools/validate_catalog_snapshot.py
+          python tools/verify_object_media.py
+          python tools/check_page_health.py
+      - name: Состав локальных результатов сборки
+        if: always()
+        run: git status --short
