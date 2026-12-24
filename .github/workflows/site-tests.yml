@@ -1,124 +1,19 @@
 name: Проверки сайта
-on: [workflow_dispatch]
+on: [pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  hide-check:
-    if: github.ref == 'refs/heads/fix/hide-lazurit-suhum-5414'
+  tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      SKIP_SUPABASE_SYNC: '1'
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 10
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - run: python -m pip install -r requirements-site-update-bot.txt pytest
-      - name: Штатное обратимое скрытие и сборка
+      - run: python -m pytest -q tools
+      - name: Самостоятельные сценарии проверок
         run: |
-          python scripts/hide_listings_from_site.py
-          python scripts/build_objects_map_points.py
-          python tools/build_ai_search_assets.py --catalog-only
-      - name: Зафиксировать точный состав выпускного дерева
-        run: |
-          python - <<'FREEZE'
-          import json,subprocess
-          from pathlib import Path
-          base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
-          target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
-          generated={'index.html','data/catalog-snapshot.json','data/catalog-index.json','data/objects-map-points.json','ai/catalog.json','ai/llms.txt','llms.txt','sitemap.xml'}
-          def check_untracked():
-              allowed={'release-selected.json','release-excluded.json','release-hashes.json'}
-              extra=set(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines())-allowed
-              assert not extra, 'Неожиданные неотслеживаемые файлы: '+repr(sorted(extra))
-          check_untracked()
-          chosen=[];excluded=[]
-          for name in subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines():
-              if name=='.github/workflows/site-tests.yml':continue
-              before=subprocess.run(['git','show',base+':'+name],capture_output=True,text=True).stdout
-              keep=name in generated or name=='tools/hidden_listings.json' or name=='docs/reviews/hide-lazurit-suhum-5414.md' or name=='tools/test_lazurit_suhum_visibility.py' or name=='hotels/'+target+'/index.html' or (name.startswith('podborki/') and target in before)
-              if keep:chosen.append(name)
-              else:
-                  assert name.endswith('/index.html') and name.startswith(('hotels/','kvartira/','podborki/')), 'Неожиданное изменение: '+name
-                  assert before, 'Неожиданная новая страница: '+name
-                  Path(name).write_text(before)
-                  excluded.append(name)
-          import hashlib
-          Path('release-hashes.json').write_text(json.dumps({n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in chosen}))
-          Path('release-selected.json').write_text(json.dumps(chosen))
-          Path('release-excluded.json').write_text(json.dumps(excluded,ensure_ascii=False,indent=2))
-          print('Восстановлены посторонние результаты общей пересборки:',len(excluded))
-          print('\n'.join(excluded))
-          remaining=set(subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines())-{'.github/workflows/site-tests.yml'}
-          assert remaining==set(chosen), 'Состав дерева отличается от пакета'
-          control='hotels/lazurit-novyy-otel-s-zavtrakami-2583/index.html'
-          assert Path(control).read_bytes()==subprocess.check_output(['git','show',base+':'+control]), 'Изменён HTML контрольного Лазурита'
-          FREEZE
-      - name: Неизменность всех тарифов и контрольного объекта
-        run: |
-          python - <<'CHECK'
-          import json,subprocess
-          from pathlib import Path
-          base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
-          target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
-          old=json.loads(subprocess.check_output(['git','show',base+':data/catalog-snapshot.json']))
-          new=json.loads(Path('data/catalog-snapshot.json').read_text())
-          expected=old['listings']
-          for r in expected:
-              if r['slug']==target:r['is_active']=False
-          assert new['listings']==expected, 'Изменены данные помимо деактивации 5414'
-          assert (new['listings_total'],new['listings_hotels'],new['listings_kvartira'])==(259,206,53)
-          old_hidden=set(json.loads(subprocess.check_output(['git','show',base+':tools/hidden_listings.json'])))
-          assert set(json.loads(Path('tools/hidden_listings.json').read_text()))==old_hidden|{target}
-          print('Сохранены все записи, цены, периоды и медиа; изменён только is_active №5414')
-          CHECK
-      - name: Полные тесты
-        run: |
-          python -m pytest -q tools
           for script in special_offers_rule new_year_parent blog_cover_parser derived_filters listing_share_link; do
             python "tools/test_${script}.py"
           done
-      - name: Аудиты и полная проверка сборки
-        run: |
-          mkdir -p media/reviews
-          curl --fail --retry 3 --max-time 60 'https://storage.yandexcloud.net/abhazbereg-media/media/reviews/global.json' -o media/reviews/global.json
-          python tools/audit_supabase_prod_deps.py
-          python tools/validate_catalog_snapshot.py
-          python tools/verify_object_media.py
-          python tools/check_page_health.py
-      - name: Пакет для ревью без публикации
-        run: |
-          python - <<'BUNDLE'
-          import json,subprocess
-          from pathlib import Path
-          target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
-          base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
-          chosen=json.loads(Path('release-selected.json').read_text())
-          changed=set(subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines())-{'.github/workflows/site-tests.yml'}
-          assert changed==set(chosen), 'После проверок изменён состав пакета'
-          import hashlib
-          hashes=json.loads(Path('release-hashes.json').read_text())
-          assert hashes=={n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in chosen}, 'После проверок изменены байты пакета'
-          extra=set(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines())-{'release-selected.json','release-excluded.json','release-hashes.json'}
-          assert not extra, 'Неожиданные новые файлы: '+repr(sorted(extra))
-          result=[{'path':name,'content':Path(name).read_text()} for name in chosen]
-          Path('release-files.json').write_text(json.dumps(result,ensure_ascii=False))
-          Path('release-paths.txt').write_text('\n'.join(r['path'] for r in result))
-          print(Path('release-paths.txt').read_text())
-          BUNDLE
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lazurit-5414-reviewed-candidate
-          path: |
-            release-files.json
-            release-paths.txt
-            release-excluded.json
-            release-hashes.json
-            output/hidden_listings_report.txt

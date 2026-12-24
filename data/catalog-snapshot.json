@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T11:03:17.341729+00:00",
+  "generated_at": "2026-12-24T15:24:27.567296+00:00",
   "schema_version": 1,
   "source": "local-sync",
-  "listings_total": 260,
-  "listings_hotels": 207,
+  "listings_total": 259,
+  "listings_hotels": 206,
   "listings_kvartira": 53,
   "listings": [
     {
@@ -74259,7 +74259,7 @@
       "published_at": "2026-10-22",
       "has_video": false,
       "cover_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414.jpg",
-      "is_active": true,
+      "is_active": false,
       "details": {
         "lead": "с. Дранда. 0 минут до пляжа, размещение до 5 человек.",
         "sections": [
