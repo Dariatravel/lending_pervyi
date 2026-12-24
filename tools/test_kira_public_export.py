@@ -59,12 +59,23 @@ class SnapshotTest(unittest.TestCase):
 
     def test_title_and_address_do_not_replace_description_beach_or_capacity(self):
         decorated = {**self.data, "guest_title":"Новое имя <дом>", "guest_address":"Гагра, тестовый адрес"}
-        soup = BeautifulSoup(k.apply_snapshot(self.page, decorated), "html.parser")
-        self.assertEqual(soup.h1.get_text(), decorated["guest_title"])
-        self.assertIn(decorated["guest_address"], soup.select_one("p.location").get_text())
-        self.assertEqual(soup.select_one("p.location").get_text("|").split("|")[1:],
-                         self.soup.select_one("p.location").get_text("|").split("|")[1:])
-        self.assertFalse(soup.select("[data-crm-description]"))
+        for has_address in (True, False):
+            with self.subTest(has_address=has_address):
+                original = BeautifulSoup(self.page, "html.parser")
+                location = original.select_one("p.location")
+                location.clear()
+                expected = ["🏖️ Контрольный пляж", "👥 Контрольная вместимость"]
+                for line in (["📍 Прежний адрес"] if has_address else []) + expected:
+                    if location.contents:
+                        location.append(original.new_tag("br"))
+                    location.append(line)
+                soup = BeautifulSoup(k.apply_snapshot(str(original), decorated), "html.parser")
+                self.assertEqual(soup.h1.get_text(), decorated["guest_title"])
+                lines = soup.select_one("p.location").get_text("|", strip=True).split("|")
+                self.assertEqual([line for line in lines if line.startswith("📍")],
+                                 ["📍 " + decorated["guest_address"]])
+                self.assertEqual([line for line in lines if not line.startswith("📍")], expected)
+                self.assertFalse(soup.select("[data-crm-description]"))
 
     def test_important_lists_only_filled_guest_facts(self):
         self.data["conditions"]["Заезд с"] = "14"
@@ -152,3 +163,4 @@ class SnapshotTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     k.apply_snapshot(page, dict(data, hotel_id=k.HOTEL), slug)
         self.assertEqual(len(ids), 4)
+
