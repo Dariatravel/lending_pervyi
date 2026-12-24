@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:39:21.356059+00:00",
+  "generated_at": "2026-12-23T23:36:03.871755+00:00",
   "constructor_id": "47a048a54a4e4cf37fe78f17d5eda329d8c2953f90ff0882671cd20baa5dac33",
   "points": [
     {
@@ -344,14 +344,6 @@
       "lat": 43.280351,
       "lon": 40.268088,
       "url": "/kvartira/kiparisovaya-kvartira-1k-gagry-976/",
-      "cityKey": "gagra"
-    },
-    {
-      "title": "\"КИРА\" ГОСТЕВОЙ КОМПЛЕКС",
-      "address": "Гагра, ул. Саят-Нова, 29",
-      "lat": 43.270978,
-      "lon": 40.271016,
-      "url": "/hotels/kira-gostevoy-kompleks-2725/",
       "cityKey": "gagra"
     },
     {
@@ -1212,7 +1204,7 @@
     },
     {
       "title": "\"ХЕППИ ЛЕНД\" домики двухэтажные",
-      "address": "Лдзаа, ул. Речная 44, координаты",
+      "address": "1",
       "lat": 43.17487186981105,
       "lon": 40.3871525122141,
       "url": "/hotels/heppi-lend-domiki-dvuhetazhnye-3313/",
@@ -2065,13 +2057,13 @@
     "pages_total": 509,
     "pages_on_disk": 575,
     "pages_excluded": 66,
-    "from_constructor": 276,
+    "from_constructor": 275,
     "from_page_coords": 0,
     "from_manual": 0,
-    "skipped_without_constructor": 233,
-    "skipped_without_coords": 233,
+    "skipped_without_constructor": 234,
+    "skipped_without_coords": 234,
     "shared_coordinate_groups": 36,
     "deduped_redirect_points": 19,
-    "points_total": 257
+    "points_total": 256
   }
 }
