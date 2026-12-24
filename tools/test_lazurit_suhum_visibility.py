@@ -21,6 +21,7 @@ def test_only_sukhum_hidden_and_record_preserved():
 
 def test_direct_page_has_notice_without_sale():
     text=(ROOT/'hotels'/TARGET/'index.html').read_text()
+    assert len(text)>500 and '</html>' in text.lower(), 'Service worker должен принять новую страницу в кеш'
     soup=BeautifulSoup(text,'html.parser')
     assert 'временно недоступен' in soup.get_text().lower()
     assert 'noindex' in soup.find('meta',attrs={'name':'robots'})['content']

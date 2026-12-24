@@ -46,6 +46,38 @@ jobs:
           path.write_text(new)
           print('Исходный img Геги сохранён без изменения размеров и srcset')
           GEGA
+      - name: Карта сайта без посторонних изменений
+        run: |
+          python - <<'SITEMAP'
+          import re,subprocess,datetime,xml.etree.ElementTree as ET
+          from pathlib import Path
+          base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
+          target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
+          origin='https://абхазберег.рф'
+          old=subprocess.check_output(['git','show',base+':sitemap.xml'],text=True)
+          url=origin+'/hotels/'+target+'/'
+          pattern=r'(?m)^[ \t]*<url>\s*<loc>'+re.escape(url)+r'</loc>[\s\S]*?</url>\r?\n?'
+          new,n=re.subn(pattern,'',old)
+          assert n==1
+          matched=subprocess.check_output(['git','grep','-l',target,base,'--','podborki'],text=True).splitlines()
+          paths=[line.split(':',1)[1] for line in matched]
+          assert len(paths)==13
+          changed={origin+'/'}|{origin+'/'+name.removesuffix('index.html') for name in paths}
+          day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          for loc in changed:
+              block=r'<url>\s*<loc>'+re.escape(loc)+r'</loc>[\s\S]*?</url>'
+              found=re.search(block,new);assert found,loc
+              replacement,count=re.subn(r'<lastmod>[^<]*</lastmod>','<lastmod>'+day+'</lastmod>',found.group())
+              assert count==1
+              new=new[:found.start()]+replacement+new[found.end():]
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          def rows(text):return {e.find('s:loc',ns).text:ET.tostring(e,encoding='unicode') for e in ET.fromstring(text)}
+          a=rows(old);b=rows(new)
+          assert set(b)==set(a)-{url}
+          assert all(a[k]==b[k] for k in b if k not in changed)
+          Path('sitemap.xml').write_text(new)
+          print('Удалён только URL5414; даты обновлены лишь у главной и13 затронутых подборок')
+          SITEMAP
       - name: Зафиксировать точный состав выпускного дерева
         run: |
           python - <<'FREEZE'
