@@ -27,7 +27,6 @@
           "/hotels/san-amra-lyuks-nomera-s-vidom-na-more-2631/",
           "/hotels/plyazhnyy-kompleks-151-na-beregu-4620/",
           "/hotels/domiki-u-mariny-otdyh-u-morya-3922/",
-          "/hotels/lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414/",
           "/hotels/terra-rivera-eko-kompleks-5166/",
           "/hotels/apsa-park-otel-v-zapovednike-2611/",
           "/hotels/amor-domiki-s-basseynom-5069/",
@@ -106,7 +105,10 @@
         ]
       }
     ],
-    "skipped": [],
+    "skipped": [
+      "t.me/abhazbooking/5414: объект снят с сайта",
+      "t.me/abhazbooking/5414: объект снят с сайта"
+    ],
     "themes": [
       {
         "id": "5509",
@@ -140,7 +142,6 @@
           "/hotels/san-amra-lyuks-nomera-s-vidom-na-more-2631/",
           "/hotels/plyazhnyy-kompleks-151-na-beregu-4620/",
           "/hotels/domiki-u-mariny-otdyh-u-morya-3922/",
-          "/hotels/lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414/",
           "/hotels/terra-rivera-eko-kompleks-5166/",
           "/hotels/apsa-park-otel-v-zapovednike-2611/"
         ]
@@ -267,7 +268,6 @@
           "/hotels/oazis-apartamenty-s-kuhney-4061/",
           "/kvartira/zarechnyy-etazh-v-dome-pod-klyuch-1669/",
           "/kvartira/mira-dom-suhum-1345/",
-          "/hotels/lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414/",
           "/hotels/karakas-spa-otel-s-basseynom-i-pitaniem-5477/",
           "/hotels/dzhanat-otel-s-basseynom-i-zavtrakom-5436/",
           "/hotels/ainlan-otel-s-basseynom-i-saunoy-5424/",
@@ -322,7 +322,6 @@
           "/hotels/oazis-apartamenty-s-kuhney-4061/",
           "/kvartira/zarechnyy-etazh-v-dome-pod-klyuch-1669/",
           "/kvartira/mira-dom-suhum-1345/",
-          "/hotels/lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414/",
           "/hotels/karakas-spa-otel-s-basseynom-i-pitaniem-5477/",
           "/hotels/dzhanat-otel-s-basseynom-i-zavtrakom-5436/",
           "/hotels/ainlan-otel-s-basseynom-i-saunoy-5424/",
@@ -344,6 +343,8 @@
         ]
       }
     ],
-    "skipped": []
+    "skipped": [
+      "t.me/abhazbooking/5414: объект снят с сайта"
+    ]
   }
 }
