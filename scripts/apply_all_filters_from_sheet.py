@@ -16,7 +16,7 @@ from googleapiclient.discovery import build
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from catalog_snapshot import load_listings as snapshot_load_listings, update_filters as snapshot_update_filters  # noqa: E402
-from derived_filters import HEATED_POOL, mentions_heated_pool  # noqa: E402
+from derived_filters import HEATED_POOL, mentions_heated_pool, is_alakhadzy_place  # noqa: E402
 from new_year_parent import find_parent_listing, is_new_year_offer  # noqa: E402
 
 ENV_PATH = ROOT / '.env.supabase.local'
@@ -340,7 +340,10 @@ def city_code_from_text(raw: str) -> str | None:
     if normalized in CITY_TEXT_TO_CODE:
         return CITY_TEXT_TO_CODE[normalized]
     for label, code in CITY_TEXT_TO_CODE.items():
-        if label in normalized:
+        if code == 'alakhadzy':
+            if is_alakhadzy_place(normalized):
+                return code
+        elif label in normalized:
             return code
     return None
 

@@ -130,6 +130,12 @@ def _with(values: Any, code: str, present: bool) -> list[str]:
     return out
 
 
+def is_alakhadzy_place(value: str) -> bool:
+    """Населённый пункт в начале адреса, а не часть названия улицы."""
+    place = unicodedata.normalize("NFKC", str(value or "").strip()).lower().replace("ё", "е")
+    return bool(re.match(r"^(?:(?:село|поселок|с\.|п\.)\s*)?алахадз[еы](?=$|[\s,;])", place))
+
+
 def apply_derived_filters(
     filters: dict[str, Any],
     row: dict[str, Any],
@@ -149,8 +155,7 @@ def apply_derived_filters(
     # Явные галочки таблицы сохраняем; чужой непустой город не переопределяем.
     if not _codes(result.get("city")):
         place = str(row.get("city") or "").strip() or str(row.get("location_text") or "").strip()
-        place = unicodedata.normalize("NFKC", place).lower().replace("ё", "е")
-        if re.match(r"^(?:(?:село|поселок|с\.|п\.)\s*)?алахадз[еы](?=$|[\s,;])", place):
+        if is_alakhadzy_place(place):
             result["city"] = ["alakhadzy"]
     room = _codes(result.get("room"))
     heated = HEATED_POOL in room or mentions_heated_pool(listing_text(row))

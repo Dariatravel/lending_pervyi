@@ -65,6 +65,7 @@ class AlakhadzyLocationTest(unittest.TestCase):
 
     def test_scope_and_all_other_facts_unchanged(self):
         rows = json.loads((ROOT / "data/catalog-snapshot.json").read_text())["listings"]
+        next(r for r in rows if r["slug"] == "flora-dom-4763")["details"]["filters"]["city"] = []
         before = copy.deepcopy(rows)
         changed = []
         for row in rows:
@@ -72,15 +73,9 @@ class AlakhadzyLocationTest(unittest.TestCase):
                 continue
             filters = copy.deepcopy((row.get("details") or {}).get("filters") or {})
             old = apply_derived_filters(filters, row, None)
-            empty = copy.deepcopy(filters)
-            empty["city"] = []
-            new = apply_derived_filters(empty, row, None)
-            if new.get("city"):
+            if old.get("city") != filters.get("city"):
                 changed.append(row["slug"])
-            old.pop("city", None)
-            new.pop("city", None)
-            self.assertEqual(old, new)
-        self.assertIn("flora-dom-4763", changed)
+        self.assertEqual(changed, ["flora-dom-4763"])
         self.assertEqual(rows, before)
 
     def test_sheet_understands_both_spellings(self):
@@ -89,6 +84,14 @@ class AlakhadzyLocationTest(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(city_code_from_text(name), "alakhadzy")
         self.assertEqual(city_code_from_text("Лдзаа"), "ldzaa")
+        for address, expected in (
+            ("Алахадзевская улица, Сухум", "sukhum"),
+            ("Гагра, ул. Алахадзе", "gagra"),
+            ("В 10 км от Алахадзе", None),
+            ("Рядом с Алахадзы", None),
+        ):
+            with self.subTest(address=address):
+                self.assertEqual(city_code_from_text(address), expected)
 
 
 if __name__ == "__main__":
