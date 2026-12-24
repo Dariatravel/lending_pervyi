@@ -23,6 +23,7 @@ from telethon.errors.rpcerrorlist import FileReferenceExpiredError
 from telethon.tl.functions import messages as message_functions
 
 from listing_visibility import load_hidden_slugs
+from hidden_hotel_identity import hidden_hotel_identity_slug
 
 ROOT = Path.cwd()
 if str(ROOT) not in sys.path:
@@ -1858,8 +1859,15 @@ async def materialize_object(client: TelegramClient, supa: SupabaseClient | None
     source_kind = object_data['source_kind']
     canonical = object_data['canonical']
     parsed = object_data['parsed']
-    media_messages = object_data['media_messages']
     title = normalize_title(parsed.get('title') or object_data.get('topic_title') or '')
+    hidden_identity = hidden_hotel_identity_slug(
+        source_kind=source_kind, source_id=canonical.id, title=title,
+        location=parsed.get('location') or '', hidden_slugs=load_hidden_slugs(),
+    )
+    if hidden_identity:
+        return {'id': 0, 'slug': hidden_identity, 'title': title,
+                'source_id': canonical.id, 'hidden': True}
+    media_messages = object_data['media_messages']
     if source_kind == 'kvartira':
         hotel_twin = find_hotel_twin_for_kvartira(title)
         if hotel_twin is not None:
@@ -2230,6 +2238,12 @@ async def main() -> None:
 
         for index, obj in enumerate(hotel_objects, start=1):
             hotel_title = obj['parsed'].get('title') or ''
+            if hidden_hotel_identity_slug(
+                source_kind='hotel', source_id=obj['canonical'].id, title=hotel_title,
+                location=obj['parsed'].get('location') or '', hidden_slugs=load_hidden_slugs(),
+            ):
+                print(f'[hidden] Пост {obj["canonical"].id}: действует скрытие Лазурита Сухум', flush=True)
+                continue
             if is_blocked_hotel_title(hotel_title):
                 matched_blocked = hotel_exact_by_source.get(obj['canonical'].id)
                 if matched_blocked is not None and not is_crm_managed(matched_blocked['slug']):
