@@ -325,6 +325,7 @@ CITY_TEXT_TO_CODE = {
     'пицунда': 'pitsunda',
     'гагра': 'gagra',
     'алахадзы': 'alakhadzy',
+    'алахадзе': 'alakhadzy',
     'гудаута': 'gudauta',
     'новый афон': 'new-afon',
     'сухум': 'sukhum',

@@ -59263,7 +59263,9 @@
           "distance": [],
           "food": [],
           "price": [],
-          "city": [],
+          "city": [
+            "alakhadzy"
+          ],
           "beach": [],
           "room": [],
           "stay": []

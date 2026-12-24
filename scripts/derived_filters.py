@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -134,7 +135,7 @@ def apply_derived_filters(
     row: dict[str, Any],
     offseason_slugs: set[str] | None,
 ) -> dict[str, Any]:
-    """Копия фильтров объекта с отметками heated-pool и offseason.
+    """Копия фильтров с heated-pool, offseason и уточнением Алахадзе/Алахадзы.
 
     heated-pool уже мог прийти из таблицы (infer_room) — тогда остаётся; иначе
     ставится по описанию. Обычную отметку pool не трогаем: она из таблицы, и
@@ -143,6 +144,14 @@ def apply_derived_filters(
     не удалось (None), отметку не трогаем.
     """
     result = dict(filters or {})
+    # Алахадзе и Алахадзы — два написания одного населённого пункта.
+    # Используем только поле города/начало адреса, не название или рекламу.
+    # Явные галочки таблицы сохраняем; чужой непустой город не переопределяем.
+    if not _codes(result.get("city")):
+        place = str(row.get("city") or "").strip() or str(row.get("location_text") or "").strip()
+        place = unicodedata.normalize("NFKC", place).lower().replace("ё", "е")
+        if re.match(r"^(?:(?:село|поселок|с\.|п\.)\s*)?алахадз[еы](?=$|[\s,;])", place):
+            result["city"] = ["alakhadzy"]
     room = _codes(result.get("room"))
     heated = HEATED_POOL in room or mentions_heated_pool(listing_text(row))
     if heated:
