@@ -1,11 +1,11 @@
-name: Card tariff HTTP lab
+name: Regina preflight and tariff compatibility lab
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/card-tariff-http-lab-1224'
+    if: github.ref == 'refs/heads/fix/regina-layout-preflight-lab-1224'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

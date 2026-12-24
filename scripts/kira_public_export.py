@@ -563,6 +563,12 @@ def main():
             current = validate(json.loads(result.read(2_000_000)), slug)
         previous = validate(json.loads(snapshot.read_text(encoding="utf-8")), slug) if snapshot.is_file() else {}
         data = current if verified else filter_bank_uploads(current, previous)
+    if __package__:
+        from .public_layout_preflight import check_public_layout
+    else:
+        from public_layout_preflight import check_public_layout
+    check_public_layout(page.read_text(encoding="utf-8"), data, slug,
+                        validator=validate, render_prices=render_prices)
     if args.optimize_media:
         from crm_web_media import optimize
         data["web_media"] = optimize(data, previous)
