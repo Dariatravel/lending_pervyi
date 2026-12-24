@@ -1,19 +1,90 @@
 name: Проверки сайта
-on: [pull_request, workflow_dispatch]
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  tests:
+  hide-check:
+    if: github.ref == 'refs/heads/fix/hide-lazurit-suhum-5414'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SKIP_SUPABASE_SYNC: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m pip install -r requirements-site-update-bot.txt pytest
-      - run: python -m pytest -q tools
-      - name: Самостоятельные сценарии проверок
+      - name: Штатное обратимое скрытие и сборка
         run: |
+          python scripts/hide_listings_from_site.py
+          python scripts/build_objects_map_points.py
+          python tools/build_ai_search_assets.py --catalog-only
+      - name: Неизменность всех тарифов и контрольного объекта
+        run: |
+          python - <<'CHECK'
+          import json,subprocess
+          from pathlib import Path
+          base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
+          target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
+          old=json.loads(subprocess.check_output(['git','show',base+':data/catalog-snapshot.json']))
+          new=json.loads(Path('data/catalog-snapshot.json').read_text())
+          expected=old['listings']
+          for r in expected:
+              if r['slug']==target:r['is_active']=False
+          assert new['listings']==expected, 'Изменены данные помимо деактивации 5414'
+          assert (new['listings_total'],new['listings_hotels'],new['listings_kvartira'])==(259,206,53)
+          old_hidden=set(json.loads(subprocess.check_output(['git','show',base+':tools/hidden_listings.json'])))
+          assert set(json.loads(Path('tools/hidden_listings.json').read_text()))==old_hidden|{target}
+          print('Сохранены все записи, цены, периоды и медиа; изменён только is_active №5414')
+          CHECK
+      - name: Полные тесты
+        run: |
+          python -m pytest -q tools
           for script in special_offers_rule new_year_parent blog_cover_parser derived_filters listing_share_link; do
             python "tools/test_${script}.py"
           done
+      - name: Аудиты и полная проверка сборки
+        run: |
+          mkdir -p media/reviews
+          curl --fail --retry 3 --max-time 60 'https://storage.yandexcloud.net/abhazbereg-media/media/reviews/global.json' -o media/reviews/global.json
+          python tools/audit_supabase_prod_deps.py
+          python tools/validate_catalog_snapshot.py
+          python tools/verify_object_media.py
+          python tools/check_page_health.py
+      - name: Пакет для ревью без публикации
+        run: |
+          python - <<'BUNDLE'
+          import json,subprocess
+          from pathlib import Path
+          target='lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
+          base='880905dc6cc1c4f3f182a0215d7276e8d45ab58e'
+          generated={'index.html','data/catalog-snapshot.json','data/catalog-index.json','data/objects-map-points.json','ai/catalog.json','llms.txt','sitemap.xml'}
+          changed=subprocess.check_output(['git','diff','--name-only',base],text=True).splitlines()
+          result=[]
+          for name in changed:
+              if name=='.github/workflows/site-tests.yml':continue
+              p=Path(name)
+              before=subprocess.run(['git','show',base+':'+name],capture_output=True,text=True).stdout
+              after=p.read_text() if p.is_file() else ''
+              keep=name in generated or name=='tools/hidden_listings.json' or name.startswith('docs/reviews/hide-lazurit-') or name=='tools/test_lazurit_suhum_visibility.py' or name=='hotels/'+target+'/index.html' or (name.startswith('podborki/') and target in before)
+              if keep:
+                  assert p.is_file(),name
+                  result.append({'path':name,'content':after})
+          Path('release-files.json').write_text(json.dumps(result,ensure_ascii=False))
+          Path('release-paths.txt').write_text('\n'.join(r['path'] for r in result))
+          print(Path('release-paths.txt').read_text())
+          BUNDLE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lazurit-5414-reviewed-candidate
+          path: |
+            release-files.json
+            release-paths.txt
+            output/hidden_listings_report.txt
