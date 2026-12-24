@@ -17,3 +17,10 @@ jobs:
           for script in special_offers_rule new_year_parent blog_cover_parser derived_filters listing_share_link; do
             python "tools/test_${script}.py"
           done
+
+      - name: Проверка сборки без публикации
+        run: |
+          python scripts/rebuild_from_catalog_snapshot.py
+          python scripts/build_podborki_from_filters.py
+          python tools/audit_supabase_prod_deps.py
+          python tools/validate_catalog_snapshot.py
