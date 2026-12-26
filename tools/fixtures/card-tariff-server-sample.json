@@ -1,0 +1,5 @@
+{
+  "body": "{\"slug\":\"synthetic-card-hotel\",\"type\":\"hotel.card_tariffs.saved\",\"prices\":{\"groups\":[{\"mode\":\"rows\",\"note\":\"\",\"rows\":[{\"note\":\"\",\"extra\":false,\"amount\":\"4000\",\"period\":\"1–15 июня\"},{\"note\":\"\",\"extra\":false,\"amount\":\"5000\",\"period\":\"16–30 июня\"}],\"title\":\"Номер\",\"freeText\":\"\"}],\"description\":\"Прайс\"},\"source\":\"card\",\"event_id\":\"29717963-3951-4684-bea5-597d5529653e\",\"hotel_id\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"saved_at\":\"2026-12-23T17:46:38.022000Z\",\"schema_version\":1,\"previous_revision\":7}",
+  "signature": "sha256=c8a082af95a420a3014c2cdc3ddd84921f22b1e7c1c3ad320faf80f8379e2f27",
+  "timestamp": "1798047998"
+}
