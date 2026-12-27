@@ -2242,7 +2242,7 @@ async def main() -> None:
                 source_kind='hotel', source_id=obj['canonical'].id, title=hotel_title,
                 location=obj['parsed'].get('location') or '', hidden_slugs=load_hidden_slugs(),
             ):
-                print(f'[hidden] Пост {obj["canonical"].id}: действует скрытие Лазурита Сухум', flush=True)
+                print(f'[hidden] Пост {obj["canonical"].id}: действует ручное скрытие объекта', flush=True)
                 continue
             if is_blocked_hotel_title(hotel_title):
                 matched_blocked = hotel_exact_by_source.get(obj['canonical'].id)

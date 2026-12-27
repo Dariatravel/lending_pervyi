@@ -1435,14 +1435,6 @@
       "cityKey": "pitsunda"
     },
     {
-      "title": "\"МИРА\" домики и номера у озера",
-      "address": "Пицунда, Агрба 16А",
-      "lat": 43.16631261474644,
-      "lon": 40.33922825991013,
-      "url": "/hotels/mira-domiki-i-nomera-u-ozera-2956/",
-      "cityKey": "pitsunda"
-    },
-    {
       "title": "\"МОРЕОН\" КВАРТИРА",
       "address": "Пицунда, улица Агрба, 3/1",
       "lat": 43.159047,
@@ -2056,6 +2048,6 @@
     "skipped_without_coords": 234,
     "shared_coordinate_groups": 36,
     "deduped_redirect_points": 19,
-    "points_total": 255
+    "points_total": 254
   }
 }

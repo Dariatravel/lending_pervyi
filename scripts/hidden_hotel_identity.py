@@ -51,12 +51,33 @@ def hidden_hotel_identity_slug(*, source_kind: str, source_id: Any, title: Any,
     if source_kind != 'hotel':
         return None
     hidden = load_hidden_slugs() if hidden_slugs is None else hidden_slugs
-    if LAZURIT_SUHUM_SLUG not in hidden:
-        return None
     numeric_id = str(source_id).strip()
     if not numeric_id.isdecimal():
         return None
     message_id = int(numeric_id)
+    # МИРА Пицунда: исключение привязано к решению о скрытии исходного 2956.
+    # Изначальный ID проверяем до active-only lookup и до смены slug.
+    mira_slug = 'mira-domiki-i-nomera-u-ozera-2956'
+    if mira_slug in hidden:
+        if message_id == 2956:
+            return mira_slug
+        # Явно другие объекты, в том числе дом Мира в Сухуме.
+        if message_id not in {1345, 1336, 3143, 2830, 4550}:
+            name = set(_words(title).split())
+            address_words = set(_words(location).split())
+            if ({'мира', 'mira'} & name
+                    and not {'сухум', 'сухуми', 'suhum', 'sukhum', 'sukhumi'} & (name | address_words)):
+                # Только точная улица и дом; 16А/1 и 16А-Б не совпадают.
+                address = html.unescape(unicodedata.normalize('NFKC', str(location or '').replace('№', ' '))).casefold()
+                house = re.search(
+                    r'\b(?:агрба|agrba)\s*[,;]?\s*(?:(?:дом|house|д)\.?\s*)?16\s*[аa]'
+                    r'(?!\w|\s*[/\\\-–—]|\s*[,;]?\s*(?:корпус|корп\.|к\.|строение|стр\.|\.\s*\d))',
+                    address,
+                )
+                if house and {'пицунда', 'pitsunda'} & address_words:
+                    return mira_slug
+    if LAZURIT_SUHUM_SLUG not in hidden:
+        return None
     if message_id == LAZURIT_SUHUM_ID:
         return LAZURIT_SUHUM_SLUG
     if message_id == LAZURIT_LDZAA_ID:
