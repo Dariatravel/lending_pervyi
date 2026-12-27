@@ -83,3 +83,61 @@ def test_public_catalogs_have_no_hidden_sale():
         assert SLUG not in p.read_text(),str(p)
     # /mira/ — отдельный дом в Сухуме, его алиас не изменяем.
     assert 'mira-dom-suhum-1345' in (ROOT/'mira/index.html').read_text()
+
+from contextlib import asynccontextmanager
+from tempfile import TemporaryDirectory
+from unittest.mock import AsyncMock
+import unittest
+import catalog_snapshot as snapshot
+
+class MiraFullImportTests(unittest.TestCase):
+    def test_full_main_skips_hidden_before_matching_and_preserves_cleanup_controls(self):
+        for number,title,location in [(2956,'Совсем другое имя',''),(99999,'МИРА','Пицунда, Агрба16А')]:
+            with self.subTest(number=number,title=title),TemporaryDirectory(prefix='lazurit-full-main-') as folder:
+                root=Path(folder);store=root/'data/catalog-snapshot.json';store.parent.mkdir()
+                hidden=dict(id=1,slug=SLUG,source_kind='hotel',source_channel='abhazbooking',source_message_id=2956,is_active=False,details={'prices':[{'amount':'1234','period':'fixture-only'}]},media=[{'public_url':'fixture.webp'}])
+                controls=[dict(id=2,slug='lazurit-novyy-otel-s-zavtrakami-2583',source_kind='hotel',source_channel='abhazbooking',source_message_id=2583,is_active=True,title='Лазурит'),
+                          dict(id=3,slug='terra-rivera-eko-kompleks-5166',source_kind='hotel',source_channel='abhazbooking',source_message_id=5166,is_active=True,title='Терра Ривьера')]
+                store.write_text(json.dumps({'listings':[hidden]+controls}))
+                protected=[store]
+                for row in [hidden]+controls:
+                    page=root/'hotels'/row['slug']/'index.html';page.parent.mkdir(parents=True)
+                    page.write_text('fixture-notice' if row is hidden else '<p>fixture-price1234</p><img src="fixture.webp">')
+                    protected.append(page)
+                photo=root/'fixture.webp';photo.write_bytes(b'fixture-photo');protected.append(photo)
+                before={str(p.relative_to(root)):(p.read_bytes(),p.stat().st_mtime_ns) for p in protected}
+                def obj(identifier,name,address=''):
+                    return dict(source_kind='hotel',canonical=SimpleNamespace(id=identifier,message=name),parsed={'title':name,'location':address},media_messages=[],published_at='2026-01-01')
+                incoming=[obj(number,title,location)]+[obj(r['source_message_id'],r['title']) for r in controls]
+                if number!=2956:self.assertNotIn(2956,[o['canonical'].id for o in incoming])
+                @asynccontextmanager
+                async def fake_connection(*args,**kwargs):yield SimpleNamespace()
+                materialized=[]
+                async def normal_control(client,supa,existing,data,pool):
+                    identifier=data['canonical'].id
+                    self.assertIn(identifier,(2583,5166));self.assertIsNotNone(existing)
+                    self.assertEqual(existing['source_message_id'],identifier);materialized.append(identifier)
+                    return dict(id=existing['id'],slug=existing['slug'],title=existing['title'],source_id=identifier)
+                def allowed_title(name):
+                    self.assertIn(name,('Лазурит','Терра Ривьера'));return False
+                def catalog_identity(**kwargs):
+                    self.assertNotIn('message_id',kwargs,'Скрытый пост дошёл до сопоставления идентичности');return []
+                bomb=Mock(side_effect=AssertionError('Запрещена замена/удаление/создание slug'))
+                replace=AsyncMock(side_effect=AssertionError('Запрещён поиск замены скрытому посту'))
+                with patch.object(snapshot,'SNAPSHOT_PATH',store),patch.multiple(sync,
+                        ROOT=root,OUTPUT_DIR=root/'output',CARD_DIR=root/'cards',KV_CARD_DIR=root/'kv-cards',
+                        CURRENT_PAGES_FILE=root/'output/current.json',POSTS_FILE=root/'output/posts.json',
+                        TOPICS_FILE=root/'topics.json',KV_CARDS_FILE=root/'kv-cards.json',
+                        SKIP_SUPABASE_SYNC=True,TARGET_SYNC_MODE=False,TARGET_HOTEL_SOURCE_IDS=set(),TARGET_KV_TOPIC_IDS=set(),
+                        connected_telegram_client=fake_connection,build_hotel_objects=AsyncMock(return_value=incoming),
+                        build_kvartira_objects=AsyncMock(return_value=([],[])),load_hidden_slugs=Mock(return_value=HIDDEN),
+                        is_blocked_hotel_title=Mock(side_effect=allowed_title),object_identity_keys=Mock(side_effect=catalog_identity),
+                        replaces_existing_hotel=replace,materialize_object=AsyncMock(side_effect=normal_control),
+                        cleanup_removed_listing=bomb,build_slug=bomb,retire_replaced_listing=bomb):
+                    asyncio.run(sync.main())
+                self.assertEqual(materialized,[2583,5166]);replace.assert_not_awaited();bomb.assert_not_called()
+                after={str(p.relative_to(root)):(p.read_bytes(),p.stat().st_mtime_ns) for p in protected}
+                self.assertEqual(before,after)
+                pages=json.loads((root/'output/current.json').read_text())
+                self.assertEqual({p['source_id'] for p in pages},{2583,5166})
+                self.assertEqual(len(list((root/'hotels').glob('*/index.html'))),3)
