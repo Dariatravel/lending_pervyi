@@ -104,7 +104,9 @@
         ]
       }
     ],
-    "skipped": [],
+    "skipped": [
+      "t.me/abhazbooking/2956: объект снят с сайта"
+    ],
     "themes": [
       {
         "id": "5509",
