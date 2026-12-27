@@ -30,6 +30,8 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from listing_visibility import load_hidden_slugs
+
 REPO = Path(__file__).resolve().parents[1]
 PODBORKI_DIR = REPO / "podborki"
 PODBORI_TXT = REPO / "podbori_txt"
@@ -91,6 +93,33 @@ def simp(s: str) -> str:
     s = re.sub(r'[«»""]', "", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+
+def hidden_txt_headline(headline: str) -> bool:
+    """Старое предложение2956 нельзя сопоставлять с домом Мира в Сухуме."""
+    return (
+        "mira-domiki-i-nomera-u-ozera-2956" in load_hidden_slugs()
+        and simp(headline) == "МИРА ДОМИКИ И НОМЕРА У ОЗЕРА"
+    )
+
+
+def filter_hidden_txt(raw: str) -> str:
+    """Удалить только скрытый блок, сохраняя байты остальных строк."""
+    kept: list[str] = []
+    skipping = False
+    for line in raw.splitlines(keepends=True):
+        if hidden_txt_headline(line.strip()):
+            skipping = True
+            continue
+        if skipping:
+            if not line.strip():
+                skipping = False
+                continue
+            if not is_region_line(line) and not is_hotel_headline_line(line):
+                continue
+            skipping = False
+        kept.append(line)
+    return "".join(kept)
 
 
 def quoted_part_title(title: str) -> str:
@@ -218,11 +247,14 @@ def load_catalog_resolver() -> dict[str, list[dict[str, Any]]]:
 
 def pick_catalog_row(headline_line: str, by_qp: dict[str, list[dict[str, Any]]]) -> dict[str, Any] | None:
     """Подбирает карточку каталога по первой строке объекта в подборке."""
+    if hidden_txt_headline(headline_line):
+        return None
     m = re.search(r'[«"\u201c\u201e\u2018„]\s*([^»"\u201d]{2,}?)\s*[»"\u201d]', headline_line)
     if not m:
         return None
     key = simp(m.group(1))
-    cands = collect_candidates(key, by_qp)
+    cands = [row for row in collect_candidates(key, by_qp)
+             if row["slug"] not in load_hidden_slugs()]
     if not cands:
         return None
     if len(cands) == 1:
@@ -298,6 +330,8 @@ def extract_podborki_cards(segment: str) -> list[str]:
 
 
 def card_to_txt_lines(card_html: str) -> list[str]:
+    if any(f"/{slug}/" in card_html for slug in load_hidden_slugs()):
+        return []
     h3m = re.search(r"<h3>(.*?)</h3>", card_html, re.I | re.DOTALL)
     pm = re.search(r"<p>(.*?)</p>", card_html, re.I | re.DOTALL)
     h3 = html.unescape(strip_tags(h3m.group(1))).strip() if h3m else ""
@@ -316,7 +350,7 @@ def parse_podbori_txt(raw: str) -> list[tuple[str, list[tuple[str, list[str]]]]]
     """
     Возвращает [(region, [(headline_line, detail_lines]), ...], ...]
     """
-    lines = raw.replace("\r\n", "\n").split("\n")
+    lines = filter_hidden_txt(raw).replace("\r\n", "\n").split("\n")
     regions: list[tuple[str, list[tuple[str, list[str]]]]] = []
     current_region = "БЕЗ РЕГИОНА"
     current_entries: list[tuple[str, list[str]]] = []
@@ -405,7 +439,7 @@ def export_html_to_txt() -> None:
             for card in extract_podborki_cards(body):
                 lines_out.extend(card_to_txt_lines(card))
             out_path = PODBORI_TXT / f"{slug}.txt"
-            out_path.write_text("\n".join(lines_out).strip() + "\n", encoding="utf-8")
+            out_path.write_text(filter_hidden_txt("\n".join(lines_out).strip() + "\n"), encoding="utf-8")
             print("export txt:", out_path.relative_to(REPO))
             continue
 
@@ -431,7 +465,7 @@ def export_html_to_txt() -> None:
             lines_out.append("")
 
         out_path = PODBORI_TXT / f"{slug}.txt"
-        out_path.write_text("\n".join(lines_out).strip() + "\n", encoding="utf-8")
+        out_path.write_text(filter_hidden_txt("\n".join(lines_out).strip() + "\n"), encoding="utf-8")
         print("export txt:", out_path.relative_to(REPO))
 
     META_JSON.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -586,7 +620,8 @@ def import_podbori(root: Path) -> None:
             print("пропуск папки (нет маппинга):", p.parent.name, file=sys.stderr)
             continue
         dest = PODBORI_TXT / f"{slug}.txt"
-        dest.write_bytes(p.read_bytes())
+        raw = p.read_bytes().decode("utf-8")
+        dest.write_bytes(filter_hidden_txt(raw).encode("utf-8"))
         copied += 1
         print("import:", dest.relative_to(REPO), "<-", p)
     print("импортировано файлов:", copied)
