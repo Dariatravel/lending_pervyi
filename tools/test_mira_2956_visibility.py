@@ -141,3 +141,25 @@ class MiraFullImportTests(unittest.TestCase):
                 pages=json.loads((root/'output/current.json').read_text())
                 self.assertEqual({p['source_id'] for p in pages},{2583,5166})
                 self.assertEqual(len(list((root/'hotels').glob('*/index.html'))),3)
+
+
+def test_active_snapshot_counts_match_declared_totals():
+    data=json.loads((ROOT/'data/catalog-snapshot.json').read_text())
+    active=[r for r in data['listings'] if r.get('is_active',True)]
+    assert data['listings_total']==len(active)==258
+    assert data['listings_hotels']==sum(r['source_kind']=='hotel' for r in active)==205
+    assert data['listings_kvartira']==sum(r['source_kind']=='kvartira' for r in active)==53
+    rows={r['slug']:r for r in active}
+    assert rows['mira-dom-suhum-1345']['source_message_id']==1336
+    assert rows['miraslava-mini-otel-3143']['source_message_id']==3143
+
+
+def test_incomplete_catalog_is_still_rejected(tmp_path):
+    import resort_pages
+    data=json.loads((ROOT/'data/catalog-snapshot.json').read_text())
+    data['listings_total']+=1
+    path=tmp_path/'snapshot.json'
+    path.write_text(json.dumps(data))
+    generator=SimpleNamespace(SNAPSHOT_PATH=path)
+    with pytest.raises(ValueError,match='Неполный каталог'):
+        resort_pages.build(generator,[],None,None,None)
