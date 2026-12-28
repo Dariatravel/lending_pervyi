@@ -1,0 +1,214 @@
+{
+  "beach_text": "10 минут до пляжа, галечный",
+  "capacity_text": "размещение до 4 человек",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "кухня общая, мангал через мостик",
+    "Место для курения": null,
+    "Минимум ночей": 3,
+    "Парковка": "во дворе",
+    "Питание": null,
+    "С питомцами": "Можно с любыми животными по согласованию",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор окрестностей",
+      "title": "Жоэкварское ущелье"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️ДОМИКИ:\nОдиннадцать эко-домиков, расположенных в Жоэкварском ущелье у горной реки.\nВ домиках двуспальная и односпальная кровати, прикроватные тумбочки, шкаф. Сан узел с душем. Доп место для 4 человека - раскладная кровать.\nОснащение: кондиционер, телевизор, Wi‑Fi, мини-холодильник, фен.\n\n✔️ТЕРРИТОРИЯ:\nОбщая кухня для самостоятельного приготовления: плита, холодильник, микроволновка, чайник, вся посуда.\nМангальная зона и зона отдыха.\nГорная речка прямо за забором, можно купаться в жару.",
+  "guest_highlights": "К сезону 2027 будет готов подогреваемый бассейн 10 х 5 глубиной 160 см.\nОбщая кухня для самостоятельного приготовления: плита, холодильник, микроволновка, чайник, вся посуда.\nМангальная зона и зона отдыха.",
+  "guest_nearby": "Живописный район Старой Гагры. \nРядом Комсомольский и Приморский парки, дворец принца Ольденбургского.\nВ шаговой доступности магазины, кафе, ресторан Аббата, остановка общественного транспорта.\nДо набережной и галечного пляжа 10 минут пешком.",
+  "guest_summary": null,
+  "guest_title": "\"АЛЕКСАНДРИЯ\" домики с бассейном",
+  "hotel_id": "521fc7d9-8d43-482f-b9fe-5415388f0a81",
+  "media": [
+    {
+      "group": "",
+      "id": "72715e24-f1ac-448b-ac2c-5d04a02b0621",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "26eedcc3-12f8-4292-a051-93a91d9e733d",
+      "key": "media/videos/hotels/aleksandriya-domiki-4743/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "e04f92f2-2f4d-4254-a6b2-f8f2638d3890",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Жоэкварское ущелье",
+      "id": "06ad2c69-111d-481c-b7dc-c662efd05259",
+      "key": "media/hotels/aleksandriya-domiki-4743/supplemental/block-01/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "8f4a3407-5888-44a4-b02b-a8133b9da61a",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "5d2ec80c-fc4d-47fb-ad2f-247c1b79a586",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "04b0a439-44d2-4c6d-b982-6cf07a749d48",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "9c617541-548d-4291-bed2-e67d5276ed5c",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "13e6e9b0-1d98-4b42-9ccd-de81bdb8a217",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "00aa0bf9-8a52-44b5-8b43-1ba002133f73",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "1d634856-d639-490e-b3dd-559624b56719",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/4cfc1dd1b0c6bc2d27933511d2e0b9c40bbbdcc48a6602c965e3cbd1bc229f4e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "9dbc018d-774a-4ffe-a034-93730b78e286",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/f281e972346a2dba45a32fa6b0ac622447a6be28127146bb37a0a5c99952f282.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "52bc985a-6526-4700-9698-b5f9079bc40b",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/9f7f7c18708bedf84450a89daab6d8cb673022e4807145d9e5d7f562c09c20e0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "391bedda-e2ca-477e-a126-2e08dc435434",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/b4b49c41f00bb1cb153686af0df02d897e508bea34eeb7643e4a352d2ee41bc0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "4156a6bd-fa82-4f9e-b2a5-1144615329bf",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/3157598cb0bbf18516afb1e0731c6ab257825e4ba8f887ea3c8d89dba3675fdc.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "28a68907-77dd-4bbc-b401-b63e2fa28f27",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/6c23464ef8a3e694f87d93e879f8de277d3695a727d351bfe12e1e6c7a639f1a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "0fea8303-acef-4f95-bc0b-24598ff35df3",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/d12324467e741107339baaa52002b81fbc2b2fa71d97cf58504bda3674bfef55.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "41c91849-39cc-4320-9c68-3d1d49722b04",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/3688f98fb37037d095e68dde1b275f7363a1a969aac2263697c478aa7604888f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f1d538b0-4a57-4974-9de6-54ea384a27f8",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/4902ae1a1d8317e3a012a6934f045b9ef54d3fdf6784b2c5dc22495d435263f0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "034a2da3-172c-47be-9184-626c61ea71b8",
+      "key": "media/photobank/521fc7d9-8d43-482f-b9fe-5415388f0a81/large/bb37ed5c35e7879079fbd25208ed989021ee617c402a21a6b740a130b1df5447.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "b968384d-cb5e-4467-aab2-81ed717bfb7b",
+      "key": "media/hotels/aleksandriya-domiki-4743/photo-09.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "3500₽ - май\n5000₽ - июнь\n7000₽ - июль, август\n5000₽ - сентябрь\n4000₽ - октябрь",
+        "mode": "rows",
+        "note": "(за трехместное размещение)",
+        "rows": [
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          },
+          {
+            "amount": "500",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "ЦЕНЫ (БРОНИРОВАНИЕ 2027):"
+      }
+    ]
+  },
+  "slug": "aleksandriya-domiki-4743"
+}

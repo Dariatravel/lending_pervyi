@@ -1,0 +1,256 @@
+{
+  "beach_text": "4 минуты до пляжа, галечный",
+  "capacity_text": "размещение до 5 человек",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Кухня общая /мангал",
+    "Место для курения": "курение везде, кроме домиков внутри. На балконе домиков можно.",
+    "Минимум ночей": 3,
+    "Парковка": "во дворе",
+    "Питание": "свое кафе",
+    "С питомцами": "Можно с маленькими собаками (до 5 кг). Доплата 500 руб в сутки",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор домика",
+      "title": "Домик"
+    },
+    {
+      "badge": "Обзор территории",
+      "title": "Территория"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️ДОМИКИ:\n\nВсего десять уютных домиков площадью 26 м².\nДвуспальная кровать, диван-кровать, шкаф, прикроватные тумбочки. Размещение до 4 человек (2 взрослых и 2 детей). Возможно доп место для ребенка до 12 лет с доплатой (раскладушка).\nСан узел с душевой кабиной.\nОснащение: кондиционер, телевизор, мини-холодильник, Wi‑Fi, фен.\nУ каждого домика есть веранда со столиком и стульями.\n\n✔️ТЕРРИТОРИЯ:\n\nБассейн с подогревом 17 х 6 метров глубиной 150 см и детской зоной глубиной 80 см с шезлонгами и зонтиками. Подогрев бассейна работает с мая.\nСвое летнее кафе (работает с 1 июня).\nМангальная зона. \nОбщая кухня для самостоятельной готовки, стиральная машина.\nЗона отдыха с качелями.\nПросторная парковка на территории.\nЕсть генератор.",
+  "guest_highlights": "У каждого домика есть веранда со столиком и стульями.\nБассейн с подогревом 17 х 6 метров глубиной 150 см и детской зоной глубиной 80 см с шезлонгами и зонтиками. Подогрев бассейна работает с мая.\nСвое летнее кафе (работает с 1 июня).",
+  "guest_nearby": "В шаговой доступности магазины, кафе.\nДо пляжа 4 минуты пешком.\nИз достопримечательностей в посёлке природный объект Белые скалы, Цандрипшская базилика.",
+  "guest_summary": null,
+  "guest_title": "\"ЮЖНОЕ СЧАСТЬЕ\" домики с бассейном",
+  "hotel_id": "7897ee88-c50f-44d2-b746-a2b0e50d9494",
+  "media": [
+    {
+      "group": "",
+      "id": "d53ea28e-bb1b-4728-b298-106f94e6895a",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "977ddf28-ef3a-4a80-8970-e9ee26ae8d77",
+      "key": "media/videos/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "4e46774a-6074-4849-af37-ea91483db605",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "727f1674-d36a-4b0d-bfc2-e601b4edc28c",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "d242515f-0ab2-446b-97af-68d7ce9b21dd",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "9b155c12-dd6c-4ba2-ba9f-3b12a8e5caec",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "3c7bfa44-262f-4c5e-9a58-68f74d210313",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f4256134-a4b1-4362-81b6-3470da01c4ce",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "1e81d092-8503-41f7-9892-411eef1cd0c8",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "3b54c4d3-c821-45b4-93a2-10cce40bcccd",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "7b3d1643-bf29-4b02-9c75-6a1e55809d26",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "e7c4f28d-684d-4d72-ae9b-d576e4356446",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "ebfa4117-64eb-42ea-b6e1-81b403adddf2",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "879bf263-14a0-43d9-a6a1-7c160b4b2cc4",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "83b4b99b-87c8-4ca4-89d7-d206877a508c",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-01/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "1647179c-ab9b-4182-85b9-858852cf8571",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-01/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "83aa0788-f61d-44f2-bda5-18cd7b2ea625",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-01/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "2c0a76f3-b6b8-4799-a78a-c03ef9c608f9",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "d9d2d3a0-d5cc-4ebb-8e1d-4c41ddb6aa51",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "7727172d-ddbc-4dd8-b386-5fff7109b445",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "ba1a391d-88bf-459c-8ff3-f8e62b783efe",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "16ca1e97-2d31-4df9-a67b-0f3eacee1216",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "345690c1-efee-4c69-a3f4-4436306a96c1",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "dcab6675-1e81-49ea-bb71-4b4dc8227909",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "5dcf58ee-5998-4273-8c33-6efe4fa2d62f",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-10.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "8d22e518-1325-43ca-a275-ef11de7e2880",
+      "key": "media/hotels/yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109/supplemental/block-02/photo-08.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "6000₽ - с 31 декабря 2026 по 10 января\n3000₽ - с  11го января по апрель\n",
+        "mode": "rows",
+        "note": "(за четырехместное размещение)",
+        "rows": [
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "с 31 декабря 2026 по 10 января"
+          },
+          {
+            "amount": "3000",
+            "extra": false,
+            "note": "",
+            "period": "с  11го января по апрель"
+          },
+          {
+            "amount": "500",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "ЦЕНЫ МЕЖСЕЗОНЬЕ 2027:"
+      },
+      {
+        "freeText": "5000₽ - май, июнь\n7000₽ - июль, август, сентябрь",
+        "mode": "rows",
+        "note": "(за четырехместное размещение)",
+        "rows": [
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август, сентябрь"
+          },
+          {
+            "amount": "1000",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "РАННЕЕ БРОНИРОВАНИЕ 2027: "
+      }
+    ]
+  },
+  "slug": "yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109"
+}
