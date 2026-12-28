@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 from crm_web_media import BUCKET, optimize
+from hotel_photos import ensure_photos, inventory, web_key
 from yandex_storage import _s3_client
 
 MANIFEST_PREFIX = "media/crm-catalog/v1"
@@ -114,6 +115,25 @@ def site_paths(sitemap_path):
     return {slug: path for slug, path in catalog.items() if slug not in ambiguous}
 
 
+def add_photo_sizes(client, manifest, cache):
+    # Only for explicitly published attachments. A stale cached WebP must
+    # never borrow a different file's responsive copies.
+    photos = [item for items in manifest.values() for item in items if item["kind"] == "photo"]
+    if not photos:
+        return
+    try:
+        available = inventory(client, {"photobank"})
+    except Exception as exc:
+        print(f"Размеры отложены ({type(exc).__name__})")
+        return
+    by_key = {cache[item["id"]]["key"] for item in photos}
+    ready = ensure_photos(client, by_key, available, budget=90)
+    for item in photos:
+        key = cache[item["id"]]["key"]
+        if key in ready and item["key"] == web_key(key, available[key]):
+            item["responsive"] = True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, required=True)
@@ -129,9 +149,16 @@ def main():
         print(f"Загрузок: {len(valid)}; отмечено для сайта: {sum(row['site_publish_requested'] for row in valid)}")
         return
     previous = json.loads(args.state.read_text()) if args.state.exists() else {}
-    cache, _ = build_manifest(valid, previous.get("cache", {}), catalog, optimize)
-    _, manifest = build_manifest(read_uploads(), cache, catalog, lambda *args, **kwargs: {})
+    cache, prepared = build_manifest(valid, previous.get("cache", {}), catalog, optimize)
     client = _s3_client()
+    add_photo_sizes(client, prepared, cache)
+    ready = {item["key"] for group in prepared.values() for item in group if item.get("responsive")}
+    # Re-read publication flags after conversion, including removals during the job.
+    _, manifest = build_manifest(read_uploads(), cache, catalog, lambda *args, **kwargs: {})
+    for items in manifest.values():
+        for item in items:
+            if item["key"] in ready:
+                item["responsive"] = True
     former = dict(previous.get("manifest", {}))
     for page in client.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix=MANIFEST_PREFIX + "/"):
         for item in page.get("Contents", []):

@@ -120,11 +120,18 @@ function updateCover(main, data) {
   const photos = data.media.filter(m => m.kind === "photo").slice(0,4);
   const current = [ ...hero.querySelectorAll("img"), ...thumbs.querySelectorAll("img") ];
   if (photos.length === current.length && photos.every((m,i) => originalKey(current[i]) === m.key)) return;
+  // A reordered photo keeps the sizes verified for that exact public file.
+  const choices = new Map(Array.from(main.querySelectorAll(".media-group-frame img[data-crm-media-id]"),
+    node => [originalKey(node), node.srcset || node.dataset.gallerySrcset]));
   hero.querySelectorAll("picture,img").forEach(node => node.remove());
   thumbs.replaceChildren();
   photos.forEach((item, index) => {
     const image = el("img");
     image.alt = (data.guest_title || "Фото объекта") + " · фото " + (index + 1);
+    if (choices.get(item.key)) {
+      image.sizes = index ? "(max-width: 760px) 94px, 180px" : "(max-width: 720px) 92vw, 620px";
+      image.srcset = choices.get(item.key);
+    }
     image.src = storage + item.key;
     if (index) { image.loading = "lazy"; thumbs.append(image); }
     else hero.prepend(image);

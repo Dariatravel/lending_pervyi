@@ -278,7 +278,7 @@
   initDeferredAnalytics();
 
   const CDN_MEDIA_BASE = "https://media.xn--80aacbklan7f0b.xn--p1ai/media";
-  const ASSET_VERSION = "202612221223";
+  const ASSET_VERSION = "202612282022";
   const CATALOG_INDEX_URL = `/data/catalog-index.json?v=${ASSET_VERSION}`;
   const SCREENSHOT_REVIEW_GLOBAL_URL = `${CDN_MEDIA_BASE}/reviews/global.json?v=${ASSET_VERSION}`;
   /** Контракт `data-filter-*` и порядок URL не меняем; здесь описание групп для UI и поддержки. */
@@ -5427,7 +5427,7 @@
   async function hydrateHotelPage() {
     if (liveCard) {
       // The Telegram catalog and its additional uploads must never replace a CRM gallery.
-      import("/assets/hotel-card-live.mjs?v=1").then(module => module.watchCard(liveCard, initLocalVideoPosters))
+      import("/assets/hotel-card-live.mjs?v=2").then(module => module.watchCard(liveCard, initLocalVideoPosters))
         .catch(() => console.warn("Оставлена последняя публикация карточки"));
     }
     const hotelRoot = selectOne(".hotel-page-v2");
@@ -5802,9 +5802,13 @@
         const figure = createElement("figure");
         if (item.kind === "photo" && item.key.endsWith(".webp")) {
           const image = createElement("img");
-          image.src = url;
           image.loading = "lazy";
           image.decoding = "async";
+          if (item.responsive === true) {
+            image.sizes = "(max-width: 720px) 92vw, (max-width: 1180px) 45vw, 520px";
+            image.srcset = [480, 960, 1440].map(width => url.slice(0, -5) + "-" + width + ".webp " + width + "w").join(", ");
+          }
+          image.src = url;
           image.alt = "Фото объекта";
           figure.append(image);
         } else if (item.kind === "video" && item.key.endsWith(".webm")) {
