@@ -34,7 +34,6 @@
           "/hotels/sinop-haus-domiki-3748/",
           "/hotels/demi-mokko-dva-domika-3353/",
           "/kvartira/villa-suhum-959/",
-          "/hotels/tihaya-obitel-dom-pod-klyuch-4230/",
           "/kvartira/mira-dom-suhum-1345/",
           "/kvartira/amina-dom-suhum-921/",
           "/hotels/oliva-domiki-4671/",
@@ -104,9 +103,7 @@
         ]
       }
     ],
-    "skipped": [
-      "t.me/abhazbooking/2956: объект снят с сайта"
-    ],
+    "skipped": [],
     "themes": [
       {
         "id": "5509",
@@ -153,7 +150,6 @@
           "/hotels/sinop-haus-domiki-3748/",
           "/hotels/demi-mokko-dva-domika-3353/",
           "/kvartira/villa-suhum-959/",
-          "/hotels/tihaya-obitel-dom-pod-klyuch-4230/",
           "/kvartira/mira-dom-suhum-1345/",
           "/kvartira/amina-dom-suhum-921/",
           "/hotels/oliva-domiki-4671/",
