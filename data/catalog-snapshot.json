@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T12:37:28.472681+00:00",
+  "generated_at": "2026-12-28T22:41:39.211516+00:00",
   "schema_version": 1,
   "source": "local-sync",
   "listings_total": 258,
@@ -58528,9 +58528,7 @@
           "distance": [
             "up-to-10"
           ],
-          "food": [
-            "cafe"
-          ],
+          "food": [],
           "price": [
             "midrange"
           ],
