@@ -59,6 +59,16 @@ PROJECTS = {
                   "https://abhazbereg.online/api/public/grant-hotel-layout"),
     "grant-cottages": ("grant-kompleks-domikov-s-zavtrakami-2811", "a9be6b0f-59d0-4915-be34-f793f96f56b6",
                   "https://abhazbereg.online/api/public/grant-cottages-layout"),
+    "femeli": ("femeli-baza-otdyha-s-basseynom-i-pitaniem-4829", "d895000d-f7d9-428e-8863-59dd5ef06d50",
+                  "https://abhazbereg.online/api/public/femeli-layout"),
+    "belyy-dom": ("belyy-dom-domiki-i-apartamenty-4081", "48ab7c55-f1cc-4469-853b-66a2aaf8438e",
+                  "https://abhazbereg.online/api/public/belyy-dom-layout"),
+    "banan-i-funduk": ("banan-i-funduk-gostevoy-dom-2849", "d4d9b43b-557c-4b8f-a822-7200fd6bc81d",
+                  "https://abhazbereg.online/api/public/banan-i-funduk-layout"),
+    "yuzhnoe-schaste": ("yuzhnoe-schaste-domiki-s-basseynom-i-zavtrakami-5109", "7897ee88-c50f-44d2-b746-a2b0e50d9494",
+                  "https://abhazbereg.online/api/public/yuzhnoe-schaste-layout"),
+    "aleksandriya": ("aleksandriya-domiki-4743", "521fc7d9-8d43-482f-b9fe-5415388f0a81",
+                  "https://abhazbereg.online/api/public/aleksandriya-layout"),
 }
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 

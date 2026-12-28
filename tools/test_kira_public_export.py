@@ -133,8 +133,9 @@ class SnapshotTest(unittest.TestCase):
             self.assertEqual(snapshot.read_text(), "прежние тарифы")
             self.assertEqual(page.read_text(), "прежняя страница")
 
-    def test_sirius_and_grant_keep_separate_cards_and_prices(self):
-        projects = {"sirius": "3390", "grant-apartments": "2801", "grant-hotel": "2820", "grant-cottages": "2811"}
+    def test_direct_hotels_keep_separate_cards_and_prices(self):
+        projects = {"sirius": "3390", "grant-apartments": "2801", "grant-hotel": "2820", "grant-cottages": "2811",
+                    "femeli": "4829", "belyy-dom": "4081", "banan-i-funduk": "2849", "yuzhnoe-schaste": "5109", "aleksandriya": "4743"}
         ids = set()
         for name, post in projects.items():
             with self.subTest(name=name):
@@ -162,5 +163,5 @@ class SnapshotTest(unittest.TestCase):
                 self.assertEqual(k.apply_snapshot(result, data, slug), result)
                 with self.assertRaises(ValueError):
                     k.apply_snapshot(page, dict(data, hotel_id=k.HOTEL), slug)
-        self.assertEqual(len(ids), 4)
+        self.assertEqual(len(ids), len(projects))
 

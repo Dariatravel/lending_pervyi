@@ -6,11 +6,11 @@ const { JSDOM } = require("jsdom");
 const dir = "data/hotel-public-layout/";
 const files = readdirSync(dir).filter(path => path.endsWith(".json"));
 const plain = node => node.textContent.replace(/\s+/gu, "");
-test("Все 17 карточек, проверка цен и перезаписи галерей без рабочей базы", async () => {
+test("Все 22 карточки, проверка цен и перезаписи галерей без рабочей базы", async () => {
   const {refreshCard} = await import("../assets/hotel-card-live.mjs");
   const original = global.fetch;
   try {
-    assert.equal(files.length,17);
+    assert.equal(files.length,22);
     for (const file of files) {
       const data = JSON.parse(readFileSync(dir+file));
       const dom = new JSDOM(readFileSync("hotels/"+data.slug+"/index.html","utf8"),
