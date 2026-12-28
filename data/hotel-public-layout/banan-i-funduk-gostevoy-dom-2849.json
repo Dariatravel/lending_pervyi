@@ -1,0 +1,214 @@
+{
+  "beach_text": "песчаный пляж, 9 минут пешком до моря",
+  "capacity_text": "размещение до 5 человек",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Две крытые кухни/ костровая зона",
+    "Место для курения": null,
+    "Минимум ночей": 5,
+    "Парковка": "во вдоре",
+    "Питание": null,
+    "С питомцами": "С собаками можно",
+    "Уборка": "самостоятельная",
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор территории",
+      "title": "🌿 Территория 🌴"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️НОМЕРА:\nДва корпуса на 2 этажа.\nКровати двуспальные/ односпальные, шкаф, тумбочки, кондиционер, санузел с душем. Возможно пятое место в четырёхместном номере - раскладушка. Вид из номера на зеленый двор. На 1 этаже есть холодильники в номерах, на 2 этаже - балконы.\nЭто гостевой дом, уборка в номере во время проживания не предусмотрена, но можно договориться.\n\n✔️ТЕРРИТОРИЯ:\nГостевой дом (эконом) расположен посреди чудесного двора-сада, в котором в разное время года плодоносят деревья и кустарники (шелковица, мандарины, мушмула).\nБольшая территория с зеленым газоном и качелями. Мангальная/костровая зона, парковка на территории.\nЦелых две большие кухни-веранды, оборудованные всем необходимым. Есть зона стирки и утюжки, дополнительный общий летний душ и туалет.\nWi-fi на всей территории комплекса.",
+  "guest_highlights": "Гостевой дом (эконом) расположен посреди чудесного двора-сада, в котором в разное время года плодоносят деревья и кустарники (шелковица, мандарины, мушмула).\nБольшая территория с зеленым газоном и качелями. Мангальная/костровая зона, парковка на территории.\nЦелых две большие кухни-веранды, оборудованные всем необходимым. Есть зона стирки и утюжки, дополнительный общий летний душ и туалет.",
+  "guest_nearby": "В трех минутах ходьбы два магазина и столовая с домашней едой для своих. Прямо у хозяев можно приобрести домашнее молоко, вино, чачу, компоты.\nПляж рядом песчаный, 8-9 минут пешком, у моря так же есть кафе, столовая, магазин и небольшой рынок. К морю дорога не имеет большого горного перепада, ровный путь, грунтовка.",
+  "guest_summary": null,
+  "guest_title": "\"БАНАН И ФУНДУК\" гостевой дом",
+  "hotel_id": "d4d9b43b-557c-4b8f-a822-7200fd6bc81d",
+  "media": [
+    {
+      "group": "",
+      "id": "3c3da63e-f5bf-4858-8bf7-2bb060e2845b",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/f4729095-4156-4965-8526-3f14ea4ec6ea.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "abc4541f-bd99-4b17-ae2a-a534ab87ba15",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/large/c4ace8ddad796a93ecbfca9d404d7fde3c8b42fcc4061a8fb963435e2d563605.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "6fd04eb8-ba09-4b0c-82ad-147ffd91bfad",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/large/472cc983dcf3a000eabfcede37b9b132bbcf1aea8ab7976e4b3bb95323fca6ee.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "96a81203-5f41-4e7a-b20e-59258bc823ff",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/6d4d8ae4-b0ed-4a48-8877-14fe338435d2.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "c0af0c01-ceba-45a5-8019-6704e57f76ed",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/large/4bbbc391715757c5525c657fa15e8e597791c53b055c099897a796163390ce9e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "68be0722-ef18-4ef5-88a1-f7828e6f3a61",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/0294d957-35d7-43c5-85c5-eff635e2edc0.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "72c5e6dc-d028-403f-a14e-5fbd77c1a019",
+      "key": "media/hotels/banan-i-funduk-gostevoy-dom-2849/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "08758d27-d3da-45cd-a682-90565548e609",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/47166c1a-143a-4ff4-8328-f63ba6499f2e.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "f0aaf990-fd6d-4966-b000-10256a8c9c55",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/large/e2b7d9115586ea406ae4f9521410730955c5e798495ee4332a4fef9bc9a32cb1.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "c4d03351-a8b4-45d8-813d-b68c6e12727f",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/2bd1176e-c964-473b-8390-66532a9231e2.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "e6b372b6-3db7-4f90-8a83-ce9eb593824c",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/large/f817e5d056f785cf57430c5cfe69611fab311e66e2618a78a9ea5fcd64389f79.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "60902d88-c3f6-46fe-ab40-9f0661b3c33e",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/02b97b32-64d2-4f33-b628-853e906e5ef6.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "2c7d7eeb-ca10-463c-ab1b-5ce918b22b0f",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/72fab5d1-23fe-4945-b13d-19f883b09a6d.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "b25d1a96-797a-449c-abe3-c10a256ede25",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/large/4a26eaf7a80abb87f4df9a2d7ba408f58bcc3ae16ef5404fe51694bea75a19e7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "db0e7dc2-0ec1-419a-af87-2405fdd21f68",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/3e8569d5-3abb-4d20-8891-f4f854122755.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "bd69b779-02fe-442e-bd25-a300ee5bfa85",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/large/a364b0f5e4eaf0a6f0e398bac459607688aeffa8c715c06a61b2114ac81718bb.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "4a232b9d-3675-496a-8f99-20f2a2fa919e",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/9c813019-0802-40a1-baa9-73b4cbbb2ad4.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "🌿 Территория 🌴",
+      "id": "b82ba216-d11c-4f71-a714-2efc142809e2",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/video/f39cb995-96d0-425b-b13b-840bedd36c96.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "31292686-1c32-49ba-8089-0a8526b10549",
+      "key": "media/photobank/d4d9b43b-557c-4b8f-a822-7200fd6bc81d/large/f552ce4f1b0ca08f5f0b1972a1bf59c469ba57fa75128e0eff4713505fddc1fc.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "1500₽ - май\n2000₽ - июнь до 20го\n2500₽ - июнь с 20го\n4000₽ - июль, август\n3000₽ - сентябрь до 15го\n2000₽ - сентябрь с 15го\n1500₽ - октябрь\n",
+        "mode": "rows",
+        "note": "(за размещение до 4 человек)\nНомера трёх и четырёхместные на 1 и 2 этажах. Стоимость одинаковая за любой номер.",
+        "rows": [
+          {
+            "amount": "1500",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "2000",
+            "extra": false,
+            "note": "",
+            "period": "июнь до 20го"
+          },
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "июнь с 20го"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август"
+          },
+          {
+            "amount": "3000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь до 15го"
+          },
+          {
+            "amount": "2000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь с 15го"
+          },
+          {
+            "amount": "1500",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          },
+          {
+            "amount": "500",
+            "extra": true,
+            "note": "",
+            "period": "доп место для 5 человека"
+          }
+        ],
+        "title": "РАННЕЕ БРОНИРОВАНИЕ 2027"
+      }
+    ]
+  },
+  "slug": "banan-i-funduk-gostevoy-dom-2849"
+}

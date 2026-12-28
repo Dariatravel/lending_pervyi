@@ -1,0 +1,410 @@
+{
+  "beach_text": "5 минут до пляжа, галечный",
+  "capacity_text": "размещение до 8 человек",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "есть мангал",
+    "Место для курения": null,
+    "Минимум ночей": 1,
+    "Парковка": "есть рядом",
+    "Питание": "Питание шведский стол, бар за доп плату",
+    "С питомцами": "Без животных",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Фото и видео",
+      "title": ""
+    },
+    {
+      "badge": "Обзор территории Фемели",
+      "title": "Территория"
+    },
+    {
+      "badge": "Обзор домика",
+      "title": "Домик"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Однокомнатный номер люкс на 4 человека"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Один однокомнатный номер люкс"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Расширенный номер люкс на 6 человек"
+    },
+    {
+      "badge": "",
+      "title": "Двухкомнатный номер люкс на 8 человек"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️ДОМИКИ:\nДвенадцать домиков. Размещение до 4 человек.\nВ домиках: двуспальная кровать или две односпальные кровати, раскладной диван, прикроватные тумбочки, шкаф, стол. Сан узел с душем. душевые принадлежности, полотенца.\nОснащение: кондиционер, Wi-Fi, телевизор, мини-холодильник, фен.\nВеранда у каждого домика.\n\n✔️НОМЕРА:\nЧетыре однокомнатных номера люкс, расположенных на 1 и 2 этаже. Размещение до 4 человек.\nБольшая двуспальная кровать и двуспальный раскладной диван.\nОдин однокомнатный номер люкс, расположенный в отдельном здании на втором этаже. Двуспальная кровать и две раскладные кровати. Размещение до 4 человек.\nОдин расширенный номер люкс. Размещение до 6 человек.\nДвуспальная кровать и два раскладных дивана.\nДва двухкомнатных номера люкс. Размещение до 8 человек.\nДве двуспальные кровати и два раскладных дивана.\nВо всех номерах: сан узел с тропическим душем, душевые принадлежности, полотенца.\nОснащение во всех номерах: кондиционер, Wi-Fi, телевизор, мини-холодильник, фен.\n\n✔️ТЕРРИТОРИЯ:\nУхоженная закрытая территория.\nБассейн с подогревом 12 х 6, разделенный на детскую и взрослую зоны. Спасатель дежурит у бассейна.\nЛаунж-зона с шезлонгами для отдыха у бассейна. 4 конус-бунгало, 8 квадратных бунгало с шезлонгами и столиками. Для детей: батут, качели, горка.\nБар на территории за дополнительную плату: напитки, коктейли, кальян и закуски. Работает до 00:00\nГромкая музыка до 22:00.\nТретий этаж с видом на море, горы и территорию базы: лаунж зона, открытая терраса, чай кофе, напитки, бильярд, кальян и многое другое.\nЕсть свой генератор, собственный трансформатор и собственная артезианская скважина.\nБесплатная парковка, видеонаблюдение по всему периметру снаружи и внутри.\nСвоя профессиональная прачечная для базы и отдельно бесплатная для отдыхающих.\nБеседка с двумя большими каменными столами по 2 м,80 см, комфортными креслами и мангальной зоной, умыльник, стол и большой ТВ для больших компаний. Также отдельностоящий мангал на территории, отдельные умывальник, душ и туалет.\n\n✔️ПИТАНИЕ:\nПитание по системе «шведский стол», каждый день новое меню.\nЗавтрак с 8 до 10 часов.\nОбед с 13 до 15 часов.\nУжин с 18 до 20 часов.\nНа завтрак: каши, сыр, колбаса для бутербродов, блинчики, оладьи, запеканки, омлеты, вареные яйца, чай и кофе.\nНа обед и ужин: супы, горячие блюда с разными гарнирами, мясо, овощи, фрукты, соки, компоты и десерты.",
+  "guest_highlights": "Веранда у каждого домика.\nУхоженная закрытая территория.\nБассейн с подогревом 12 х 6, разделенный на детскую и взрослую зоны. Спасатель дежурит у бассейна",
+  "guest_nearby": "До оборудованного галечного пляжа пять минут пешком. Широкий пляж, обзорный вид на горы. Есть прокат сапбордов.\nВ шаговой доступности различные магазины, сувенирные лавки.",
+  "guest_summary": null,
+  "guest_title": "\"ФЕМЕЛИ\" база отдыха с бассейном и питанием",
+  "hotel_id": "d895000d-f7d9-428e-8863-59dd5ef06d50",
+  "media": [
+    {
+      "group": "",
+      "id": "011a86e4-35c0-49df-9dc5-2985afe518f2",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f2408db9-6c5b-41a0-896b-6071c99be9af",
+      "key": "media/videos/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "db2f2c5f-cada-4e27-9712-d45e92ec48d4",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "e7e1d923-b6ad-4bd1-aac0-359bc8fb4334",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "86bd7030-2b66-4998-9de7-9da2ef99f03d",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "5f5ad039-6220-4f10-92da-9f163e9a9363",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "84617cbb-a420-43d2-9e8e-41c64f3349a2",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "208e4762-07ae-42e9-b14b-c75740535911",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "64e4971b-be65-4f39-a227-2eb45ae3bc79",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "85881998-bdf0-4b37-9ba8-e5fb75b62884",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "b99220d9-254b-48a2-9a8b-62e98783e713",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-06/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Домик",
+      "id": "c3933ea9-d9de-45cd-83df-bc79063b21ea",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "1b9c64a9-e02a-42fc-800c-04f5587ba3d0",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "45651fd0-6414-4040-b824-0aa51ef1ebee",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Домик",
+      "id": "8e0dfdac-0b3a-47bc-be7f-59016f5c2c2d",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер люкс на 4 человека",
+      "id": "55a350e5-97cc-4fdb-80e7-4f0e58784f20",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер люкс на 4 человека",
+      "id": "06fe3155-cb99-44ea-8a34-47d04df3e55d",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер люкс на 4 человека",
+      "id": "c9313f0e-3aa0-4843-9660-dd58451ffccc",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер люкс на 4 человека",
+      "id": "dcac8655-8a90-4bb9-b398-1022e8c78996",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный номер люкс на 4 человека",
+      "id": "d6a940f5-290c-4fac-a8ea-9daf662a622f",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-02/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Один однокомнатный номер люкс",
+      "id": "cbfd7e87-397b-4259-b045-23f68bb0c4ac",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-03/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Один однокомнатный номер люкс",
+      "id": "84e77f54-1f8a-4620-aac7-15a83e130bff",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-03/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Один однокомнатный номер люкс",
+      "id": "2a63eb01-69a0-40b1-9821-faf8fff0a478",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-03/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Расширенный номер люкс на 6 человек",
+      "id": "3805e934-369e-4e19-b838-705327abe04f",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-04/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Расширенный номер люкс на 6 человек",
+      "id": "818316f3-b70c-401a-b262-d07235f898b3",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-04/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Расширенный номер люкс на 6 человек",
+      "id": "bb7453b3-bfd1-4e72-b65a-8ada559376dd",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-04/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Расширенный номер люкс на 6 человек",
+      "id": "48dde885-f785-4771-9cae-9800411badce",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-04/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Расширенный номер люкс на 6 человек",
+      "id": "c8cde520-d2c2-444e-9e66-bdc562e1a5b4",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-04/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер люкс на 8 человек",
+      "id": "a308def1-b11d-46c4-a973-9f98c4c92ccd",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-05/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер люкс на 8 человек",
+      "id": "cc051bbd-564d-40e6-995f-d8518b589923",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-05/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер люкс на 8 человек",
+      "id": "0029301e-3597-4bd2-b422-9bbf818dfeed",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-05/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер люкс на 8 человек",
+      "id": "dd134e33-91c3-44e2-8391-4885533262bc",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-05/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер люкс на 8 человек",
+      "id": "4eb62fc1-18ed-4f78-a897-fe6a64e3c702",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-05/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный номер люкс на 8 человек",
+      "id": "e75b6a7a-4ed5-40a1-adf4-4648028ed4ab",
+      "key": "media/hotels/femeli-baza-otdyha-s-basseynom-i-pitaniem-4829/supplemental/block-05/photo-06.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ (2027):"
+      },
+      {
+        "freeText": "15000₽ - Домик (до 4 чел.)\n17000₽ - Номер люкс (до 4 чел.)\n20000₽ - Расширенный люкс (до 6 чел.)\n25000₽ - Двухкомнатный люкс (до 8 чел.)",
+        "mode": "text",
+        "note": "Без питания. Дети до 5 лет размещаются бесплатно без отдельного места.",
+        "rows": [
+          {
+            "amount": "15000",
+            "extra": false,
+            "note": "",
+            "period": "Домик (до 4 чел.)"
+          },
+          {
+            "amount": "17000",
+            "extra": false,
+            "note": "",
+            "period": "Номер люкс (до 4 чел.)"
+          },
+          {
+            "amount": "20000",
+            "extra": false,
+            "note": "",
+            "period": "Расширенный люкс (до 6 чел.)"
+          },
+          {
+            "amount": "25000",
+            "extra": false,
+            "note": "",
+            "period": "Двухкомнатный люкс (до 8 чел.)"
+          }
+        ],
+        "title": "29.12.26–08.01.27 🌲 Новый год"
+      },
+      {
+        "freeText": "5000₽ - Домик (до 4 чел.)\n7000₽ - Номер люкс (до 4 чел.)\n10000₽ - Расширенный люкс (до 6 чел.)\n13000₽ - Двухкомнатный люкс (до 8 чел.)",
+        "mode": "text",
+        "note": "Без питания. Дети до 5 лет размещаются бесплатно без отдельного места.",
+        "rows": [
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "Домик (до 4 чел.)"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "Номер люкс (до 4 чел.)"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "Расширенный люкс (до 6 чел.)"
+          },
+          {
+            "amount": "13000",
+            "extra": false,
+            "note": "",
+            "period": "Двухкомнатный люкс (до 8 чел.)"
+          }
+        ],
+        "title": "С 9 января, февраль, март, апрель, май"
+      },
+      {
+        "freeText": "14000 / 16000 / 18000₽ - Домик (до 4 чел.)\n16000 / 18000 / 20000₽ - Номер люкс (до 4 чел.)\n20000 / 22000 / 24000₽ - Расширенный люкс (до 6 чел.)\n22000 / 24000 / 26000₽ - Двухкомнатный люкс (до 8 чел.)",
+        "mode": "text",
+        "note": "Цены указаны в порядке: без питания / с завтраками / с трёхразовым питанием (завтрак, обед и ужин).\nДети до 5 лет размещаются бесплатно без отдельного места.",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "14000 / 16000 / 18000₽ - Домик (до 4 чел.)"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "16000 / 18000 / 20000₽ - Номер люкс (до 4 чел.)"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "20000 / 22000 / 24000₽ - Расширенный люкс (до 6 чел.)"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "22000 / 24000 / 26000₽ - Двухкомнатный люкс (до 8 чел.)"
+          }
+        ],
+        "title": "Июнь и с 1 по 12 сентября"
+      },
+      {
+        "freeText": "15000 / 17000 / 19000₽ - Домик (до 4 чел.)\n17000 / 19000 / 21000₽ - Номер люкс (до 4 чел.)\n21000 / 23000 / 25000₽ - Расширенный люкс (до 6 чел.)\n23000 / 25000 / 27000₽ - Двухкомнатный люкс (до 8 чел.",
+        "mode": "text",
+        "note": "Цены указаны в порядке: без питания / с завтраками / с трёхразовым питанием (завтрак, обед и ужин).\nДети до 5 лет размещаются бесплатно без отдельного места.",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "15000 / 17000 / 19000₽ - Домик (до 4 чел.)"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "17000 / 19000 / 21000₽ - Номер люкс (до 4 чел.)"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "21000 / 23000 / 25000₽ - Расширенный люкс (до 6 чел.)"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "23000 / 25000 / 27000₽ - Двухкомнатный люкс (до 8 чел."
+          }
+        ],
+        "title": "Июль и август"
+      }
+    ]
+  },
+  "slug": "femeli-baza-otdyha-s-basseynom-i-pitaniem-4829"
+}
