@@ -75,8 +75,7 @@ def optimize(data, previous, *, require_format=False):
         except BotoCoreError as error:
             logging.warning("Не удалось проверить версию %s: %s", row["id"], error)
             continue
-        limit = 2 if photo else 1
-        if attempted[row["kind"]] >= limit:
+        if not photo and attempted[row["kind"]] >= 1:
             continue
         marker = target + ".retry"
         try:

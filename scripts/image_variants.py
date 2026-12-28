@@ -22,10 +22,10 @@ def variant_key(storage_path: str, width: int) -> str:
 
 def build_webp_variants(jpeg_bytes: bytes, *, widths: tuple[int, ...] = RESPONSIVE_WIDTHS) -> list[tuple[int, bytes]]:
     """Вернуть [(width, webp_bytes), ...] для ширин, не превышающих оригинал."""
-    from PIL import Image
+    from PIL import Image, ImageOps
 
     with Image.open(io.BytesIO(jpeg_bytes)) as im:
-        im = im.convert("RGB")
+        im = ImageOps.exif_transpose(im).convert("RGB")
         source_width = im.width
         out: list[tuple[int, bytes]] = []
         for width in widths:
