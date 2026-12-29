@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-28T22:41:39.211516+00:00",
+  "generated_at": "2026-12-29T08:11:16.347836+00:00",
   "schema_version": 1,
   "source": "local-sync",
-  "listings_total": 258,
-  "listings_hotels": 205,
+  "listings_total": 257,
+  "listings_hotels": 204,
   "listings_kvartira": 53,
   "listings": [
     {
@@ -10909,7 +10909,7 @@
       "published_at": "2026-04-24",
       "has_video": true,
       "cover_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/tihaya-obitel-dom-pod-klyuch-4230.jpg",
-      "is_active": true,
+      "is_active": false,
       "details": {
         "lead": "Сухум. 15 минут до пляжа, размещение до 6 человек.",
         "sections": [

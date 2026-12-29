@@ -1907,14 +1907,6 @@
       "cityKey": "sukhum"
     },
     {
-      "title": "\"ТИХАЯ ОБИТЕЛЬ\" дом под ключ",
-      "address": "Сухум, ул. Пхазария 7",
-      "lat": 42.973217591529,
-      "lon": 41.08001199999958,
-      "url": "/hotels/tihaya-obitel-dom-pod-klyuch-4230/",
-      "cityKey": "sukhum"
-    },
-    {
       "title": "\"ФЬЮЖН\" три домика с лаунж-зоной",
       "address": "Сухум, ул. Братьев Эзугбая, д. 686",
       "lat": 43.010516,
@@ -2048,6 +2040,6 @@
     "skipped_without_coords": 234,
     "shared_coordinate_groups": 36,
     "deduped_redirect_points": 19,
-    "points_total": 254
+    "points_total": 253
   }
 }
