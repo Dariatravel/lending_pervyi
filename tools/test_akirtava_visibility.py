@@ -122,7 +122,23 @@ def test_secondary_import_skips_before_matching(tmp_path, targeted, capsys):
         yield client
 
     matched = Mock(return_value=False)
-    rendered = AsyncMock()
+    controls = [
+        dict(id=1, source_message_id=1227, source_topic_id=1226, slug='other-flat'),
+        dict(id=2, source_message_id=1623, source_topic_id=1622, slug='akira-2k-kvartira-1623'),
+    ]
+    flats = [dict(source_kind='kvartira', canonical=SimpleNamespace(id=row['source_message_id']),
+                  topic_id=row['source_topic_id'], parsed={'title': row['slug']}) for row in controls]
+
+    async def render_control(client, supa, existing, data, pool):
+        assert data['source_kind'] == 'kvartira'
+        number = data['canonical'].id
+        assert existing['source_message_id'] == number
+        assert hidden_hotel_identity_slug(source_kind='kvartira', source_id=number,
+            title=data['parsed']['title'], topic_id=data['topic_id']) is None
+        return dict(title=existing['slug'], slug=existing['slug'], source_id=number,
+                    page_url='/', telegram_url='', cover_local='', has_video=False, excerpt='')
+
+    rendered = AsyncMock(side_effect=render_control)
     cleanup = Mock()
     with patch.multiple(
         sync, ROOT=tmp_path, OUTPUT_DIR=tmp_path, CARD_DIR=tmp_path / 'cards',
@@ -130,18 +146,23 @@ def test_secondary_import_skips_before_matching(tmp_path, targeted, capsys):
         POSTS_FILE=tmp_path / 'posts.json', TOPICS_FILE=tmp_path / 'topics.json',
         KV_CARDS_FILE=tmp_path / 'kv.json', SKIP_SUPABASE_SYNC=True,
         TARGET_SYNC_MODE=targeted, TARGET_HOTEL_SOURCE_IDS={1227} if targeted else set(),
-        TARGET_KV_TOPIC_IDS=set(), connected_telegram_client=connection,
+        TARGET_KV_TOPIC_IDS={1226, 1622} if targeted else set(), connected_telegram_client=connection,
         collect_hotel_messages=AsyncMock(return_value=[post]),
-        build_kvartira_objects=AsyncMock(return_value=([], [])),
-        listings_by_kind=Mock(return_value=[]), is_blocked_hotel_title=matched,
+        build_kvartira_objects=AsyncMock(return_value=(flats, [])),
+        listings_by_kind=lambda kind: controls if kind == 'kvartira' else [],
+        is_blocked_hotel_title=matched,
         materialize_object=rendered, cleanup_removed_listing=cleanup,
     ):
         asyncio.run(sync.main())
-    assert '[hidden] Пост 1227' in capsys.readouterr().out
+    log = capsys.readouterr().out
+    assert '[hidden] Пост 1227' in log and '"failed_kvartira": 0' in log
     matched.assert_not_called()
-    rendered.assert_not_awaited()
+    assert [call.args[3]['canonical'].id for call in rendered.await_args_list] == [1227, 1623]
+    assert all(call.args[3]['source_kind'] == 'kvartira' for call in rendered.await_args_list)
     cleanup.assert_not_called()
     if targeted:
         client.get_messages.assert_awaited_once_with('abhazbooking', ids=[1227])
     else:
         assert json.loads((tmp_path / 'pages.json').read_text()) == []
+        cards = json.loads((tmp_path / 'kv.json').read_text())
+        assert {card['message_id'] for card in cards} == {1227, 1623}
