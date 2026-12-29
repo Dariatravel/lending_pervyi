@@ -99,10 +99,15 @@ def context(event_name, event, env, git, prepare=False):
         number = event.get('number')
         if not isinstance(number, int) or isinstance(number, bool) or number <= 0 or ref != f'refs/pull/{number}/merge':
             raise ValueError('Несовпадение merge ref PR')
-        previous = sha(base.get('sha'))
-        if anchor(ACCEPTED_REF) != previous or anchor(ref) != current:
+        # У долгоживущего PR base.sha может указывать на исходную базу.
+        # Эталон определяют текущая main и первый родитель проверяемого merge.
+        sha(base.get('sha'))
+        previous = anchor(ACCEPTED_REF)
+        if anchor(ref) != current:
             raise ValueError('Устаревшее или подменённое событие PR')
         if git.parents(current) != [previous, sha(head.get('sha'))]:
+            raise ValueError('Merge commit не соответствует актуальной main и head PR')
+        if anchor(f'refs/pull/{number}/head') != head['sha']:
             raise ValueError('Merge commit не соответствует базе и head PR')
     elif event_name == 'push':
         # before — принятый снимок только для push в принятую ветку main.

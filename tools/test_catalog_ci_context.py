@@ -35,7 +35,7 @@ class FakeGit(ci.Git):
         self.calls=[]
         self.available={HEAD,BEFORE,OLD,MIDDLE} if history else {HEAD}
         self.parents_map={HEAD:[BEFORE,PRHEAD] if kind=='pull_request' else [BEFORE],BEFORE:[OLD],OLD:[],MIDDLE:[BEFORE]}
-        self.refs={ci.ACCEPTED_REF:BEFORE,'refs/pull/58/merge':HEAD,'refs/heads/fix/pr58':HEAD}
+        self.refs={ci.ACCEPTED_REF:BEFORE,'refs/pull/58/head':PRHEAD,'refs/pull/58/merge':HEAD,'refs/heads/fix/pr58':HEAD}
         self.snapshots={v:counted([row()]) for v in self.parents_map}
         self.fail_fetch=False
         self.fail_hash=False
@@ -49,7 +49,7 @@ class FakeGit(ci.Git):
             ref=args[-1];value=self.refs.get(ref)
             if not value:raise ValueError('Нет remote ref')
             self.lookups+=1
-            if self.race and self.lookups>2:value=OLD
+            if self.race and self.lookups>3:value=OLD
             return f'{value}\t{ref}\n'.encode()
         if args[:1]==('fetch',):
             if self.fail_fetch:raise ValueError('Fetch недоступен')
@@ -122,9 +122,17 @@ class ContextTests(unittest.TestCase):
         for kind in ['pull_request','push','workflow_dispatch']:
             git,env,event=scenario(kind);env['CATALOG_PREVIOUS_ACCEPTED_SHA']=OLD
             with self.subTest(event=kind),self.assertRaisesRegex(ValueError,'Произвольный'):ci.context(kind,event,env,git,prepare=True)
-    def test_stale_pr_base_rejected_even_when_object_exists(self):
+    def test_old_pr_metadata_cannot_select_old_snapshot(self):
         git,env,event=scenario();git.available.add(OLD);event['pull_request']['base']['sha']=OLD
-        with self.assertRaisesRegex(ValueError,'Устаревшее'):ci.context('pull_request',event,env,git,prepare=True)
+        proof=ci.context('pull_request',event,env,git,prepare=True)
+        self.assertEqual(proof['previous'], BEFORE)
+        git.parents_map[HEAD]=[OLD,PRHEAD]
+        with self.assertRaisesRegex(ValueError,'Merge commit'):
+            ci.context('pull_request',event,env,git,prepare=True)
+    def test_changed_pr_head_rejected(self):
+        git,env,event=scenario();git.refs['refs/pull/58/head']=OLD
+        with self.assertRaisesRegex(ValueError,'Merge commit'):
+            ci.context('pull_request',event,env,git,prepare=True)
     def test_pr_merge_ref_stale_rejected(self):
         git,env,event=scenario();git.refs[env['GITHUB_REF']]=OLD
         with self.assertRaisesRegex(ValueError,'Устаревшее'):ci.context('pull_request',event,env,git,prepare=True)
