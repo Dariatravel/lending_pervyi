@@ -96,11 +96,13 @@ def simp(s: str) -> str:
 
 
 def hidden_txt_headline(headline: str) -> bool:
-    """Старое предложение2956 нельзя сопоставлять с домом Мира в Сухуме."""
-    return (
-        "mira-domiki-i-nomera-u-ozera-2956" in load_hidden_slugs()
-        and simp(headline) == "МИРА ДОМИКИ И НОМЕРА У ОЗЕРА"
-    )
+    """Не возвращать снятые предложения при повторной сборке из старых TXT."""
+    targets = {
+        "МИРА ДОМИКИ И НОМЕРА У ОЗЕРА": "mira-domiki-i-nomera-u-ozera-2956",
+        "ТИХАЯ ОБИТЕЛЬ ДОМ ПОД КЛЮЧ": "tihaya-obitel-dom-pod-klyuch-4230",
+    }
+    slug = targets.get(simp(headline))
+    return bool(slug and slug in load_hidden_slugs())
 
 
 def filter_hidden_txt(raw: str) -> str:

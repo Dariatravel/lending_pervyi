@@ -1,4 +1,4 @@
-"""Точечное распознавание скрытого Лазурита Сухум до побочных действий синка."""
+"""Распознавание скрытых объектов до побочных действий синка."""
 from __future__ import annotations
 
 import html
@@ -10,6 +10,8 @@ from typing import Any
 
 from listing_visibility import load_hidden_slugs
 
+TIHAYA_HOTEL = 'tihaya-obitel-dom-pod-klyuch-4230'
+TIHAYA_FLAT = 'tihaya-obitel-dom-pod-klyuch-1477'
 LAZURIT_SUHUM_SLUG = 'lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
 LAZURIT_SUHUM_ID = 5414
 LAZURIT_LDZAA_ID = 2583
@@ -42,19 +44,34 @@ def _near_lazurit(location: str) -> bool:
 
 
 def hidden_hotel_identity_slug(*, source_kind: str, source_id: Any, title: Any,
-                               location: Any = '', hidden_slugs: set[str] | None = None) -> str | None:
-    """Без записи/сети. Правило действует лишь пока канонический 5414 скрыт.
-
-    Новый ID без бренда Лазурит не скрываем по одному адресу/координатам.
-    Полное переименование с новым ID требует отдельного подтверждения.
-    """
-    if source_kind != 'hotel':
+                               location: Any = '', topic_id: int | None = None,
+                               hidden_slugs: set[str] | None = None) -> str | None:
+    """Ручные исключения действуют только пока объект в списке скрытых."""
+    if source_kind not in {'hotel', 'kvartira'}:
         return None
     hidden = load_hidden_slugs() if hidden_slugs is None else hidden_slugs
     numeric_id = str(source_id).strip()
     if not numeric_id.isdecimal():
         return None
     message_id = int(numeric_id)
+    # У одного дома два источника. Номера постов уникальны только внутри канала.
+    is_hotel = source_kind == 'hotel'
+    tihaya = TIHAYA_HOTEL if is_hotel else TIHAYA_FLAT
+    if tihaya in hidden:
+        if is_hotel and message_id == 4230:
+            return tihaya
+        # В квартирной теме при замене сообщения сохраняется ID темы.
+        if not is_hotel and (message_id == 1477 or topic_id == 1476):
+            return tihaya
+        # Перевыкладка с новым ID. Одного совпадения названия недостаточно.
+        address = unicodedata.normalize('NFKC', str(location or '').replace('№', ' ')).casefold()
+        if (re.search(r'\bтихая обитель\b', _words(title))
+                and re.search(r'\bсухуми?\b', _words(location))
+                and re.search(r'\bпхазария[\s,;]*(?:(?:дом|д)\.?\s*)?7'
+                              r'(?!\w|\s*[/–—-]|\s*[,;]?\s*(?:корп|стр\.|к\.|строение|\.\s*\d))', address)):
+            return tihaya
+    if not is_hotel:
+        return None
     # МИРА Пицунда: исключение привязано к решению о скрытии исходного 2956.
     # Изначальный ID проверяем до active-only lookup и до смены slug.
     mira_slug = 'mira-domiki-i-nomera-u-ozera-2956'

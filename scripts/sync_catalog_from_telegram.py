@@ -1861,7 +1861,7 @@ async def materialize_object(client: TelegramClient, supa: SupabaseClient | None
     parsed = object_data['parsed']
     title = normalize_title(parsed.get('title') or object_data.get('topic_title') or '')
     hidden_identity = hidden_hotel_identity_slug(
-        source_kind=source_kind, source_id=canonical.id, title=title,
+        source_kind=source_kind, source_id=canonical.id, title=title, topic_id=object_data.get("topic_id"),
         location=parsed.get('location') or '', hidden_slugs=load_hidden_slugs(),
     )
     if hidden_identity:

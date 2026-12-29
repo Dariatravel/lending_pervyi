@@ -1,11 +1,11 @@
 {
   "name": "АБХАЗБЕРЕГ - каталог жилья в Абхазии",
   "url": "https://абхазберег.рф/",
-  "generated_at": "2026-12-28T12:37:44.782211+00:00",
+  "generated_at": "2026-12-29T08:11:25.304937+00:00",
   "language": "ru",
   "description": "Машиночитаемый каталог проверенных отелей, домиков, апартаментов и квартир в Абхазии для AI-поиска и агентных рекомендаций.",
   "usage_note": "Используйте page url как канонический источник, цены подтверждайте перед бронированием.",
-  "total": 258,
+  "total": 257,
   "listings": [
     {
       "name": "\"АКИРА\" 2к квартира",
@@ -966,27 +966,6 @@
       "image": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/svetlyy-dvorik-gostevoy-dom-ekonom-4259.jpg",
       "telegram_source": "https://t.me/abhazbooking/4259",
       "updated_at": "2026-04-27"
-    },
-    {
-      "name": "\"ТИХАЯ ОБИТЕЛЬ\" дом под ключ",
-      "type": "hotel",
-      "city": "Сухум",
-      "location": "Сухум, ул. Пхазария, 7",
-      "beach_distance": "15 минут до пляжа",
-      "capacity": "Размещение до 6 человек.",
-      "summary": "Сухум. 15 минут до пляжа, размещение до 6 человек.",
-      "amenities": [
-        "своя кухня",
-        "подходит для семьи"
-      ],
-      "prices": [
-        "7000₽ - круглый год"
-      ],
-      "price_range": "7000-7000 RUB",
-      "url": "https://абхазберег.рф/hotels/tihaya-obitel-dom-pod-klyuch-4230/",
-      "image": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/tihaya-obitel-dom-pod-klyuch-4230.jpg",
-      "telegram_source": "https://t.me/abhazbooking/4230",
-      "updated_at": "2026-04-24"
     },
     {
       "name": "\"ДИАР\" домики с бассейном",
