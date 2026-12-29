@@ -198,3 +198,13 @@ def test_recent_uploads_take_priority_over_backfill():
             patch.object(worker, "prepare", side_effect=[False, True, True]) as run:
         worker.main()
     assert [call.args[2] for call in run.call_args_list] == ["cached", "third", "second"]
+
+
+def test_targeted_run_reads_only_selected_card():
+    client = Mock()
+    slug = "aleksandriya-domiki-4743"
+    selected = list(worker.sources(client, slug))
+    assert selected and all(f"/{slug}/" in key for _, key in selected)
+    with pytest.raises(ValueError):
+        list(worker.sources(client, "../missing"))
+    client.get_paginator.assert_not_called()

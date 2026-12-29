@@ -2,6 +2,7 @@
 import hashlib
 import json
 import logging
+import os
 import re
 import subprocess
 import tempfile
@@ -59,7 +60,9 @@ def choice(client, base, size):
 def prepare(client, hotel, key, info=None):
     info = info or client.head_object(Bucket=BUCKET, Key=key)
     base = prefix(hotel, key, info)
-    if choice(client, base, info["ContentLength"]) is not None:
+    selected = choice(client, base, info["ContentLength"])
+    if selected is not None:
+        print(f"{base}: {selected or 'исходник (копия не выбрана или ожидается повтор)'}")
         return False
 
     def remember(**metadata):
@@ -88,17 +91,25 @@ def prepare(client, hotel, key, info=None):
             if obj["ContentLength"] != winner.stat().st_size:
                 raise ValueError("Не совпал размер копии")
             remember(format=fmt, vmaf=str(score), etag=obj["ETag"])
-        print(f"{base}: {info['ContentLength']} → {winner.stat().st_size} байт, VMAF {score:.4f}")
+        label = "исходник" if winner == source else winner.name
+        print(f"{base}: {label}, {info['ContentLength']} → {winner.stat().st_size} байт, VMAF {score:.4f}", flush=True)
     return True
 
 
-def sources(client):
+def sources(client, slug=""):
     from kira_public_export import ROOT, validate
-    for path in sorted((ROOT / "data/hotel-public-layout").glob("*.json")):
+    paths = sorted((ROOT / "data/hotel-public-layout").glob("*.json"))
+    if slug:
+        paths = [path for path in paths if path.stem == slug]
+        if not paths:
+            raise ValueError("Нет опубликованной карточки с таким адресом")
+    for path in paths:
         data = validate(json.loads(path.read_bytes()), path.stem)
         for row in data["media"]:
             if row["kind"] == "video":
                 yield data["hotel_id"], row["key"]
+    if slug:
+        return
     # The catalog publishes the original until the background copy is ready.
     for page in client.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix="media/crm-catalog/v1/"):
         for item in page.get("Contents", []):
@@ -114,11 +125,14 @@ def sources(client):
 def main():
     client = _s3_client()
     # Prioritize fresh uploads even during the first pass through the archive.
+    slug = os.getenv("HOTEL_SLUG", "").strip()
     pending = []
     failures = 0
     with ThreadPoolExecutor(max_workers=5) as pool:
         checks = {(hotel, key): pool.submit(client.head_object, Bucket=BUCKET, Key=key)
-                  for hotel, key in set(sources(client))}
+                  for hotel, key in set(sources(client, slug))}
+        if slug and not checks:
+            raise ValueError("У выбранной карточки нет опубликованных роликов")
         for (hotel, key), check in checks.items():
             try:
                 pending.append((hotel, key, check.result()))
