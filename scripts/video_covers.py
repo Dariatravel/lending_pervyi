@@ -38,7 +38,9 @@ def catalog_sources(client):
             body = client.get_object(Bucket=BUCKET, Key=item["Key"])["Body"]
             for row in json.loads(body.read()):
                 if (row.get("kind") == "video" and re.fullmatch("[a-f0-9-]{36}", row.get("id", ""))
-                        and re.fullmatch(r"media/photobank/[a-f0-9-]{36}/web-v1/[a-f0-9]{64}\.webm", row.get("key", ""))):
+                        and re.fullmatch(r"media/photobank/[a-f0-9-]{36}/(?:web-v1/[a-f0-9]{64}\.webm|"
+                                         r"web-video-v2/[a-f0-9]{64}\.(?:mp4|webm)|"
+                                         r"video/[a-zA-Z0-9_-]+\.(?:mp4|mov|webm))", row.get("key", ""))):
                     yield "media/video-covers/v1/" + row["id"] + ".jpg", row["key"]
 
 
