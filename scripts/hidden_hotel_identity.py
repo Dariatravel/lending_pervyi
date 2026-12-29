@@ -10,6 +10,7 @@ from typing import Any
 
 from listing_visibility import load_hidden_slugs
 
+MIMOZA_FLAT = 'mimoza-3k-kvartira-1499'
 TIHAYA_HOTEL = 'tihaya-obitel-dom-pod-klyuch-4230'
 TIHAYA_FLAT = 'tihaya-obitel-dom-pod-klyuch-1477'
 LAZURIT_SUHUM_SLUG = 'lazurit-suhum-otel-s-basseynom-i-zavtrakami-5414'
@@ -54,8 +55,19 @@ def hidden_hotel_identity_slug(*, source_kind: str, source_id: Any, title: Any,
     if not numeric_id.isdecimal():
         return None
     message_id = int(numeric_id)
-    # У одного дома два источника. Номера постов уникальны только внутри канала.
+    # Номера постов уникальны только внутри канала.
     is_hotel = source_kind == 'hotel'
+    if not is_hotel and MIMOZA_FLAT in hidden:
+        if message_id == 1499 or topic_id == 1498:
+            return MIMOZA_FLAT
+        # Новая тема: проверяем и название, и точный адрес квартиры в Пицунде.
+        address = unicodedata.normalize('NFKC', str(location or '').replace('№', ' ')).casefold()
+        name = _words(title)
+        if (re.search(r'\bмимоза\b', name)
+                and re.search(r'\b3\s*к(?:омн(?:атная)?)?\b', name)
+                and 'пицунда' in _words(address).split()
+                and re.search(r'\bагрба[\s,;]*(?:(?:дом|д)\.?\s*)?23\s*/\s*1(?!\w|\s*[/–—-])', address)):
+            return MIMOZA_FLAT
     tihaya = TIHAYA_HOTEL if is_hotel else TIHAYA_FLAT
     if tihaya in hidden:
         if is_hotel and message_id == 4230:

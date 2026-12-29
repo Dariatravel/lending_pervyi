@@ -1,11 +1,11 @@
 {
   "name": "АБХАЗБЕРЕГ - каталог жилья в Абхазии",
   "url": "https://абхазберег.рф/",
-  "generated_at": "2026-12-29T08:11:25.304937+00:00",
+  "generated_at": "2026-12-29T08:39:44.383320+00:00",
   "language": "ru",
   "description": "Машиночитаемый каталог проверенных отелей, домиков, апартаментов и квартир в Абхазии для AI-поиска и агентных рекомендаций.",
   "usage_note": "Используйте page url как канонический источник, цены подтверждайте перед бронированием.",
-  "total": 257,
+  "total": 256,
   "listings": [
     {
       "name": "\"АКИРА\" 2к квартира",
@@ -887,28 +887,6 @@
       "image": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/cards/neanila-eko-domiki-4308.jpg",
       "telegram_source": "https://t.me/abhazbooking/4308",
       "updated_at": "2026-04-29"
-    },
-    {
-      "name": "\"МИМОЗА\" 3к квартира",
-      "type": "apartment",
-      "city": "Пицунда",
-      "location": "Пицунда, ул. Агрба 23/1",
-      "beach_distance": "15 минут до пляжа",
-      "capacity": "Размещение до 7 человек",
-      "summary": "Пицунда. 15 минут до пляжа, размещение до 7 человек.",
-      "amenities": [],
-      "prices": [
-        "5000/сутки - июнь",
-        "7000/сутки - июль",
-        "8000/сутки - август",
-        "6500/сутки - сентябрь",
-        "4500/сутки - октябрь"
-      ],
-      "price_range": "4500-8000 RUB",
-      "url": "https://абхазберег.рф/kvartira/mimoza-3k-kvartira-1499/",
-      "image": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/kvartira-cards/mimoza-3k-kvartira-1499-cover.jpg",
-      "telegram_source": "https://t.me/abhkvartira/1499",
-      "updated_at": "2026-04-28"
     },
     {
       "name": "\"СТУДИО САН АМРА\" студия на пляже",
