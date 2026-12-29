@@ -56,6 +56,11 @@ EXTRA_MAP = {
 }
 STATIC_MAP.update(EXTRA_MAP)
 
+# Точный ID Тильды относится к комплексу2956, а не к одноимённому дому1345.
+MIRA_LAKE_ROUTE = "/tproduct/731376524442-mira-kompleks-u-ozera"
+STATIC_MAP[MIRA_LAKE_ROUTE] = {'to': '/hotels/mira-domiki-i-nomera-u-ozera-2956/', 'old_title': '"МИРА" комплекс у озера', 'new_title': 'МИРА Пицунда — временно недоступен', 'note': 'Точное соответствие старой карточки комплекса №2956; не дом №1345 в Сухуме.'}
+
+
 
 def norm(text: str) -> str:
     text = (text or "").lower().replace("ё", "е")
@@ -88,6 +93,9 @@ def main() -> int:
 
     for page in audit["pages"]:
         old_path = urlparse(page["url"]).path
+        # Нормализуем только эту карточку; query уже исключён urlparse.
+        if old_path.rstrip("/") == MIRA_LAKE_ROUTE:
+            old_path = MIRA_LAKE_ROUTE
         if old_path in redirects:
             continue
         old_title = page.get("h1") or page.get("title") or ""
