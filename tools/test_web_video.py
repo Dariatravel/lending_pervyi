@@ -208,3 +208,19 @@ def test_targeted_run_reads_only_selected_card():
     with pytest.raises(ValueError):
         list(worker.sources(client, "../missing"))
     client.get_paginator.assert_not_called()
+
+
+def test_yandex_title_case_metadata_and_multipart_etag():
+    s3 = Mock()
+    etag = '"abcdef-4"'
+    s3.head_object.side_effect = [
+        {"Metadata": {"Format": "mp4", "Vmaf": "95.184196", "Etag": etag}},
+        {"ContentType": "video/mp4", "ContentLength": 75, "ETag": etag},
+        {"Metadata": {"Format": "original"}},
+        {"Metadata": {"Format": "retry"}, "LastModified": worker.datetime.now(worker.timezone.utc)},
+        {"Metadata": {"Format": "webm", "Vmaf": "94.99999", "Etag": etag}},
+    ]
+    assert worker.choice(s3, BASE, 100) == BASE + ".mp4"
+    assert worker.choice(s3, BASE, 100) == ""
+    assert worker.choice(s3, BASE, 100) == ""
+    assert worker.choice(s3, BASE, 100) is None

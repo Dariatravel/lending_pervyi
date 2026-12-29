@@ -35,7 +35,8 @@ def choice(client, base, size):
         if error.response["ResponseMetadata"]["HTTPStatusCode"] == 404:
             return None
         raise
-    meta = record["Metadata"]
+    # Yandex returns S3 user metadata with title-cased keys (Format, Vmaf, Etag).
+    meta = {name.lower(): value for name, value in record["Metadata"].items()}
     fmt = meta.get("format")
     if fmt == "original":
         return ""
