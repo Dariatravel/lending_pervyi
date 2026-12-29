@@ -144,11 +144,13 @@ class MiraFullImportTests(unittest.TestCase):
 
 
 def test_active_snapshot_counts_match_declared_totals():
+    from catalog_id_integrity import validate, load_previous
     data=json.loads((ROOT/'data/catalog-snapshot.json').read_text())
+    validate(data,json.loads((ROOT/'tools/hidden_listings.json').read_text()),load_previous())
     active=[r for r in data['listings'] if r.get('is_active',True)]
-    assert data['listings_total']==len(active)==256
-    assert data['listings_hotels']==sum(r['source_kind']=='hotel' for r in active)==204
-    assert data['listings_kvartira']==sum(r['source_kind']=='kvartira' for r in active)==52
+    assert data['listings_total']==len(active)
+    assert data['listings_hotels']==sum(r['source_kind']=='hotel' for r in active)
+    assert data['listings_kvartira']==sum(r['source_kind']=='kvartira' for r in active)
     rows={r['slug']:r for r in active}
     assert rows['mira-dom-suhum-1345']['source_message_id']==1336
     assert rows['miraslava-mini-otel-3143']['source_message_id']==3143
