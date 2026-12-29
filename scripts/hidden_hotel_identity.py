@@ -10,6 +10,7 @@ from typing import Any
 
 from listing_visibility import load_hidden_slugs
 
+AKIRTAVA_FLAT = 'akirtava-kvartira-3k-suhum-931'
 MIMOZA_FLAT = 'mimoza-3k-kvartira-1499'
 TIHAYA_HOTEL = 'tihaya-obitel-dom-pod-klyuch-4230'
 TIHAYA_FLAT = 'tihaya-obitel-dom-pod-klyuch-1477'
@@ -57,6 +58,17 @@ def hidden_hotel_identity_slug(*, source_kind: str, source_id: Any, title: Any,
     message_id = int(numeric_id)
     # Номера постов уникальны только внутри канала.
     is_hotel = source_kind == 'hotel'
+    if not is_hotel and AKIRTAVA_FLAT in hidden:
+        # 931 — суффикс URL. У квартиры пост 923 в теме 484.
+        if message_id == 923 or str(topic_id) == '484':
+            return AKIRTAVA_FLAT
+        name = _words(title)
+        address = unicodedata.normalize('NFKC', str(location or '').replace('№', ' ')).casefold()
+        if (re.search(r'\bакиртава\b', name)
+                and re.search(r'\b3\s*к(?:омн(?:атная)?)?\b', name)
+                and 'сухум' in _words(address).split()
+                and re.search(r'\bакиртава[\s,;]*(?:(?:дом|д)\.?\s*)?38(?!\w|\s*[/–—-])', address)):
+            return AKIRTAVA_FLAT
     if not is_hotel and MIMOZA_FLAT in hidden:
         if message_id == 1499 or topic_id == 1498:
             return MIMOZA_FLAT

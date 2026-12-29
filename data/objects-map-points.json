@@ -1595,14 +1595,6 @@
       "cityKey": "sukhum"
     },
     {
-      "title": "\"АКИРТАВА\" КВАРТИРА 3К",
-      "address": "Сухум, улица Акиртава, 38",
-      "lat": 42.997337,
-      "lon": 41.043522,
-      "url": "/kvartira/akirtava-kvartira-3k-suhum-931/",
-      "cityKey": "sukhum"
-    },
-    {
       "title": "\"АМИНА\" ДОМ 2Х ЭТАЖНЫЙ УЮТНЫЙ И ПРОСТОРНЫЙ ДОМ ДЛЯ ТЕХ, КТО ЦЕНИТ СВОЕ ЛИЧНОЕ ПРОСТРАНСТВО.",
       "address": "Сухум Кодорское шоссе 665 дом 31-а",
       "lat": 42.98264936342466,
@@ -2032,6 +2024,6 @@
     "skipped_without_coords": 234,
     "shared_coordinate_groups": 36,
     "deduped_redirect_points": 19,
-    "points_total": 252
+    "points_total": 251
   }
 }
