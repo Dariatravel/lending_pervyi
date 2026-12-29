@@ -45,3 +45,29 @@ test('Фрагмент назначения следует после сохра
 test('Пустая строка запроса сохраняется', () => {
   assert.equal(responseFor('/?', 'ru').headers.Location, canonical + '/?');
 });
+
+const lakeRoute = '/tproduct/731376524442-mira-kompleks-u-ozera';
+const lakeTarget = '/hotels/mira-domiki-i-nomera-u-ozera-2956/';
+for (const mirror of ['ru', 'com']) {
+  for (const slash of ['', '/']) {
+    for (const params of ['', '?utm_source=catalog', query]) {
+      test('Точная МИРА2956 ' + mirror + slash + params, () => {
+        const result = responseFor(lakeRoute + slash + params, mirror);
+        assert.equal(result.status, 301);
+        assert.equal(result.headers.Location, canonical + lakeTarget + params);
+      });
+    }
+  }
+}
+test('МИРА Сухум и Мираслава не подменяются комплексом2956', () => {
+  for (const [source, target] of [
+    ['/mira/', '/kvartira/mira-dom-suhum-1345/'],
+    ['/kvartira/mira-dom-suhum-1345/', '/kvartira/mira-dom-suhum-1345/'],
+    ['/hotels/miraslava-mini-otel-3143/', '/hotels/miraslava-mini-otel-3143/'],
+    ['/tproduct/738869558002-mira-dom-pod-klyuch', '/kvartira/mira-dom-suhum-1345/'],
+    [lakeRoute + '-other', lakeRoute + '-other'],
+  ]) {
+    assert.equal(responseFor(source + '?utm_source=catalog', 'ru').headers.Location,
+      canonical + target + '?utm_source=catalog');
+  }
+});
