@@ -1427,14 +1427,6 @@
       "cityKey": "pitsunda"
     },
     {
-      "title": "\"МИМОЗА\" 3К КВАРТИРА",
-      "address": "Пицунда, ул. Агрба 23/1",
-      "lat": 43.162899416004755,
-      "lon": 40.3381592159382,
-      "url": "/kvartira/mimoza-3k-kvartira-1499/",
-      "cityKey": "pitsunda"
-    },
-    {
       "title": "\"МОРЕОН\" КВАРТИРА",
       "address": "Пицунда, улица Агрба, 3/1",
       "lat": 43.159047,
@@ -2040,6 +2032,6 @@
     "skipped_without_coords": 234,
     "shared_coordinate_groups": 36,
     "deduped_redirect_points": 19,
-    "points_total": 253
+    "points_total": 252
   }
 }

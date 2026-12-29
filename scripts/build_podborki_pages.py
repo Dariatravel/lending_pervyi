@@ -98,6 +98,8 @@ def simp(s: str) -> str:
 def hidden_txt_headline(headline: str) -> bool:
     """Не возвращать снятые предложения при повторной сборке из старых TXT."""
     targets = {
+        "МИМОЗА КВАРТИРА 3-К": "mimoza-3k-kvartira-1499",
+        "МИМОЗА 3К КВАРТИРА": "mimoza-3k-kvartira-1499",
         "МИРА ДОМИКИ И НОМЕРА У ОЗЕРА": "mira-domiki-i-nomera-u-ozera-2956",
         "ТИХАЯ ОБИТЕЛЬ ДОМ ПОД КЛЮЧ": "tihaya-obitel-dom-pod-klyuch-4230",
     }

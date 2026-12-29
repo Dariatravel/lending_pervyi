@@ -146,9 +146,9 @@ class MiraFullImportTests(unittest.TestCase):
 def test_active_snapshot_counts_match_declared_totals():
     data=json.loads((ROOT/'data/catalog-snapshot.json').read_text())
     active=[r for r in data['listings'] if r.get('is_active',True)]
-    assert data['listings_total']==len(active)==257
+    assert data['listings_total']==len(active)==256
     assert data['listings_hotels']==sum(r['source_kind']=='hotel' for r in active)==204
-    assert data['listings_kvartira']==sum(r['source_kind']=='kvartira' for r in active)==53
+    assert data['listings_kvartira']==sum(r['source_kind']=='kvartira' for r in active)==52
     rows={r['slug']:r for r in active}
     assert rows['mira-dom-suhum-1345']['source_message_id']==1336
     assert rows['miraslava-mini-otel-3143']['source_message_id']==3143
