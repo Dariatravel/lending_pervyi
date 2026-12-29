@@ -58,6 +58,9 @@ def hidden_hotel_identity_slug(*, source_kind: str, source_id: Any, title: Any,
     message_id = int(numeric_id)
     # Номера постов уникальны только внутри канала.
     is_hotel = source_kind == 'hotel'
+    # Старое объявление abhazbooking/1227 может попасть в точечный импорт независимо от даты.
+    if is_hotel and message_id == 1227 and AKIRTAVA_FLAT in hidden:
+        return AKIRTAVA_FLAT
     if not is_hotel and AKIRTAVA_FLAT in hidden:
         # 931 — суффикс URL. У квартиры пост 923 в теме 484.
         if message_id == 923 or str(topic_id) == '484':
