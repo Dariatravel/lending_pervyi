@@ -66,7 +66,7 @@ def hidden_hotel_identity_slug(*, source_kind: str, source_id: Any, title: Any,
         address = unicodedata.normalize('NFKC', str(location or '').replace('№', ' ')).casefold()
         if (re.search(r'\bакиртава\b', name)
                 and re.search(r'\b3\s*к(?:омн(?:атная)?)?\b', name)
-                and 'сухум' in _words(address).split()
+                and re.search(r'\bсухуми?\b', _words(address))
                 and re.search(r'\bакиртава[\s,;]*(?:(?:дом|д)\.?\s*)?38(?!\w|\s*[/–—-])', address)):
             return AKIRTAVA_FLAT
     if not is_hotel and MIMOZA_FLAT in hidden:

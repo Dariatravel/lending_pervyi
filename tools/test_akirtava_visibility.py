@@ -19,6 +19,7 @@ ADDRESS = 'Сухум, Акиртава 38'
 
 
 @pytest.mark.parametrize('message,topic,title,address', [
+    (9900, 9888, TITLE, 'Сухуми, улица Акиртава, 38'),
     (923, None, '', ''),
     (9999, 484, 'Обновление', ''),
     (9999, 9998, TITLE, ADDRESS),
@@ -52,10 +53,11 @@ def test_catalogs_and_stale_text():
     for path in ('data/catalog-index.json', 'data/objects-map-points.json', 'sitemap.xml', 'ai/catalog.json'):
         assert AKIRTAVA_FLAT not in (ROOT / path).read_text()
     other = '"ДРУГАЯ" квартира 3-к\nОписание\n'
+    assert filter_hidden_txt(TITLE + '\nСсылка\n\n' + other) == other
     assert filter_hidden_txt('"АКИРТАВА" квартира 3-к\nСсылка\n\n' + other) == other
 
 
-@pytest.mark.parametrize('folder', [f'kvartira/{AKIRTAVA_FLAT}', 'kvartira/akirtava', 'akirtava'])
+@pytest.mark.parametrize('folder', [f'kvartira/{AKIRTAVA_FLAT}', 'kvartira/akirtava', 'akirtava', 'tproduct/814133602432-akirtava-kvartira-3-k'])
 def test_unavailable_notice(folder):
     page = BeautifulSoup((ROOT / folder / 'index.html').read_text(), 'html.parser')
     assert 'noindex' in page.select_one('meta[name=robots]')['content']

@@ -1,11 +1,11 @@
 {
   "name": "АБХАЗБЕРЕГ - каталог жилья в Абхазии",
   "url": "https://абхазберег.рф/",
-  "generated_at": "2026-12-29T08:39:44.383320+00:00",
+  "generated_at": "2026-12-29T11:41:35.043203+00:00",
   "language": "ru",
   "description": "Машиночитаемый каталог проверенных отелей, домиков, апартаментов и квартир в Абхазии для AI-поиска и агентных рекомендаций.",
   "usage_note": "Используйте page url как канонический источник, цены подтверждайте перед бронированием.",
-  "total": 256,
+  "total": 255,
   "listings": [
     {
       "name": "\"АКИРА\" 2к квартира",
@@ -4071,31 +4071,6 @@
       "url": "https://абхазберег.рф/kvartira/amina-dom-suhum-921/",
       "image": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/kvartira-cards/amina-dom-suhum-921-cover.jpg",
       "telegram_source": "https://t.me/abhkvartira/912",
-      "updated_at": "2026-02-01"
-    },
-    {
-      "name": "\"АКИРТАВА\" квартира 3к",
-      "type": "apartment",
-      "city": "Сухум",
-      "location": "Сухум, Акиртава 38 (район Турбаза)",
-      "beach_distance": "️ ближайший пляж 8 минут пешком",
-      "capacity": "Размещение до 6 человек.",
-      "summary": "Сухум. ️ ближайший пляж 8 минут пешком, размещение до 6 человек.",
-      "amenities": [
-        "своя кухня",
-        "балкон",
-        "подходит для семьи"
-      ],
-      "prices": [
-        "7000/сутки - май",
-        "8000/сутки - июнь",
-        "9000/сутки - июль, август",
-        "8000/сутки - сентябрь, октябрь"
-      ],
-      "price_range": "7000-9000 RUB",
-      "url": "https://абхазберег.рф/kvartira/akirtava-kvartira-3k-suhum-931/",
-      "image": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/kvartira-cards/akirtava-kvartira-3k-suhum-931-cover.jpg",
-      "telegram_source": "https://t.me/abhkvartira/923",
       "updated_at": "2026-02-01"
     },
     {
