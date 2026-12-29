@@ -1,0 +1,968 @@
+{
+  "beach_text": "4 минуты пешком до пляжа",
+  "capacity_text": "Размещение до 6 человек",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "мангальная зона",
+    "Место для курения": null,
+    "Минимум ночей": 3,
+    "Парковка": "своя охраняемая",
+    "Питание": "включено 3х разовое питание",
+    "С питомцами": "Без животных",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Фото и видео",
+      "title": ""
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Люкс двухкомнатный"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Полулюкс с диваном"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Полулюкс 2х прямой вид на море"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Полулюкс угловой 3х"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Полулюкс 3х 1 этаж"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Полулюкс 3х 1 этаж с диваном"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Стандарт 1 этаж 2х"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Стандарт 1 этаж 3х"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Стандарт 2 этаж 2х угловой 2 окна"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Эконом 4х без балкона 4 этаж"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Эконом 5х без балкона 4 этаж"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Эконом 2х без балкона 4 этаж"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️НОМЕРА:\n\nНомера со всем необходимым для комфортного отдыха. Во всех категориях есть TV, кондиционер, холодильник, чайник, фен. Шампунь, мыло, комплект банных и пляжных полотенец.\nКатегории номеров:\n\n- эконом однокомнатный без балкона, мансардный этаж\n- стандарт однокомнатный с балконом (вид на горы)\n- полулюкс однокомнатный улучшенный с балконом (вид на горы и боковой вид на море)\n- люкс двухкомнатный с тремя балконами (вид на море и горы)\n\nЭКОНОМ - до 4 человек\nСТАНДАРТ - до 4 человек\nПОЛУЛЮКС - до 5 человек \nЛЮКС - до 6 человек\n\n✔️ТЕРРИТОРИЯ:\n\nКомплекс \"Вилла Леона\" расположен в сердце курортной Гагры в 300 метрах от моря, в уютном зеленом уголке.\nЕсть подогреваемый бассейн с зоной отдыха, столовая, летнее кафе/бар, мангальная зона, детская площадка, охраняемая парковка.\n\n✔️УСЛУГИ:\n\nПри отеле есть собственное кафе/столовая с блюдами европейской кухни. ПИТАНИЕ УЖЕ ВКЛЮЧЕНО 🥘☕️🍰\nКомплексное меню, несколько блюд на выбор. В баре отеля можно купить вино и чачу. Если вы пропустили время завтрака/обеда - вам выдадут перекус. Завтраки в отеле с 08:30 до 10:00.\nЕсть свой оборудованный пляж. Лежаки, зонты и пляжные полотенца для гостей предоставляются бесплатно.\nВ отеле можно заказать любые экскурсии, в том числе морскую и речную рыбалку.",
+  "guest_highlights": "Комплекс \"Вилла Леона\" расположен в сердце курортной Гагры в 300 метрах от моря, в уютном зеленом уголке.\nЕсть подогреваемый бассейн с зоной отдыха, столовая, летнее кафе/бар, мангальная зона, детская площадка, охраняемая парковка.\nНомера со всем необходимым для комфортного отдыха. Во всех категориях есть TV, кондиционер, холодильник, чайник, фен. Шампунь, мыло, комплект банных и пляжных полотенец.",
+  "guest_nearby": "Дорога до пляжа через территорию пансионата Гагрипш, всего занимает 4 минуты. Пляж песчано-галечный, оборудованный, для гостей - зонтики/шезлонги и вай-фай (бесплатно).\nЕсть возможность самостоятельно порыбачить на пристани, если у вас есть с собой все необходимое.\nПоблизости к отелю любые магазины, кафе, аптеки, остановка.",
+  "guest_summary": null,
+  "guest_title": "\"ВИЛЛА ЛЕОНА\" отель с бассейном, питанием и собственным пляжем",
+  "hotel_id": "a0e2a6d9-e2b1-44d2-9ae3-268272ec6988",
+  "media": [
+    {
+      "group": "",
+      "id": "cc53a46a-7e69-4065-9f0d-e3831ee644bd",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b085b2d7eb45ebc1091478f95209c99398eb9e2c3a01d6fd864a8977c9e40886.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "0f54e4cb-5b0d-4ab0-b78e-ba7e3be4bf92",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/video/45769f90-73e1-453a-ad2d-53c171bf8401.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "8224d006-dc98-4a9e-83f5-16a684d74a04",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/06b0566ee37a74223520fa77f236156b1f089f93dcd989ac1a53fe6dddede4ce.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "02556a3c-b927-45dc-ab5a-fd4dc293fcf5",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/ab282a8e5e7dd3e736e2c0a0de585a8d4b90c8597be518aab842fafb3b2d70ca.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "14d6d694-afe6-4405-97ba-dc181526a9a5",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/853f5af15e3116bc61de79b845689a624d9ef37124446ae463c852186f166dfc.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "7e2b37f5-1398-46e4-ad0d-7ea7414747c5",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/618652f0aa69fa33a9a780621056f7458dd6ae9e82a4bee5e881c162d76b0bfb.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "4a565956-483d-4cc5-928b-a95b9c224097",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/89153498d9b6e92a8b86be8f8e88fd9dcfc69a67999c353c2064a863f297bac3.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "10a39563-4645-44a5-a23f-6a4330271108",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/5b5ac6117dc3f339e3f1f74f5cc6a4d80112d8d4bcaa801b2198aed06032ebe4.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "88f79a66-a26c-419f-914b-c2ccf5d293af",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b92c76f1816f33ffb62d4d0c10cd88125cdd4b028017eb58b068d448ca2ad44c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "7afbafb9-ddd4-4936-943b-eb2749bfa976",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/3f1b9f65fc0a04c351f70ca151893c2e51080e16339d661b69c03f1d8d294a3c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "0f208dc2-b1b4-4fe2-a8d8-d25e35bb60ed",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/64c23172c96681eac86fa4ab5c3bceb8efc74a3b1a55862b77320a0f91edb23f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный",
+      "id": "a1d3e372-7fcf-4c2b-95c1-cfbef4d49f21",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b7b212d55dbb57b8d70fbc8b115249f7cbfd13915c56d54f907fcf13cc3a5ee9.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный",
+      "id": "d54cc264-4438-4e25-9ccb-8a8bb27361f8",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/18ae14040771d66e5dbd870b52cfafce823a186ad5a52a16837598e397c3e4c7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный",
+      "id": "b344e9ce-51fe-4fc7-9957-e8bd112318b7",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/1d066ec9696aa1e3d9c8fec8b983c7d37057f09ca56c2d255e4a31d6bc1e91c2.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный",
+      "id": "b579ba06-be63-47b6-906d-3b5807d9879c",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/e95e82c56da0d4bdd04512a1e7b84021cdde3df6c5c5b1b4f6c8f4ae156bc9bd.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный",
+      "id": "743a201f-4354-49a4-8c8c-9373961a69d8",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b777939dbfb7d7d16b758f2a9196c5849b7e79d2f69ce2d871818f88e670ef8d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный",
+      "id": "f44c542c-c68b-4e10-9e3f-e4243e755517",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/7729b9b5dd2fd207f7995d1bafb78ed54cc60656400c42ee040891192738c4e1.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный",
+      "id": "03327979-6b1c-4917-951c-bbb0a1e913ac",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/6f6e4884b9e16111b8c9b04a3b5cae3c604738aff49491550ce0b91cc2da04bc.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный",
+      "id": "34848fcb-5589-4093-88fe-2e040bc29fd1",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/25242e7f62445729749ea13c202d7d9e5d89b01697e0f35c667928f674debb93.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс с диваном",
+      "id": "13bb700a-ad6b-4906-8662-2f3c0457a0a3",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/165f94153f0bf353116c1b39d3712f56e2330e188f17de5a93ea936b31ca0cf9.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс с диваном",
+      "id": "f991ed3a-a452-4af9-bc4b-d236ddbcaaf5",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/ac84fe1c9b3e68f032004507f9c8e287cfa4e795a3df06b21e82cf2d27025c95.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс с диваном",
+      "id": "c34be6bc-68f9-4331-b836-ef7f4957cf6a",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/17576dc1af7a1f1bd8d11e37af37d4ba656c9c6927a6f5290a19077b9f5bf94f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс с диваном",
+      "id": "223a670e-173e-46fc-b31f-1daee5323a6f",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/d3d54a746e99e49adf82eaaba1f555786e6f21c24f6479715eb95eeffecd7155.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс с диваном",
+      "id": "8c1af53e-5dbc-4953-86c7-9b970c6a9683",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/98196622c10a1d49640a29625d104c132faa51f303701736fa7e8511ce6c6d73.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 2х прямой вид на море",
+      "id": "878b85a3-3c1c-4dbc-a624-f937bd832cca",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/9b3ad0ee74e643cb548ec545286a897ff3fea8429ad592a8a0df236370bf0cd8.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 2х прямой вид на море",
+      "id": "017d2b98-e3af-4e83-8a57-7b3f5890583d",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/7e82e995cae83555b9a5d5d1a24db832e0043287d7c5943d6d5f1cca424f8b05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 2х прямой вид на море",
+      "id": "bdf92a24-d68e-4cc6-bd94-d94c23cc979b",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/37cd9050be900a81ef54c7935874c817c96f7d1e64e6be83f548a0c6a76bbab0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 2х прямой вид на море",
+      "id": "dbc45e3c-58f5-4bd1-ab34-12fd587e1039",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/887642ace3493f1bfd9c2ea99e81ba44fee2d18acfa006a1842b0cdc21cebd86.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 2х прямой вид на море",
+      "id": "71180ce4-0977-4667-8eed-048e752f4855",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/fbb76460dacb7535383b06a86bdc86293f794f8e06decbeeb7b1707a8251b481.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 2х прямой вид на море",
+      "id": "be1d1de1-0024-4319-b587-5af758a29541",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b68d53d3985bcda6812967a5d1dc54f2adbcd152df95ffa6599d4aa23e24db16.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 2х прямой вид на море",
+      "id": "4446f255-5179-46a6-b7a8-d9a7dba89991",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/1494ca61e7408db9f25c93f87a8f19705482a9b40a8d8b7a295c9b9286dc487d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс угловой 3х",
+      "id": "764401f1-d961-4be0-b3bb-5611d3327679",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/d22cbf0c6383ffde3613f6d189adcbeaef2d2757bd5a490026a8e7e251086435.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс угловой 3х",
+      "id": "687b93ab-d533-4a3b-8084-65515515aefd",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/800b41eb2eedb6b43c0ebfc9199686cf6ade5d18394b52597b0881f372543356.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс угловой 3х",
+      "id": "cdd931d0-4534-48b3-aac2-fcc1edac4faf",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/25f0f3ecfd2d901da952f5fa385b90339ac2393cbcc72d91110d48153dd7c4cc.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс угловой 3х",
+      "id": "df12d61f-d76b-458f-a680-37b96f2c9f4d",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/f90cb9a9b252adf20378694071625c5b17c65c9cf9e0cdc45f8543e368b41668.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс угловой 3х",
+      "id": "b308c463-9765-458c-ac2f-e15ac70484ef",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/ea6aae8d239974afeff3b1752d2433f3200d09ee498c9903383d94c63de27fd7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс угловой 3х",
+      "id": "d1689c4c-988a-4505-aa4b-fece08a0c9da",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/37a91b65fa05d1aab29fd2e5520d27adcb56ff2ff1e6b25e34130911df9f2f8f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж",
+      "id": "f6b4436a-b37a-43e3-8997-2b4a6d085a4b",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/c1004ea24ef776d875506147d903547251c2e2cc5155dd0fbfead774cdb141da.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж",
+      "id": "71694101-2693-44cf-bbec-0776953f5ccb",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/c4024ca93d005d360fb205a24728b90d1ad608ad0af7da535ba62593db8677de.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж",
+      "id": "c624b64a-0f59-4e82-9d80-86505f5f2cb2",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/6baabe41cd972e71266be81c57fc0d2c4344fa7d379bcbde57e9dd581d1f9a8a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж",
+      "id": "5688062e-d9df-42a0-8a29-560c7aeb1185",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/adf2f3fddd8190476bb5ff426d56c6694fe62979f0b19464457997fcd449f371.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж",
+      "id": "9d84fcf0-9226-4072-ad0b-6543c94e9936",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/e1ebdca7bb1ae8b32d7b2f3657556f1bba4cc44cda89fdc62d3e649797b780e4.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж",
+      "id": "0b240ede-fdc3-41f2-9d54-a347df2cc0b1",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/88973afc8595d4c910eb2cf199697db06bd4050918ba96a153c0c6e7df734e67.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж с диваном",
+      "id": "24eb18be-252f-4816-b77f-839eb25b7385",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/a6f1d7348707c0fde35ebfab94c628744acf0d138bc67bfa03ea787a20e9f825.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж с диваном",
+      "id": "4528c725-26c9-42e7-aa5f-2b19dc0383b0",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/00444699509a68e34ca1083a52e525df30b9c0308c46c3b4b40e39db1b248745.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж с диваном",
+      "id": "6914d323-4a67-4857-96cf-e3b525c6350c",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/49cd505149a78f76c9e074a283aff547cd0a6c4a79bfeeea6d9abdc01cb8659e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж с диваном",
+      "id": "f5c1a435-4454-4c28-85b8-9bb81c643bb5",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/eb0510328afefc14806036fbe2daee95f1825d2551713c75f2ace91498c322eb.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж с диваном",
+      "id": "aba48938-670a-4f0b-87fb-7d98cadc8994",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b30f57d2b20e02dc4de1749069ee1290fe2f255a82f004211ac9276a792c1311.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Полулюкс 3х 1 этаж с диваном",
+      "id": "40a1044a-f30a-494f-8fa5-cb36f4d94f6b",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/61fbede13e495d4a782aae630d73ad979e0ed0ab9dc5c765445c41ddf2f934c9.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 2х",
+      "id": "a2785750-a086-4270-afd9-9f77083fc726",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/4b6516ea2f002eb19614c9c73a3ccbb4e6e7ad9cce827dc93a2fc1d390203b34.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 2х",
+      "id": "941f785a-10d7-48be-b21e-26cb1f3af1e6",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b8d359b9b283492f3fb9af1005c77438e9dfb3b698dfe94b6b3652880dbef39c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 2х",
+      "id": "887646f0-fefe-4c67-9e24-fdf5de39d9d5",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/ba44e4b56cfe27e1b75f304cfa0f2844173e5ee84f1a686694c56f2cdc5e97cd.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 2х",
+      "id": "fde1cdc3-2270-4c5a-9b6b-0805b79884d7",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/1241d6f94b5073c24631986d66299294494fe2a40ea61b9fddeaa95ab4cdbf18.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 2х",
+      "id": "00a9f101-6bf4-423e-88c3-3d57348c5731",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/2fc1c282a0cdb22033813019f38e52dc8bfc5b62b10728425450516e0543986d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 3х",
+      "id": "6119a5b1-cb45-4a11-a53b-4638dc4a67b2",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/e613ced12532c5b7cc79ba3b4e8e10f313363fd44fc4ed6eb3c817118cfa817b.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 3х",
+      "id": "38de9986-4e80-4373-9ce0-0df35adfe47b",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/12e19893b32b076315af8d45183cf0da43c9d9376f17ecea2527ca0806f34028.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 3х",
+      "id": "e2a5eb83-7d87-45da-9509-dba741c42421",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/be24e1bb9a1a882599868167e9ad29cdb5e2d64789eed5ad5dec5572885e797f.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 3х",
+      "id": "3e3026b4-bbb5-486b-9fe8-4fed0f85068a",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/601042a48af0c45fa9523877cface3a4beb736c95dcbc5ee189dfbb5f9e0e466.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 3х",
+      "id": "ca4d93b2-8dd3-4546-97dc-43e8b3905835",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/1ff3be330d3a1fbfeb8c5b0994c46f1450670476106899d8851764665ddfb73c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 3х",
+      "id": "425f8ac5-d53f-4ce7-a5e6-d1082255c751",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b21dc46909f1c8dd63457deb42e94e450b5641df0e0f0a65dd18e8d2087871b1.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 1 этаж 3х",
+      "id": "08bd51a0-66e7-45dd-97a5-3c029f0a3d10",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/3d6c0c41324c8a71d7287765c6b53b6be1cb27ef92b9fffdb14ace61bd06df28.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 2 этаж 2х угловой 2 окна",
+      "id": "6562c891-ac57-4242-88ab-64f9c39ed3f3",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/816552c74be777b6e4f0cc98fe8bb445cc1ff4fefe91d4cf04855448368e3db9.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 2 этаж 2х угловой 2 окна",
+      "id": "e1808737-8850-4eff-b1e8-2249d12c03f5",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/29f26219c8e02ac753042cf4aae4db16cbbd1a6103a8cf810ee56ead399aa75d.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 2 этаж 2х угловой 2 окна",
+      "id": "c43c3334-6e28-4e7d-abe1-002b498d218d",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/646cf08b1a259fc4683e19931e158253cb4253e4e984d9d005bf060cc04989c7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 2 этаж 2х угловой 2 окна",
+      "id": "57a9c1f5-e99e-4fb5-85b6-6665dc95e611",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/9eafa2483ab169803951f97346758363e40fd50a395b50e925340de6bcd62ed5.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 2 этаж 2х угловой 2 окна",
+      "id": "59330fe7-afa4-476c-81c3-af7d80587e56",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b6a210c74d12c60aced0d8e6550c0bf5ce6cee9995ec03f68f960c3c3658b5d7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 2 этаж 2х угловой 2 окна",
+      "id": "d46f8a4d-4ec3-4f23-857f-e744060201ca",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/e38c54ab7597842cfdb80bbc192944ba2982ed548db088cf108d7683d8abb923.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандарт 2 этаж 2х угловой 2 окна",
+      "id": "018f122f-bf8a-45c4-8758-12b19ab4b902",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/39f6bedba21ed4cc03c1ede4e8eea197c70c622b937fec351e6ed24272ce54b4.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 4х без балкона 4 этаж",
+      "id": "6495ac96-b2eb-42d4-88c9-356059bbfb0e",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/778b363342e9297862695eb6de55d53237fb2a4ff46fc1396410af092a6a9a2e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 4х без балкона 4 этаж",
+      "id": "a463adf5-63d5-472f-927c-4a0016bd66b3",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/5831bffbc530816f70704fd58f8b53429e37fd9abd62d8dac1760ee895a1fe64.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 4х без балкона 4 этаж",
+      "id": "eaec4133-bb65-4d89-a446-a9850fbbc4f8",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b1e61d640610233f744ee47031ffd4ba8c3df90993ca6a4960789e7cc1e89b48.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 4х без балкона 4 этаж",
+      "id": "a0924478-9a99-4b23-a114-ed69f2bde410",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/e80f556728c5f48f076e5fe4ab7563422eb8b880b44e904f1fb9807d01fd54e1.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 4х без балкона 4 этаж",
+      "id": "9379cc2f-2144-48c4-8b19-7979f00a081d",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/2f5c0b86e23b54c244559818dc563faeb724061230f15a65a79b437126a80983.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 4х без балкона 4 этаж",
+      "id": "31581805-3190-42e1-a5df-9bf7e1c89421",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/aebef703566bd868360e1cf022ce530436fecc8c6f8e713181d957a580108d03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 5х без балкона 4 этаж",
+      "id": "74d2d6b0-c694-4c5d-bae7-5f81761fa621",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/b11237c7d13b62a06df152c7e173369c963bc181cda29640798ea781767d141e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 5х без балкона 4 этаж",
+      "id": "6d4206f3-d0c9-48bb-afe8-3b0717b1b205",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/81180f601c72f9772603ef7404a9228c7c8ed9dda10254a19fc38f7e52d02757.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 5х без балкона 4 этаж",
+      "id": "327a0b21-aaa5-4ffb-9f57-8eb8156a770e",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/ea76f11a5b945cdddec566b7c946aa8bf8985e5e1e8f4b295fb3996d30223ae4.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 5х без балкона 4 этаж",
+      "id": "a52c039b-638e-4283-bbd0-91143ecff19b",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/30c9ceb93ee498bf9ed236923b56572046013e9f6f209a4424507477e6b138ac.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 5х без балкона 4 этаж",
+      "id": "40c8ff0c-cb41-4ccb-8d64-eca4c701df3b",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/400ba90a2bd13cb04e255b816965057075442d255c024cee425a453562c041b8.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 5х без балкона 4 этаж",
+      "id": "7007830e-f016-4a1d-b21c-f816504fd5f6",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/9f829af46aaf8c2cc7920ad986b606df6028bfd8088d2a934f4ac0959599f8a2.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 5х без балкона 4 этаж",
+      "id": "ddf15ebb-6b60-4352-96f6-07f054f3c573",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/f1d61d14c6f8913f0ac47ae4a7ee7cf32e331404a042c000c19d6d18e9b36f7a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 2х без балкона 4 этаж",
+      "id": "3ed76c7e-e1c8-4544-ba81-03158565e7b2",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/db455e6d5ac9dd5bb1f2d96d344fa6ca8fbb7f802fdbbe4b9bffe056bca3364b.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 2х без балкона 4 этаж",
+      "id": "67eb0c80-1e32-4c7f-80d4-635d9227b8a6",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/a5f11e5ab55aa77fe8085d3536100380528ab051ca9acf95b0fa6c049cbef814.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Эконом 2х без балкона 4 этаж",
+      "id": "b0c1a838-7a3e-45db-95de-418209c0041c",
+      "key": "media/photobank/a0e2a6d9-e2b1-44d2-9ae3-268272ec6988/large/0842b306e49ecbf574c045de393c5dc922190dc0d48307f210f2502ef5d24929.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "(тариф указан минимальный, за два человека. Каждый следующий человек старше 5 лет - с доплатой, указана курсивом внизу столбца)\nДети до 5 лет - проживание без предоставления места и питания - бесплатно.",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ:"
+      },
+      {
+        "freeText": "8400₽ - эконом\n9600₽ - стандарт\n10200₽ - полулюкс\n14000₽ - люкс\n",
+        "mode": "rows",
+        "note": " (включено трёхразовое питание) ",
+        "rows": [
+          {
+            "amount": "8400",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "9600",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "10200",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "14000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "4200",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону с питанием"
+          }
+        ],
+        "title": "🌲с 30 декабря по 15 января "
+      },
+      {
+        "freeText": "3000₽- эконом\n3500₽ - стандарт\n4000₽ - полулюкс\n8000₽ - люкс",
+        "mode": "rows",
+        "note": "(без питания)",
+        "rows": [
+          {
+            "amount": "3000",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "1500",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону (проживание)"
+          }
+        ],
+        "title": "🌲с 30 декабря по 15 января"
+      },
+      {
+        "freeText": "3000₽ - эконом\n3500₽ - стандарт\n4000₽ - полулюкс\n8000₽ - люкс",
+        "mode": "rows",
+        "note": "(без питания)",
+        "rows": [
+          {
+            "amount": "3000",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "1500",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону (проживание)"
+          }
+        ],
+        "title": "С 16го января по май"
+      },
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ВКЛЮЧЕНО ТРЁХРАЗОВОЕ ПИТАНИЕ 👇👇"
+      },
+      {
+        "freeText": "6600₽ - эконом\n7600₽ - стандарт\n8200₽ - полулюкс\n12000₽ - люкс",
+        "mode": "rows",
+        "note": "(включено трёхразовое питание)",
+        "rows": [
+          {
+            "amount": "6600",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "7600",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "8200",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "3300",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону с питанием"
+          }
+        ],
+        "title": "с 1 по 15 июня"
+      },
+      {
+        "freeText": "7400₽ - эконом\n8400₽ - стандарт\n9000₽ - полулюкс\n13000₽ - люкс",
+        "mode": "rows",
+        "note": "(включено трёхразовое питание)",
+        "rows": [
+          {
+            "amount": "7400",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "8400",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "9000",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "13000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "3700",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону с питанием"
+          }
+        ],
+        "title": "с 15 по 30 июня"
+      },
+      {
+        "freeText": "8400₽ - эконом\n9600₽ - стандарт\n10200₽ - полулюкс\n14000₽ - люкс",
+        "mode": "rows",
+        "note": "(включено трёхразовое питание)",
+        "rows": [
+          {
+            "amount": "8400",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "9600",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "10200",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "14000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "4200",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону с питанием"
+          }
+        ],
+        "title": "июль"
+      },
+      {
+        "freeText": "9000₽ - эконом\n10000₽ - стандарт\n10600₽ - полулюкс\n15000₽ - люкс",
+        "mode": "rows",
+        "note": "(включено трёхразовое питание)",
+        "rows": [
+          {
+            "amount": "9000",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "10600",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "15000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "4500",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону с питанием"
+          }
+        ],
+        "title": "август"
+      },
+      {
+        "freeText": "8000₽ - эконом\n9000₽ - стандарт\n9600₽ - полулюкс\n13000₽ - люкс",
+        "mode": "rows",
+        "note": "(включено трёхразовое питание)",
+        "rows": [
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "9000",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "9600",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "13000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "4000",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону с питанием"
+          }
+        ],
+        "title": "сентябрь"
+      },
+      {
+        "freeText": "7000₽ - эконом\n8000₽ - стандарт\n8600₽ - полулюкс\n12000₽ - люкс\n3500₽ - доплата за персону с питанием\nДети до 5 лет - проживание без предоставления места и питания - бесплатно.",
+        "mode": "text",
+        "note": "(до 11 октября с питанием, далее без питания)",
+        "rows": [
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "эконом"
+          },
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "стандарт"
+          },
+          {
+            "amount": "8600",
+            "extra": false,
+            "note": "",
+            "period": "полулюкс"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "люкс"
+          },
+          {
+            "amount": "3500",
+            "extra": true,
+            "note": "",
+            "period": "доплата за персону с питанием"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Дети до 5 лет - проживание без предоставления места и питания - бесплатно."
+          }
+        ],
+        "title": "октябрь"
+      }
+    ]
+  },
+  "slug": "villa-leona-otel-s-basseynom-pitaniem-i-sobstvennym-plyazhem-2755"
+}

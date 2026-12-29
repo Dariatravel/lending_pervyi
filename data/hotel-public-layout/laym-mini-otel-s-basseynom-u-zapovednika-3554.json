@@ -1,0 +1,475 @@
+{
+  "beach_text": "5 мин до пляжа, галечный сосновый",
+  "capacity_text": "размещение до 5 человек",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "мангальная зона. Общая кухня для самостоятельного приготовления с большой обеденной зоной",
+    "Место для курения": null,
+    "Минимум ночей": 5,
+    "Парковка": "напротив отеля своя парковка",
+    "Питание": "без питания",
+    "С питомцами": "Без животных",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Фото и видео",
+      "title": ""
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Семейный номер с двумя окнами на 1 этаже. 3х местное размещение"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Стандартный номер 3х местное размещение"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Стандартный номер 1 этаж с фото обоями 3х местное размещение"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Семейный номер с диванчиком 4х местное размещение"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Семейный номер с кроватями 4х местное размещение"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Люкс двухкомнатный 2 этаж"
+    }
+  ],
+  "guest_address": "Пицунда, ул. Гочуа 11Б",
+  "guest_description": "✔️ НОМЕРА:\n\nСтандартные и семейные номера расположены в основном двухэтажном корпусе. Семейные чуть больше по площади с размещением до 4 человек.\nВсе номера однокомнатные, с видом во двор.\nВ каждом номере: кондиционер, мини-холодильник, телевизор, шкаф для одежды, тумбочки, зеркало, санузел с душем.\nОтдельно расположен номер “Люкс” - двухкомнатный, с кухней-гостиной и спальней.\nВ спальне - двуспальная кровать.\nВ кухне-гостиной - раскладной диван. Пятое место  - раскладное кресло-диван.\n\n✔️ ТЕРРИТОРИЯ:\n\nДвухэтажное здание в максимально удобной локации в центре Пицунды. \nЗакрытая огражденная территория, небольшой уютный зеленый двор.\nБассейн 6×4 м с морской водой, подогревом и детской зоной. Шезлонги для отдыха.\nБеседка и мангальная зона во дворе.\nОбщая кухня для самостоятельного приготовления с большой обеденной зоной и верандой.\nТакже для гостей: стиральная машина, гладильная доска и утюг, Wi-Fi, спутниковое ТВ. Возможен трансфер и организация экскурсий.",
+  "guest_highlights": "Отдельно расположен номер \"Люкс\" - двухкомнатный, с кухней-гостиной и спальней.\nВ кухне-гостиной - раскладной диван. Пятое место - раскладное кресло-диван.\nЗакрытая огражденная территория, небольшой уютный зеленый двор.",
+  "guest_nearby": "До Пицундского храма 10 минут пешком, до рынка 15 минут. Продуктовый магазин - 2 минуты, остановка общественного транспорта - 1 минута, аптека - 5 минут.\nПляж начинается в 2 минутах: буквально нужно пройти по прямой несколько метров, и вы попадаете на тропинку, ведущую к самой любимой локации - качелям на берег заповедника. Широкий сосновый берег, галька, несколько кафе поблизости.",
+  "guest_summary": null,
+  "guest_title": "“ЛАЙМ” мини-отель с бассейном у заповедника",
+  "hotel_id": "56d37565-7f2f-4bf2-b1cb-02af98f2d1e3",
+  "media": [
+    {
+      "group": "",
+      "id": "e72640bf-2407-4536-ac0a-f602a2b3d706",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "0ea760fa-e624-4819-8f94-62c80befc10f",
+      "key": "media/videos/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "8644a0b8-75e9-4601-a12e-a1767db2b357",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "39bea6b6-31ae-460e-93b1-972dba5c5e52",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f17e1bd3-9997-48f3-917a-06c74b1fc8c3",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "6f67e934-7e6b-4896-983c-f54b9fe8f9f3",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "5f76724d-ea54-4433-be52-0df0098c13d1",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "6bfea3e9-d2cb-49fb-ac6e-3d207d080c94",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "354b0e8b-e0f4-4f1c-acb8-06d03b841776",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "e38aad2b-d99b-47c7-9235-f199a6929351",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с двумя окнами на 1 этаже. 3х местное размещение",
+      "id": "c577f78f-2a87-4e44-a046-8e53957c8ca9",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с двумя окнами на 1 этаже. 3х местное размещение",
+      "id": "922f8e52-36df-494f-8911-8e44bb40a319",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с двумя окнами на 1 этаже. 3х местное размещение",
+      "id": "01706ea9-5664-4151-8105-75da9b760fed",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с двумя окнами на 1 этаже. 3х местное размещение",
+      "id": "2f6dc5d5-8306-40b3-94e4-412579757fdf",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с двумя окнами на 1 этаже. 3х местное размещение",
+      "id": "88c839cf-e2ba-4900-a9b9-716f9b62290e",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-01/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 3х местное размещение",
+      "id": "7a568300-f549-464b-b2f7-c95f48864e59",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 3х местное размещение",
+      "id": "aafaab29-3b46-4a82-b9f1-4d757a48f03c",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 3х местное размещение",
+      "id": "33f812b9-d0cd-4e89-9396-d6bbf8e3f735",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 3х местное размещение",
+      "id": "acacfa9f-c7e1-4f52-8cef-bf9dc91f478f",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 3х местное размещение",
+      "id": "9863f80c-6ff9-4370-91b1-828c11c96c7b",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-02/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 3х местное размещение",
+      "id": "c6930315-7607-4a14-82a2-6e4e0e137c48",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-02/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 1 этаж с фото обоями 3х местное размещение",
+      "id": "a7137a41-df36-46e4-bdc9-7e5bf8e86d38",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-03/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 1 этаж с фото обоями 3х местное размещение",
+      "id": "32e1a9ff-8798-48ac-bfcb-6446f4f5754e",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-03/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 1 этаж с фото обоями 3х местное размещение",
+      "id": "3583304b-fb32-43e7-8b7a-7c77d03cd6cb",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-03/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Стандартный номер 1 этаж с фото обоями 3х местное размещение",
+      "id": "4cbc03e8-f4ce-43ba-8523-247ac42d0cfd",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-03/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с диванчиком 4х местное размещение",
+      "id": "40545297-217c-42d8-99a8-2540e8fb4212",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-04/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с диванчиком 4х местное размещение",
+      "id": "050342b3-20d4-44e4-a705-b701ce962d70",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-04/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с диванчиком 4х местное размещение",
+      "id": "3475df88-f125-4faf-957e-2a5116207020",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-04/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с диванчиком 4х местное размещение",
+      "id": "01c8ec78-6ffa-4204-a9d1-60d42f0b0678",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-04/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с диванчиком 4х местное размещение",
+      "id": "b0f6c140-7d4c-4baa-b312-5c870a609c36",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-04/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с диванчиком 4х местное размещение",
+      "id": "b9d64a66-6e17-40b1-bfef-bd7bc53d98cd",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-04/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с кроватями 4х местное размещение",
+      "id": "1cb00747-b146-48a0-ae21-6a08ea0b2782",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-05/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с кроватями 4х местное размещение",
+      "id": "ce2478f6-e346-4209-890c-f047da2e12d1",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-05/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с кроватями 4х местное размещение",
+      "id": "6651c828-fee4-406f-b0ad-9a193fbcca7d",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-05/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с кроватями 4х местное размещение",
+      "id": "879ad008-7170-46c4-bc9e-f1b3f6a93461",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-05/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Семейный номер с кроватями 4х местное размещение",
+      "id": "ea8de185-dc11-4ef0-a79d-2c379911d1ab",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-05/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный 2 этаж",
+      "id": "19f13cd7-dc7a-483a-8991-69414801b2e1",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-06/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный 2 этаж",
+      "id": "83563095-9012-4bff-9973-ae21a2de97f1",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-06/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный 2 этаж",
+      "id": "c73cb6ca-2cb9-467b-8e88-40de96d36754",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-06/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный 2 этаж",
+      "id": "52698c37-5744-411d-bed2-9ac32b2a3e28",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-06/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный 2 этаж",
+      "id": "028ad251-c9a3-4dd1-95ec-cb0387bfcd96",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-06/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Люкс двухкомнатный 2 этаж",
+      "id": "0023a9c0-4e53-49a5-b6d1-94dc09ce72e9",
+      "key": "media/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/supplemental/block-06/photo-06.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ:"
+      },
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "БРОНИРОВАНИЕ ОТ 5 СУТОК ЛЮКС, ОТ 3 СУТОК СЕМЕЙНЫЙ И СТАНДАРТ ",
+        "rows": [],
+        "title": "В НОВОГОДНИЕ ПРАЗДНИКИ (30.12 - 15.01)"
+      },
+      {
+        "freeText": "3500₽ - с января по апрель\n3500₽ - май, июнь до 16\n4500₽ - июнь с 16 по 30\n6000₽ - июль, август, сентябрь по 15\n5000₽ - сентябрь с 16 по 30",
+        "mode": "rows",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "с января по апрель"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь до 16"
+          },
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "июнь с 16 по 30"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август, сентябрь по 15"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь с 16 по 30"
+          },
+          {
+            "amount": "500",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Стандарт"
+      },
+      {
+        "freeText": "4000₽ - с января по апрель\n4000₽ - май, июнь до 16\n5500₽ - июнь с 16 по 30\n7000₽ - июль\n7500₽ - август\n7000₽ - сентябрь с 1 по 15\n5500₽ - сентябрь с 16 по 30",
+        "mode": "rows",
+        "note": "(за четырехместное размещение)",
+        "rows": [
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "с января по апрель"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь до 16"
+          },
+          {
+            "amount": "5500",
+            "extra": false,
+            "note": "",
+            "period": "июнь с 16 по 30"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "7500",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "7000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь с 1 по 15"
+          },
+          {
+            "amount": "5500",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь с 16 по 30"
+          },
+          {
+            "amount": "500",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "Семейный номер"
+      },
+      {
+        "freeText": "5000₽ - с января по апрель\n5000₽ - май, июнь до 16\n8000₽ - июнь\n12000₽ - июль, август, сентябрь по 15\n10000₽ - сентябрь с 16 по 30",
+        "mode": "text",
+        "note": "(размещение до 5 человек)",
+        "rows": [
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "с января по апрель"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "май, июнь до 16"
+          },
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "12000",
+            "extra": false,
+            "note": "",
+            "period": "июль, август, сентябрь по 15"
+          },
+          {
+            "amount": "10000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь с 16 по 30"
+          }
+        ],
+        "title": "Люкс двухкомнатный "
+      }
+    ]
+  },
+  "slug": "laym-mini-otel-s-basseynom-u-zapovednika-3554"
+}

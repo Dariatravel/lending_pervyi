@@ -1,0 +1,942 @@
+{
+  "beach_text": "1 минута до собственного пляжа",
+  "capacity_text": "Размещение до 5 человек",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": "Возвратный депозит – 5000 руб. наличными. Возвращается после сдачи номера при условии сохранности имущества отеля.",
+    "Дети": "Ребёнок до 5 лет без места — бесплатно, с питанием. Доп. место для ребёнка 5–12 лет — по прайсу. Взрослый и ребёнок вдвоём в номере — цена двухместного размещения. Детская анимация, игры в бассейне.",
+    "Заезд с": "14:00",
+    "Курортный сбор": "200 рублей с человека",
+    "Кухня": "барбекю и костровая зона",
+    "Место для курения": "только на общем балконе в конце каждого этажа",
+    "Минимум ночей": 3,
+    "Парковка": "рядом охраняемая парковка",
+    "Питание": "Ресторан «шведский стол», блюда местной и международной кухни. Тип питания зависит от тарифа: завтрак 08:00–10:00, полупансион, полный пансион (обед 13:00–15:00, ужин 18:00–20:00). При загрузке до 25 гостей — а-ля карт.",
+    "С питомцами": "Без животных",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор окрестностей",
+      "title": "Окрестности"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Однокомнатный Стандарт"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Двухкомнатный Семейный"
+    },
+    {
+      "badge": "Обзор номера",
+      "title": "Двухкомнатный Люкс"
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️НОМЕРА:\n\nОднокомнатный Стандарт площадью 30 м².\nДвуспальная или две односпальные кровати. Доп место - кресло-кровать. Размещение до 3 человек.\nДвухкомнатный Семейный площадью 50 м² с видом на море.\nДве отдельные спальни. Размещение до 4 человек.\nДвухкомнатный Люкс с видом на море площадью 60 м².\nСпальня, гостиная и просторная терраса. Размещение до 5 человек.\n\nВ номерах собственный сан узел с тропическим душем. Индивидуальные балконы.\nОснащение: кондиционер, телевизор, Wi-Fi, мини-холодильник, чайник, фен.\n\n✔️ПИТАНИЕ:\n\nРесторан со шведским столом, блюдами местной и международной кухни.\n\nТип питания зависит от выбранного тарифа:\nЗавтрак с 08:00 до 10:00.\nПолупансион.\nПолный пансион: завтрак, обед и ужин.\n\nОбед проходит с 13:00 до 15:00, ужин — с 18:00 до 20:00.\nПри количестве гостей до 25 человек питание может предоставляться по системе а ля карт.\n\n✔️ТЕРРИТОРИЯ:\n\nОткрытый круглогодичный бассейн с подогревом, работающий с 08:00 до 20:00.\nНа территории отеля:\n• ресторан и бар;\n• детская и взрослая анимация;\n• аквафитнес, танцы, игры и мастер-классы;\n• игры (шахматы, шашки, лото, домино, нарды, игральные карты);\n• мангальная зона;\n• качели и гамаки;\n• охраняемая парковка.\n• в лобби установлена станция аренды карманных Wi-Fi роутеров (удобно брать интернет с собой на прогулки по городу)\n\nДля гостей предусмотрены собственный оборудованный пляж через дорогу и пляжный инвентарь.",
+  "guest_highlights": "Двухкомнатный Семейный площадью 50 м² с видом на море.\nДвухкомнатный Люкс с видом на море площадью 60 м².\nСпальня, гостиная и просторная терраса. Размещение до 5 человек.",
+  "guest_nearby": "Галечный пляж и набережная прямо через дорогу.\nРядом знаменитая Гагрская колоннада, Зимний театр, Приморский парк и легендарный ресторан «Гагрипш».\nНедалеко расположены замок принца Ольденбургского, древняя крепость Абаата, кафе, рестораны, сувенирные лавки и экскурсионные точки.",
+  "guest_summary": null,
+  "guest_title": "«РОЯЛ РИВЬЕРА» отель с бассейном и питанием",
+  "hotel_id": "4e1e5eb5-b96e-47f2-bf8f-c00db25637b4",
+  "media": [
+    {
+      "group": "",
+      "id": "edf55dd3-741a-491f-8098-2e6c07fa40a2",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c9c7e78b-cc31-4445-80e1-b411ccd0dc2e",
+      "key": "media/videos/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "1803c22d-0f0f-41b9-a1fb-0d965934b3c2",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "8126c88f-d337-4ec6-80f6-1fd2dee265dc",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f342e936-38a5-4622-93d3-a9b822db67cc",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "c81b2371-1fb0-4282-89ea-5bc028701cea",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "a49bb362-2130-4a2a-acce-cbcf6c017813",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "ed0f3873-4a08-4ce3-b302-f03c214e4541",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "46b4be8d-d771-4de4-8984-7d62b523c3d0",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "5bc61d29-f348-45c4-95e5-ce820ab84a0d",
+      "key": "media/photobank/4e1e5eb5-b96e-47f2-bf8f-c00db25637b4/large/e2de23bcdf6af03a3b74049e1d14a03425cd13aa5eced2b5660802a8ae8e8eb6.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "3d4e6a0b-be6c-4def-88a8-a93b6d36da06",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Окрестности",
+      "id": "9b986f61-91f2-4aad-a8af-ae1bca07fdc4",
+      "key": "media/photobank/4e1e5eb5-b96e-47f2-bf8f-c00db25637b4/video/d1a1703e-175f-489b-9e08-6d04128b3d08.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "faea0b2d-2c2b-4cc9-b601-62d264a735c5",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "97ecb56f-a224-4f02-88da-33e90b35c4ed",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "794a415b-6ddb-4b04-a795-ebb932354341",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "5cd6498b-13da-4fc9-8cad-1fc5b6b32c6f",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "60d5c969-cff7-4082-b501-ac3b79690a19",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "08acc35b-ff9f-42a7-a7d7-4eefe215f82f",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "d88dbc85-4b48-4d7f-9cbf-9436e6deeca7",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "033970d2-00dc-4be7-bd82-200888511d59",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Однокомнатный Стандарт",
+      "id": "db2780be-e3db-4a6d-a49f-56da7c3832ab",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-01/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "b18a1f78-30c7-4947-82ac-90de0c0920cb",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "e1bcaebd-cdfe-4402-b0e4-78a77a9fce2d",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "cc0c29f8-409e-44c0-af4c-0c9dc1bdd734",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "f5b67d89-b77b-4471-b83d-90ef8b2826f8",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "fd9eed1a-f847-44fc-8b2d-b585169ff7e4",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "ea983c13-1cbb-4845-a263-0ed7aaa98ee0",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "c8bd605a-479e-4544-904c-75920e4abdd2",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "da2a3778-186c-4b80-addf-6b1fec394732",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "03a2b0df-8548-47e3-9e6e-eb70317e3a50",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Семейный",
+      "id": "529def0b-4cfd-482e-9bf1-9a1a27e5e34f",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-02/photo-10.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "5d205d20-f70f-447b-b31e-7e7a813710aa",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "2dec4626-d130-4277-9aa8-d6227a91627b",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "383629c3-7aff-4c51-bbdb-7f560e4e9a0e",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "587c7573-31df-43fe-a4d4-9c944a7ce846",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "247bccb4-3a4a-4dae-b719-f1684cd1f6b9",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "3b623683-8181-4f93-839d-9023bfb90477",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "06ad6187-89e8-4037-8dc8-579ddf14cf30",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-07.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "ef7ea9d3-1413-4eee-90d1-c192f3aef84c",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-08.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "ce714fc2-ece3-4e8c-9ef9-4e1c12c40161",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-09.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Двухкомнатный Люкс",
+      "id": "7340ddd7-8f64-4adb-8264-ec5cf8ca5fa2",
+      "key": "media/hotels/royal-rivera-otel-s-basseynom-i-pitaniem-5296/supplemental/block-03/photo-10.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "",
+        "mode": "rows",
+        "note": "(за двухместное размещение)\n+1 взр./реб. — стоимость доп. места\nРеб. — от 5 до 12 лет",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": ""
+          }
+        ],
+        "title": "ЦЕНЫ:"
+      },
+      {
+        "freeText": "Полупансион:\n11340₽ - Стандарт\n13230₽ - Семейный\n15120₽ - Люкс\n9070₽ - Стандарт, одноместное размещение\n1890₽ - доп. место для взрослого\n1520₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полупансион:"
+          },
+          {
+            "amount": "11340",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "13230",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "15120",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "9070",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1890",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "1520",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "НОВЫЙ ГОД 🎄 С 30 декабря по 5 января"
+      },
+      {
+        "freeText": "Полупансион:\n8030₽ - Стандарт\n8410₽ - Семейный\n8980₽ - Люкс\n6430₽ - Стандарт, одноместное размещение\n1890₽ - доп. место для взрослого\n1520₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полупансион:"
+          },
+          {
+            "amount": "8030",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "8410",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "8980",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "6430",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1890",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "1520",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "С 5 по 10 января"
+      },
+      {
+        "freeText": "Завтрак:\n2740₽ - Стандарт\n4630₽ - Семейный\n4920₽ - Люкс\n2200₽ - Стандарт, одноместное размещение\n1040₽ - доп. место для взрослого\n840₽ - доп. место для ребёнка\nПолупансион:\n3220₽ - Стандарт\n5100₽ - Семейный\n5390₽ - Люкс\n2570₽ - Стандарт, одноместное размещение\n1280₽ - доп. место для взрослого\n1020₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Завтрак:"
+          },
+          {
+            "amount": "2740",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "4630",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "4920",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "2200",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1040",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "840",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полупансион:"
+          },
+          {
+            "amount": "3220",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "5100",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "5390",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "2570",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1280",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "1020",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "С 11 января по 28 февраля"
+      },
+      {
+        "freeText": "Завтрак:\n4020₽ - Стандарт\n6520₽ - Семейный\n6990₽ - Люкс\n3220₽ - Стандарт, одноместное размещение\n1280₽ - доп. место для взрослого (в Люксе - 1470₽)\n1020₽ - доп. место для ребёнка (в Люксе - 1180₽)\nПолупансион:\n4490₽ - Стандарт\n6990₽ - Семейный\n7470₽ - Люкс\n3590₽ - Стандарт, одноместное размещение\n1470₽ - доп. место для взрослого (в Люксе - 1700₽)\n1180₽ - доп. место для ребёнка (в Люксе - 1360₽)",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Завтрак:"
+          },
+          {
+            "amount": "4020",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "6520",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "6990",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "3220",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1280",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого (в Люксе - 1470₽)"
+          },
+          {
+            "amount": "1020",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка (в Люксе - 1180₽)"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полупансион:"
+          },
+          {
+            "amount": "4490",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "6990",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "7470",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "3590",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1470",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого (в Люксе - 1700₽)"
+          },
+          {
+            "amount": "1180",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка (в Люксе - 1360₽)"
+          }
+        ],
+        "title": "1 по 31 марта"
+      },
+      {
+        "freeText": "Завтрак:\n5580₽ - Стандарт\n7280₽ - Семейный\n8220₽ - Люкс\n4460₽ - Стандарт, одноместное размещение\n1660₽ - доп. место для взрослого\n1330₽ - доп. место для ребёнка\nПолупансион:\n6050₽ - Стандарт\n7750₽ - Семейный\n8690₽ - Люкс\n4840₽ - Стандарт, одноместное размещение\n1850₽ - доп. место для взрослого\n1480₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Завтрак:"
+          },
+          {
+            "amount": "5580",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "7280",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "8220",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "4460",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1660",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "1330",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          },
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полупансион:"
+          },
+          {
+            "amount": "6050",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "7750",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "8690",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "4840",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1850",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "1480",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "С 1 по 30 апреля"
+      },
+      {
+        "freeText": "Полупансион:\n7090₽ - Стандарт\n8500₽ - Семейный\n9450₽ - Люкс\n5670₽ - Стандарт, одноместное размещение\n1890₽ - доп. место для взрослого\n1520₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полупансион:"
+          },
+          {
+            "amount": "7090",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "8500",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "9450",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "5670",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1890",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "1520",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "С 1 по 31 мая"
+      },
+      {
+        "freeText": "Полный пансион:\n11810₽ - Стандарт\n14640₽ - Семейный\n16530₽ - Люкс\n9450₽ - Стандарт, одноместное размещение\n2840₽ - доп. место для взрослого\n2270₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полный пансион:"
+          },
+          {
+            "amount": "11810",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "14640",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "16530",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "9450",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "2840",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "2270",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "С 1 по 30 июня"
+      },
+      {
+        "freeText": "Полный пансион:\n15020₽ - Стандарт\n19080₽ - Семейный\n21630₽ - Люкс\n12020₽ - Стандарт, одноместное размещение\n3310₽ - доп. место для взрослого\n2650₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полный пансион:"
+          },
+          {
+            "amount": "15020",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "19080",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "21630",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "12020",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "3310",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "2650",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "С 1 июля по 25 августа"
+      },
+      {
+        "freeText": "Полный пансион:\n11810₽ - Стандарт\n15300₽ - Семейный\n17850₽ - Люкс\n9450₽ - Стандарт, одноместное размещение\n2840₽ - доп. место для взрослого\n2270₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полный пансион:"
+          },
+          {
+            "amount": "11810",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "15300",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "17850",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "9450",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "2840",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "2270",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "С 26 августа по 19 сентября"
+      },
+      {
+        "freeText": "Полупансион:\n7090₽ - Стандарт\n10390₽ - Семейный\n12280₽ - Люкс\n5670₽ - Стандарт, одноместное размещение\n1890₽ - доп. место для взрослого\n1520₽ - доп. место для ребёнка",
+        "mode": "text",
+        "note": "(за двухместное размещение)",
+        "rows": [
+          {
+            "amount": "",
+            "extra": false,
+            "note": "",
+            "period": "Полупансион:"
+          },
+          {
+            "amount": "7090",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт"
+          },
+          {
+            "amount": "10390",
+            "extra": false,
+            "note": "",
+            "period": "Семейный"
+          },
+          {
+            "amount": "12280",
+            "extra": false,
+            "note": "",
+            "period": "Люкс"
+          },
+          {
+            "amount": "5670",
+            "extra": false,
+            "note": "",
+            "period": "Стандарт, одноместное размещение"
+          },
+          {
+            "amount": "1890",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для взрослого"
+          },
+          {
+            "amount": "1520",
+            "extra": false,
+            "note": "",
+            "period": "доп. место для ребёнка"
+          }
+        ],
+        "title": "С 20 сентября по 19 октября"
+      }
+    ]
+  },
+  "slug": "royal-rivera-otel-s-basseynom-i-pitaniem-5296"
+}

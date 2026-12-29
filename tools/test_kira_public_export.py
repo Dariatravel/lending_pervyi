@@ -135,7 +135,8 @@ class SnapshotTest(unittest.TestCase):
 
     def test_direct_hotels_keep_separate_cards_and_prices(self):
         projects = {"sirius": "3390", "grant-apartments": "2801", "grant-hotel": "2820", "grant-cottages": "2811",
-                    "femeli": "4829", "belyy-dom": "4081", "banan-i-funduk": "2849", "yuzhnoe-schaste": "5109", "aleksandriya": "4743"}
+                    "femeli": "4829", "belyy-dom": "4081", "banan-i-funduk": "2849", "yuzhnoe-schaste": "5109", "aleksandriya": "4743",
+                    "royal-riviera": "5296", "dzhanat": "5436", "villa-leona": "2755", "laym": "3554"}
         ids = set()
         for name, post in projects.items():
             with self.subTest(name=name):
