@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
       - name: Проверить контекст и получить точный предыдущий Git-снимок
         run: python tools/catalog_ci_context.py --prepare
-      - run: python -m pip install -r requirements-site-update-bot.txt pytest
+      - run: python -m pip install -r requirements-site-update-bot.txt pytest imageio-ffmpeg==0.8.2
       - run: python -m pytest -q tools
       - name: Самостоятельные сценарии проверок
         run: |

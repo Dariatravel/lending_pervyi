@@ -68,7 +68,7 @@ def valid_upload(row):
     return bool(pattern and re.fullmatch(f"media/photobank/{hotel}/" + pattern, row["key"] or ""))
 
 
-def build_manifest(rows, local_state, catalog, convert):
+def build_manifest(rows, local_state, catalog, convert, *, recheck=False):
     cache = {}
     manifest = {}
     rows = (row for row in rows if valid_upload(row))
@@ -77,23 +77,32 @@ def build_manifest(rows, local_state, catalog, convert):
         pending = []
         for row in group:
             known = local_state.get(row["id"])
-            if known and row["etag"] and (known["key"], known["etag"]) == (row["key"], row["etag"]):
+            if row["kind"] == "video" and (not row["site_publish_requested"]
+                    or sum(slug in catalog for slug in row["slugs"]) != 1):
+                continue
+            if (known and (row["kind"] == "photo" or recheck) and (row["etag"] or row["kind"] == "video")
+                    and (known["key"], known["etag"]) == (row["key"], row["etag"])):
                 cache[row["id"]] = known
-            else:
+            elif not recheck:
                 pending.append(row)
         # optimize получает старейшие впереди, чтобы его обратный порядок
         # сначала обрабатывал свежие загрузки.
         assets = convert({"hotel_id": hotel_id, "media": pending[::-1]}, {}, require_format=True) if pending else {}
         for row in group:
             asset = assets.get(row["id"])
+            if row["kind"] == "video" and row["site_publish_requested"] and not recheck:
+                asset = asset or row["key"]
             if asset:
                 cache[row["id"]] = {"key": row["key"], "etag": row["etag"], "asset": asset}
             paths = [catalog[slug] for slug in row["slugs"] if slug in catalog]
             if row["site_publish_requested"] and row["id"] in cache and len(paths) == 1:
-                manifest.setdefault(paths[0], []).append({
+                entry = {
                     "id": row["id"], "kind": row["kind"],
                     "key": cache[row["id"]]["asset"],
-                })
+                }
+                if row["kind"] == "video" and entry["key"] != row["key"]:
+                    entry["original"] = row["key"]
+                manifest.setdefault(paths[0], []).append(entry)
     return cache, manifest
 
 
@@ -154,7 +163,7 @@ def main():
     add_photo_sizes(client, prepared, cache)
     ready = {item["key"] for group in prepared.values() for item in group if item.get("responsive")}
     # Re-read publication flags after conversion, including removals during the job.
-    _, manifest = build_manifest(read_uploads(), cache, catalog, lambda *args, **kwargs: {})
+    _, manifest = build_manifest(read_uploads(), cache, catalog, None, recheck=True)
     for items in manifest.values():
         for item in items:
             if item["key"] in ready:

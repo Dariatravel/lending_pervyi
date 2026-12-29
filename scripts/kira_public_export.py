@@ -139,9 +139,13 @@ def validate(data, slug=SLUG):
             raise ValueError("Неверные версии медиа")
         for media_id, key in variants.items():
             row = rows.get(media_id)
-            extension = "webp" if row and row["kind"] == "photo" else "webm"
+            if row and row["kind"] == "photo":
+                pattern = r"web-v1/[0-9a-f]{64}\.webp"
+            else:
+                # Read old snapshots, but never render unmeasured WebM copies.
+                pattern = r"(?:web-v1/[0-9a-f]{64}\.webm|web-video-v2/[0-9a-f]{64}\.(?:mp4|webm))"
             if not row or not isinstance(key, str) or not re.fullmatch(
-                f"media/photobank/{hotel}/web-v1/[0-9a-f]{{64}}\\.{extension}", key
+                f"media/photobank/{hotel}/" + pattern, key
             ):
                 raise ValueError("Неверный ключ версии медиа")
     prices = data["prices"]
@@ -223,7 +227,7 @@ def crm_gallery(frame, data):
                 node[attribute] = url
                 node.attrs.pop("srcset", None)
                 node.attrs.pop("data-gallery-srcset", None)
-            else:
+            elif "/web-video-v2/" in optimized:
                 node["data-web-video-src"] = url
             item = str(node)
         groups.setdefault(record["group"], []).append(item)

@@ -278,7 +278,7 @@
   initDeferredAnalytics();
 
   const CDN_MEDIA_BASE = "https://media.xn--80aacbklan7f0b.xn--p1ai/media";
-  const ASSET_VERSION = "202612282022";
+  const ASSET_VERSION = "202612291841";
   const CATALOG_INDEX_URL = `/data/catalog-index.json?v=${ASSET_VERSION}`;
   const SCREENSHOT_REVIEW_GLOBAL_URL = `${CDN_MEDIA_BASE}/reviews/global.json?v=${ASSET_VERSION}`;
   /** Контракт `data-filter-*` и порядок URL не меняем; здесь описание групп для UI и поддержки. */
@@ -845,11 +845,15 @@
     return best || image.getAttribute("src") || gallerySrcFromImage(image);
   }
 
+  function supportsWebVideo(video, url) {
+    if (!url || !url.includes("/web-video-v2/")) return false;
+    if (url.endsWith(".mp4")) return Boolean(video.canPlayType("video/mp4"));
+    return url.endsWith(".webm") && Boolean(video.canPlayType('video/webm; codecs="vp9, opus"'));
+  }
+
   function gallerySrcFromVideo(video) {
     if (!video) return "";
-    if (video.dataset.webVideoSrc && video.canPlayType('video/webm; codecs="vp9, opus"')) {
-      return video.dataset.webVideoSrc;
-    }
+    if (supportsWebVideo(video, video.dataset.webVideoSrc)) return video.dataset.webVideoSrc;
     const source = video.querySelector("source");
     return source?.getAttribute("src") || video.getAttribute("src") ||
       source?.dataset.videoSrc || video.dataset.videoSrc || "";
@@ -2306,7 +2310,7 @@
   const videoCoverBase = "https://storage.yandexcloud.net/abhazbereg-media/media/video-covers/v1/";
 
   async function videoCoverUrl(video) {
-    // Match the source file even when playback uses an optimized WebM.
+    // Match the source file even when playback uses a compressed copy.
     const source = video.querySelector("source") || video;
     const src = source.getAttribute("src") || source.dataset.videoSrc;
     if (!src) return "";
@@ -5797,10 +5801,18 @@
       const grid = createElement("div");
       grid.className = "media-grid";
       for (const item of items) {
-        if (existing.has(item.id) || !/^media\/photobank\/[\da-f-]{36}\/web-v1\/[\da-f]{64}\.(webp|webm)$/.test(item.key)) continue;
+        if (existing.has(item.id)) continue;
+        const photo = item.kind === "photo" && /^media\/photobank\/[\da-f-]{36}\/web-v1\/[\da-f]{64}\.webp$/.test(item.key);
+        const upload = /^media\/photobank\/([\da-f-]{36})\/video\/[a-zA-Z0-9_-]+\.(mp4|mov|webm)$/;
+        const copy = /^media\/photobank\/([\da-f-]{36})\/web-video-v2\/[\da-f]{64}\.(mp4|webm)$/.exec(item.key);
+        // A pre-upgrade catalog can still be cached for one refresh without an original URL.
+        const legacy = /^media\/photobank\/[\da-f-]{36}\/web-v1\/[\da-f]{64}\.webm$/.test(item.key);
+        const playable = item.kind === "video" && (copy
+          ? upload.exec(item.original)?.[1] === copy[1] : upload.test(item.key) || legacy);
+        if (!photo && !playable) continue;
         const url = base + item.key;
         const figure = createElement("figure");
-        if (item.kind === "photo" && item.key.endsWith(".webp")) {
+        if (photo) {
           const image = createElement("img");
           image.loading = "lazy";
           image.decoding = "async";
@@ -5811,7 +5823,7 @@
           image.src = url;
           image.alt = "Фото объекта";
           figure.append(image);
-        } else if (item.kind === "video" && item.key.endsWith(".webm")) {
+        } else if (playable) {
           const button = createElement("button");
           button.type = "button";
           figure.classList.add("hotel-video-tile");
@@ -5828,7 +5840,13 @@
             video.controls = true;
             video.playsInline = true;
             video.preload = "none";
-            video.src = url;
+            const urls = copy ? [base + item.original] : [url];
+            if (copy && supportsWebVideo(video, url)) urls.unshift(url);
+            for (const src of urls) {
+              const source = createElement("source");
+              source.src = src;
+              video.append(source);
+            }
             button.replaceWith(video);
             video.play().catch(() => {});
           }, { once: true });
