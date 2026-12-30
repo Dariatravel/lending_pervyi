@@ -195,6 +195,9 @@ class PublicSiteTests(unittest.TestCase):
             data["items"][2].update(slug=slug, cards=[ROYAL])
             with self.assertRaisesRegex(ValueError, "Адрес .* уже занят"):
                 pages.render(ROOT, data, day=FIRST)
+            hidden = {"version": 1, "items": [], "hidden": [{"kind": "collection", "slug": slug}]}
+            with self.assertRaisesRegex(ValueError, "Адрес .* уже занят"):
+                pages.render(ROOT, data, previous=hidden, day=FIRST)
             with self.assertWarnsRegex(UserWarning, "Пропущена подборка CRM"):
                 out = pages.render(ROOT, data, previous=data, day=FIRST)
             self.assertNotIn(f"podborki/{slug}/index.html", out)

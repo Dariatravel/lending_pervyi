@@ -244,6 +244,7 @@ def render(root, feed, previous=None, day=None, public_files=(), pending=()):
     rows = [row for row in feed["items"] if active(row, day)]
     hidden = {route(row) for row in feed["hidden"]}
     old_routes = {route(row) for row in previous["items"] + previous["hidden"]} | set(pending)
+    prior_collections = {route(row) for row in previous["items"] if row["kind"] == "collection"}
     if any(row.get("special") for row in previous["items"]):
         old_routes.add(SPECIAL)
     if not (old_routes or hidden or feed["items"]):
@@ -285,7 +286,7 @@ def render(root, feed, previous=None, day=None, public_files=(), pending=()):
         path = route(row)
         # A later catalog import can reclaim a previously generated URL.
         # Preserve the source page even when CRM is down and we use a cached feed.
-        if path in old_routes and (root / key(path)).exists():
+        if path in prior_collections and (root / key(path)).exists():
             warnings.warn(f"Пропущена подборка CRM: адрес {path} уже занят на сайте", stacklevel=2)
             continue
         selected = [post for post in posts if row["slug"] in post["collections"]]
