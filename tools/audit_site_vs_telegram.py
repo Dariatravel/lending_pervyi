@@ -55,10 +55,8 @@ FINDINGS_PATH = ROOT / "output" / "site-vs-telegram-findings.txt"
 
 
 # Живые цены этих страниц приходят из PMS, а не из прайса Telegram.
-LIVE_PRICE_SLUGS = frozenset({
-    "gega-otel-s-basseynom-i-zavtrakami-5510",
-    "shambala-eko-otel-na-beregu-morya-s-basseynom-5520",
-})
+from external_rates import LIVE_HOTELS
+LIVE_PRICE_SLUGS = frozenset(LIVE_HOTELS)
 
 
 def notification_mismatch_parts(row: dict | None, telegram_text: str) -> list[str]:

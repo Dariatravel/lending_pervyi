@@ -1,4 +1,5 @@
-"""Узкие элементы выбора гостей для двух динамических отелей."""
+"""Guest controls for hotels with external rates."""
+from pathlib import Path
 from bs4 import BeautifulSoup
 
 
@@ -31,7 +32,8 @@ def attach_controls(soup, live, hotel):
     for marker in ('data-gega-live','data-shambala-live'):
         script = soup.select_one('script['+marker+']')
         if script:
-            script['src'] = '/assets/hotel-live-prices-v3.js'
+            version = (Path(__file__).resolve().parents[1] / 'data/asset-version.txt').read_text().strip()
+            script['src'] = '/assets/hotel-live-prices-v3.js?v=' + version
     if not soup.select_one('script[data-hotel-guest-source]'):
         source_script = soup.new_tag('script',attrs={'src':'/assets/hotel-guest-source-v1.js','defer':'','data-hotel-guest-source':''})
         first = soup.select_one('script[data-gega-live],script[data-shambala-live]')

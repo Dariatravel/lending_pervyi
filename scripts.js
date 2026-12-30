@@ -278,7 +278,7 @@
   initDeferredAnalytics();
 
   const CDN_MEDIA_BASE = "https://media.xn--80aacbklan7f0b.xn--p1ai/media";
-  const ASSET_VERSION = "202612300033";
+  const ASSET_VERSION = "202612301349";
   const CATALOG_INDEX_URL = `/data/catalog-index.json?v=${ASSET_VERSION}`;
   const SCREENSHOT_REVIEW_GLOBAL_URL = `${CDN_MEDIA_BASE}/reviews/global.json?v=${ASSET_VERSION}`;
   /** Контракт `data-filter-*` и порядок URL не меняем; здесь описание групп для UI и поддержки. */
@@ -6366,16 +6366,24 @@
     card.appendChild(createTextNode("h3", cleanCardTitle(row.title)));
     appendCardFacts(card, row);
 
+    // Match scripts/external_rates.py even when an old monthly price map is cached.
+    const liveRate = [
+      "ainlan-otel-s-basseynom-i-saunoy-5424", "komfort-otel-s-basseynom-i-zavtrakom-5487",
+      "gega-otel-s-basseynom-i-zavtrakami-5510", "shambala-eko-otel-na-beregu-morya-s-basseynom-5520",
+      "stolitsa-otel-s-basseynom-i-zavtrakami-5466",
+    ].includes(row.slug);
     const priceValue = Number(priceMap[row.slug] || 0);
     const bookingYear = Number(earlyBookings[row.slug] || 0);
     const price = createElement('p');
     price.className = 'catalog-card__price';
-    if (priceValue > 0 && monthLabel) {
+    if (liveRate) {
+      price.textContent = 'Уточнить стоимость';
+    } else if (priceValue > 0 && monthLabel) {
       const strong = createElement('strong');
       strong.textContent = priceValue.toLocaleString('ru-RU') + ' ₽';
       price.append('Цена от ', strong, '/сутки ' + monthLabel);
     }
-    if (Number.isInteger(bookingYear) && bookingYear > 2000 && bookingYear < 2100) {
+    if (!liveRate && Number.isInteger(bookingYear) && bookingYear > 2000 && bookingYear < 2100) {
       if (price.hasChildNodes()) price.append(createElement('br'));
       const badge = createElement('strong');
       badge.className = 'early-booking-label';

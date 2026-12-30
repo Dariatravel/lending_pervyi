@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 import requests
 
 from media_urls import media_src_for_html, yandex_photo_url  # noqa: E402
+from external_rates import LIVE_HOTELS
 from promo_title import strip_promo_tail  # noqa: E402
 from supplemental_store import apply_to_page_html as supplemental_apply_to_page  # noqa: E402
 from virtual_tour_store import apply_tour_to_page  # noqa: E402
@@ -57,6 +58,8 @@ except (OSError,ValueError):
 
 
 def render_card_price_html(slug: str) -> str:
+    if slug in LIVE_HOTELS:
+        return '<p class="catalog-card__price">Уточнить стоимость</p>'
     booking_year = EARLY_BOOKINGS.get(str(slug))
     badge = ""
     if isinstance(booking_year,int) and 2000 < booking_year < 2100:
@@ -668,8 +671,7 @@ def update_hotel_page(row: dict[str, Any]) -> None:
     else:
         text = re.sub(r"(\s*)</head>", rf"\1{ld_script}\n\1</head>", text, count=1)
 
-    from shambala_prices import TRAVELLINE_SLUGS
-    if row["slug"] == 'gega-otel-s-basseynom-i-zavtrakami-5510' or row["slug"] in TRAVELLINE_SLUGS:
+    if row["slug"] in LIVE_HOTELS:
         text = supplemental_apply_to_page(text, row["slug"])
     text = apply_tour_to_page(text, row["slug"], cover_url)
     path.write_text(text, encoding="utf-8")

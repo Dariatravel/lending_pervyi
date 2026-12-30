@@ -55,8 +55,8 @@ function harness(hotel = 'shambala', date = '2026-11-24') {
   vm.runInNewContext(client,context,{filename:'hotel-live-prices-v3.js'});
   const data=(price=9900,payment='Без питания')=>({checked_at:new Clock().toISOString(),categories:Array.from({length:9},(_,i)=>({
     category:'Номер '+i,available:1,tariffs:[{name:'Тариф',meal:payment,price,notes:''}]}))});
-  const start=async(value=data())=>{
-    const saved={hotel,adults:2,children:0,version:1,nights:{[night.value]:value}};
+  const start=async(value=data(),other={})=>{
+    const saved={hotel,adults:2,children:0,version:1,nights:{[night.value]:value,...other}};
     initial.resolve({ok:true,json:async()=>saved});await flush();
   };
   const price=()=>{
@@ -83,6 +83,31 @@ function harness(hotel = 'shambala', date = '2026-11-24') {
     assert.equal(h.price().replace(/\s/g,''),'6100₽');
   });
   async function test(name,callback){await callback();passed++;console.log('OK '+name);}
+
+  await test('Гега при смене даты и автообновлении использует нужную ночь без прямого соединения',async()=>{
+    const h=harness('gega');
+    await h.start(h.data(5000),{'2026-11-25':h.data(8500)});
+    h.change(h.night,'2026-11-25');h.submit();await flush();
+    assert.equal(h.price().replace(/\s/g,''),'8500₽');
+    h.intervals[1]();await flush();
+    assert.equal(h.requests.length,0);assert.equal(h.price().replace(/\s/g,''),'8500₽');
+    h.change(h.adults,3);h.submit();assert.equal(h.requests[0].q.adults,3);
+    h.requests[0].reject(new TypeError('Failed to fetch'));await flush();
+    assert.equal(h.price(),null);assert.match(h.status.textContent,/Уточните стоимость/);
+  });
+  await test('устаревший снимок Геги не заменяет свежий ответ',async()=>{
+    const h=harness('gega');const old=h.data(900);
+    h.advance(3*60*60*1000);await h.start(old);
+    assert.equal(h.price(),null);
+    h.requests[0].resolve(h.data(7200));await flush();
+    assert.equal(h.price().replace(/\s/g,''),'7200₽');
+  });
+  await test('нет ночи Столицы — старой суммы нет и чужой источник не вызывается',async()=>{
+    const h=harness('stolitsa');await h.start();
+    h.change(h.night,'2026-11-25');h.submit();await flush();
+    assert.equal(h.price(),null);assert.match(h.status.textContent,/Уточните стоимость/);
+    assert.equal(h.requests.length,0);
+  });
 
   await test('Гега показывает «Без завтрака» только с 1 по 25 декабря',async()=>{
     for (const [date,expected] of [['2026-11-30',false],['2026-12-01',true],['2026-12-25',true],['2026-12-26',false]]) {
