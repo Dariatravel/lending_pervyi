@@ -27,6 +27,16 @@
       .site-concept__masthead-photo{width:100%;height:100%;object-fit:cover;object-position:center center}
       img,video{max-width:100%;height:auto}
       a{color:inherit}
+    .catalog-open-favorites{display:none}
+    @media(max-width:760px){
+      html:has(.fav-overlay),body:has(.fav-overlay){overflow:hidden}
+      .fav-panel{overscroll-behavior:contain}
+      body.podborka-mode #catalog-grid > .catalog-card:not(.podborka-hit) + .catalog-open-favorites{display:none!important}
+      #catalog-grid > .catalog-card:not([hidden]):has(.fav-heart.is-active) + .catalog-open-favorites{
+        display:block;grid-column:1/-1;min-height:44px;border:1px solid currentColor;
+        border-radius:14px;background:white;color:#215847;font:inherit;cursor:pointer
+      }
+    }
     @media(max-width:760px){html:root{scroll-behavior:auto;scroll-padding-bottom:12px}html body{padding-bottom:env(safe-area-inset-bottom,0px)}}
     @media(max-width:760px){
         body .mobile-app-dock{grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))}
@@ -616,5 +626,46 @@
 <script defer="" src="pwa.js?v=202612300033"></script>
 <script defer="" src="scripts.min.js?v=202612300033"></script>
 <a aria-label="Наверх" class="back-to-top" href="#top"><span aria-hidden="true" class="back-to-top__icon">↑</span></a>
+<script>
+(() => {
+  const grid = document.getElementById('catalog-grid');
+  if (!grid) return;
+  const update = heart => {
+    const card = heart.closest('.catalog-card');
+    if (!card || card.parentElement !== grid) return;
+    const next = card.nextElementSibling;
+    const exists = next?.matches('.catalog-open-favorites');
+    if (heart.getAttribute('aria-pressed') !== 'true') {
+      if (exists) next.remove();
+      return;
+    }
+    if (exists) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'catalog-open-favorites';
+    button.textContent = 'Открыть избранное';
+    button.onclick = () => {
+      const top = card.getBoundingClientRect().top;
+      document.querySelector('.fav-fab')?.click();
+      if (!document.querySelector('.fav-overlay')) return;
+      const closed = new MutationObserver(() => {
+        if (document.querySelector('.fav-overlay')) return;
+        closed.disconnect();
+        if (!card.getClientRects().length) return;
+        (button.isConnected ? button : heart).focus({preventScroll:true});
+        window.scrollBy({top:card.getBoundingClientRect().top - top, behavior:'instant'});
+      });
+      closed.observe(document.body, {childList:true});
+    };
+    card.after(button);
+  };
+  new MutationObserver(records => {
+    for (const {target} of records) {
+      if (target.matches('.fav-heart')) update(target);
+    }
+  }).observe(grid, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+  grid.querySelectorAll('.fav-heart').forEach(update);
+})();
+</script>
 </body>
 </html>
