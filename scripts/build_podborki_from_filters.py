@@ -149,14 +149,14 @@ def reviewed_prices(number: int) -> bool:
             if layout["slug"] != slug:
                 return False
             prices = layout["prices"]
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return False
     digest = hashlib.sha256(json.dumps(prices, sort_keys=True).encode()).hexdigest()
     return digest == REVIEWED_PRICES[number]
 
 
 def holiday_label(number: int, today: date) -> str:
-    # В зимнем посте нет подтверждения праздничных цен Виллы Любовь.
+    # Праздничные ставки из карточки ещё не подтверждены зимним прайсом.
     if number == 2716:
         return UNKNOWN
     if today > date(2027, 1, 15):
@@ -186,6 +186,10 @@ def offseason_offer_html(collection_slug: str, slug: str, today: date | None = N
     if date(2026, 12, 25) <= today <= date(2027, 1, 31):
         for number, target in HOLIDAY_SLUGS.items():
             if slug == target:
+                if number in (2755, 4620) and today > date(2027, 1, 15):
+                    return ""
+                if number == 2716 and not date(2026, 12, 30) <= today <= date(2027, 1, 10):
+                    return ""
                 return f'<p class="catalog-card__price">{html.escape(holiday_label(number, today))}</p>'
     if (today.year, today.month) != (2026, 12):
         return ""
@@ -547,7 +551,10 @@ def pick_cover_card(selected: list[Card], used_images: set[str]) -> Card | None:
 
 def render_card(card: Card, rank: int, collection_slug: str = "", today: date | None = None) -> str:
     price_html = card.price_html
+    today = today or datetime.now(timezone(timedelta(hours=3))).date()
     offer = offseason_offer_html(collection_slug, href_slug(card.href), today)
+    if today < date(2026, 12, 25) and re.search(r"<strong>[\d ]+ ₽</strong>", price_html):
+        offer = ""
     if offer:
         badge = re.search(r'<strong class="early-booking-label">[^<]+</strong>', price_html)
         price_html = offer.replace("</p>", "<br>" + badge.group() + "</p>") if badge else offer
@@ -991,6 +998,8 @@ def update_sitemap(slugs, changes, excluded):
 
 
 def main() -> int:
+    today = datetime.now(timezone(timedelta(hours=3))).date()
+    offseason_price_rows.cache_clear()
     import resort_pages
     pending = {}
     version = asset_version()
@@ -1049,12 +1058,12 @@ def main() -> int:
                 members = offseason_members(slug, theme["hrefs"], cards_by_href)
                 target = PODBORKI_DIR / slug
                 page = Selection(slug, title, selection.predicate, group_by_city=False)
-                pending[target / "index.html"] = render_page(page, members, meta, version)
+                pending[target / "index.html"] = render_page(page, members, meta, version, today)
                 cover = members[0] if members else None
                 index_items.append((slug, title, cover.image if cover else "", title))
                 slugs.append(slug)
         out_dir = PODBORKI_DIR / selection.slug
-        pending[out_dir / "index.html"] = render_page(page_selection, selected, meta, version)
+        pending[out_dir / "index.html"] = render_page(page_selection, selected, meta, version, today)
         title = meta.get(selection.slug, {}).get("h1") or selection.title
         cover_card = pick_cover_card(selected, used_cover_images)
         override = PODBORKI_INDEX_COVER_OVERRIDES.get(selection.slug)
