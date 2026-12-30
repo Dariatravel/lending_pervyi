@@ -103,3 +103,14 @@ class OffseasonCollectionOffersTest(unittest.TestCase):
         for offer in (5316, 5393):
             with patch.object(collections, "reviewed_prices", side_effect=lambda n: n == offer):
                 self.assertEqual(collections.holiday_label(offer, date(2026, 12, 30)), collections.UNKNOWN)
+
+    def test_external_rates_take_priority(self):
+        for slug in [*collections.LIVE_HOTELS, WHITE]:
+            card = collections.Card(f"/hotels/{slug}/", slug, "", "", "", {}, "<strong>9 999 ₽</strong>")
+            with patch.dict(collections.LIVE_HOTELS, {slug: "live"}), patch.object(
+                collections, "offseason_offer_html", side_effect=AssertionError("static rate")
+            ):
+                for section in ("mezhsezon", "mezhsezon-5541", "novyy-god-2027"):
+                    html = collections.render_card(card, 1, section, date(2026, 12, 30))
+                    self.assertIn("Уточнить стоимость", html)
+                    self.assertNotIn("₽", html)

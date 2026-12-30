@@ -6,7 +6,9 @@ from pathlib import Path
 def load_policy(source):
     tree = ast.parse(source)
     nodes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "notification_mismatch_parts" or isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "LIVE_PRICE_SLUGS" for t in node.targets)]
-    scope = {"site_mismatch_parts": lambda row, text: list(text)}
+    import runpy
+    hotels = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/external_rates.py"))["LIVE_HOTELS"]
+    scope = {"LIVE_HOTELS": hotels, "site_mismatch_parts": lambda row, text: list(text)}
     exec(compile(ast.Module(body=nodes, type_ignores=[]), "<policy>", "exec"), scope)
     return scope["notification_mismatch_parts"], tree
 

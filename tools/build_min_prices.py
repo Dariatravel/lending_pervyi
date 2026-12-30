@@ -16,6 +16,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / 'scripts'))
+from external_rates import LIVE_HOTELS
 from early_booking import early_booking_year, advertised_year, current_prices_before_campaign
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -226,11 +227,13 @@ def main() -> int:
 
     prices: dict[str, int] = {}
     confirmed = set(json.loads((ROOT / "data/early-booking-2027.json").read_text()))
-    early_bookings = {row["slug"]: 2027 for row in rows if row["slug"] in confirmed and today.year <= 2027}
+    early_bookings = {row["slug"]: 2027 for row in rows if row["slug"] not in LIVE_HOTELS and row["slug"] in confirmed and today.year <= 2027}
     uncovered: list[tuple[str, list[str]]] = []
     suspicious: list[str] = []
     supplements = json.loads((ROOT / "data/supplemental-blocks.json").read_text())
     for row in rows:
+        if row["slug"] in LIVE_HOTELS:
+            continue
         raw = (row.get("details") or {}).get("prices") or []
         booking_year = early_booking_year(row,month,today,monthly_min_prices,extract_price)
         if booking_year:

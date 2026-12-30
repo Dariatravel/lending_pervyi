@@ -171,14 +171,15 @@ export async function refreshCard(main, initVideos, last) {
   if (!response.ok) return;
   const data = await response.json();
   if (data.hotel_id !== liveHotel || data.slug !== match[1] || !Object.hasOwn(data,"prices")) return;
-  const price = prices(data.prices);
+  const liveRates = main.querySelector("#prices .gega-live");
+  const price = liveRates ? null : prices(data.prices);
   const frame = main.querySelector(".media-group-frame");
   // Older exports cannot distinguish public uploads from private ones.
   const verified = response.headers.get("X-Hotel-Media") === "published-v1";
   const signature = JSON.stringify([verified, data]);
   if (signature === last) return last;
   const next = frame && verified ? gallery(main, data) : null;
-  main.querySelector("#prices")?.replaceChildren(price);
+  if (!liveRates) main.querySelector("#prices")?.replaceChildren(price);
   updateDetails(main, data);
   if (next) {
     frame.replaceWith(next);
