@@ -285,13 +285,8 @@ def apply_to_page(path: Path, channel: str, message_id: int, dry_run: bool) -> t
         return True, "dry-run OK"
 
     updated_html = str(soup)
-    if path.parent.name == 'gega-otel-s-basseynom-i-zavtrakami-5510':
-        from gega_prices import apply_to_page_html as apply_gega_prices
-        updated_html = apply_gega_prices(updated_html, path.parent.name)
-    else:
-        from shambala_prices import TRAVELLINE_SLUGS, apply_to_page_html as apply_travelline_prices
-        if path.parent.name in TRAVELLINE_SLUGS:
-            updated_html = apply_travelline_prices(updated_html, path.parent.name)
+    from shambala_prices import apply_to_page_html as apply_live_prices
+    updated_html = apply_live_prices(updated_html, path.parent.name)
     path.write_text(updated_html, encoding="utf-8")
     return True, "written"
 

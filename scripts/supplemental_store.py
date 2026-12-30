@@ -84,11 +84,9 @@ def _apply_saved_section(page_html: str, slug: str) -> str:
 
 def apply_to_page_html(page_html: str, slug: str) -> str:
     updated = _apply_saved_section(page_html, slug)
-    if slug == 'gega-otel-s-basseynom-i-zavtrakami-5510':
-        from gega_prices import apply_to_page_html as apply_gega_prices
-        updated = apply_gega_prices(updated, slug)
+    if __package__:
+        from .shambala_prices import apply_to_page_html as apply_live_prices
     else:
-        from shambala_prices import TRAVELLINE_SLUGS, apply_to_page_html as apply_travelline_prices
-        if slug in TRAVELLINE_SLUGS:
-            updated = apply_travelline_prices(updated, slug)
+        from shambala_prices import apply_to_page_html as apply_live_prices
+    updated = apply_live_prices(updated, slug)
     return updated

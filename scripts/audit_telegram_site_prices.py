@@ -328,10 +328,13 @@ async def audit_all(rows: list[Row], *, kv_only: bool = False) -> None:
 
     hotel_jobs: list[tuple[str, int, Path]] = []
     if not kv_only:
+        from external_rates import LIVE_HOTELS
         for slug, path, sid in load_hotel_jobs():
             if not path.is_file():
                 rows.append(Row("hotel", slug, "abhazbooking", sid, "MISSING_FILE", 0, 0, [], [], False, str(path)))
                 continue
+            if slug in LIVE_HOTELS:
+                continue  # These pages must never import room prices from posts.
             html_text = path.read_text(encoding="utf-8")
             msg_id = resolve_hotel_source_id(html_text, sid)
             hotel_jobs.append((slug, msg_id, path))
