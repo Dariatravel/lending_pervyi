@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -114,21 +115,84 @@ def offseason_members(collection_slug: str, hrefs: list[str], cards_by_href: dic
     return [cards_by_href[href] for href in hrefs if href in cards_by_href and href not in excluded]
 
 
+HOLIDAY_SLUGS = {
+    2716: "villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716",
+    2755: "villa-leona-otel-s-basseynom-pitaniem-i-sobstvennym-plyazhem-2755",
+    4081: "belyy-dom-domiki-i-apartamenty-4081",
+    4620: "plyazhnyy-kompleks-151-na-beregu-4620",
+    5316: "novyy-god-v-ville-leona-s-trehrazovym-pitaniem-i-basseynom-5316",
+    5393: "novyy-god-na-beregu-morya-v-plyazhnom-komplekse-151-5393",
+}
+
+# Проверенные блоки цен, без фото и описания. При смене прайса нужна новая сверка.
+REVIEWED_PRICES = {
+    2755: "c847eca0981cc13ce8789c8e2e23b6aaf153927d3bd7192fd56a5382fbf72fa1",
+    4081: "7e0f98d7c38e2cb1c4e9556f5490b4cdff6a908b3e43f196ea9eb23cd45bc61f",
+    4620: "6377a02711e2520092ac536c67e0f3b05b622cefeed556260526a0c9350aa87d",
+    5316: "24e71899abd4c3e491414fe4624d7332f692c2da104be350b1baee451a2b4dd3",
+    5393: "79bc6c540715fa0196ce13bd93bba0ccb0fe5ba94adb6ac388a46b009a099557",
+}
+
+UNKNOWN = "Стоимость на выбранную дату уточняется"
+
+
+def reviewed_prices(number: int) -> bool:
+    slug = HOLIDAY_SLUGS[number]
+    try:
+        if number in (5393, 5316):
+            listings = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))["listings"]
+            row, = [r for r in listings if r["slug"] == slug and r.get("is_active", True)]
+            prices = row["details"]["prices"]
+        else:
+            path = ROOT / "data" / "hotel-public-layout" / f"{slug}.json"
+            layout = json.loads(path.read_text(encoding="utf-8"))
+            if layout["slug"] != slug:
+                return False
+            prices = layout["prices"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    digest = hashlib.sha256(json.dumps(prices, sort_keys=True).encode()).hexdigest()
+    return digest == REVIEWED_PRICES[number]
+
+
+def holiday_label(number: int, today: date) -> str:
+    # В зимнем посте нет подтверждения праздничных цен Виллы Любовь.
+    if number == 2716:
+        return UNKNOWN
+    if today > date(2027, 1, 15):
+        if number == 4081 and reviewed_prices(number):
+            return ("С 16 января · Домик до 4 гостей — 3 000 ₽. Апартаменты на 2-м этаже "
+                    "до 2 гостей — 3 000 ₽, на 1-м этаже до 4 гостей — 5 000 ₽.")
+        return UNKNOWN
+    if number in (2755, 5316) and today < date(2026, 12, 30):
+        return "25–29 декабря · Стоимость на эти даты уточняется."
+    parent = {5316: 2755, 5393: 4620}.get(number)
+    if not reviewed_prices(number) or (parent and not reviewed_prices(parent)):
+        return UNKNOWN
+    if number == 4081:
+        return "25 декабря – 15 января · Домик до 4 гостей — 4 000 ₽. Стоимость апартаментов уточняется."
+    if number in (4620, 5393):
+        note = " Стоимость номера на двоих уточняется." if number == 4620 else ""
+        return "25 декабря – 15 января · Домик до 4 гостей — 10 000 ₽." + note
+    room = "Без питания — 3 000 ₽. " if number == 2755 else ""
+    return ("30 декабря – 15 января · Эконом на двоих. " + room
+            + "С трёхразовым питанием — 8 400 ₽. Банкет отдельно.")
+
+
 def offseason_offer_html(collection_slug: str, slug: str, today: date | None = None) -> str:
     if collection_slug != "mezhsezon" and not collection_slug.startswith("mezhsezon-"):
         return ""
     today = today or datetime.now(timezone(timedelta(hours=3))).date()
+    if date(2026, 12, 25) <= today <= date(2027, 1, 31):
+        for number, target in HOLIDAY_SLUGS.items():
+            if slug == target:
+                return f'<p class="catalog-card__price">{html.escape(holiday_label(number, today))}</p>'
     if (today.year, today.month) != (2026, 12):
         return ""
     offer = OFFSEASON_DECEMBER_OFFERS.get(slug)
     if not offer:
         return ""
     required, label = offer
-    if slug == "belyy-dom-domiki-i-apartamenty-4081" and today.day >= 25:
-        label = "от 4 000 ₽/сутки за домик до 4 гостей с 25 декабря по 15 января"
-    if slug == "villa-lyubov-vyhod-iz-otelya-srazu-na-plyazh-2716" and today.day >= 30:
-        required = {"С 30 ДЕКАБРЯ ПО 10 ЯНВАРЯ", "5000₽ - номер Комфорт"}
-        label = "от 5 000 ₽/сутки с 30 декабря по 10 января"
     if not required <= offseason_price_rows().get(slug, set()):
         return ""
     return f'<p class="catalog-card__price">{html.escape(label)}</p>'
@@ -481,10 +545,12 @@ def pick_cover_card(selected: list[Card], used_images: set[str]) -> Card | None:
     return selected[0]
 
 
-def render_card(card: Card, rank: int, collection_slug: str = "") -> str:
+def render_card(card: Card, rank: int, collection_slug: str = "", today: date | None = None) -> str:
     price_html = card.price_html
-    if not re.search(r"<strong>[\d ]+ ₽</strong>", price_html):
-        price_html = offseason_offer_html(collection_slug, href_slug(card.href)) + price_html
+    offer = offseason_offer_html(collection_slug, href_slug(card.href), today)
+    if offer:
+        badge = re.search(r'<strong class="early-booking-label">[^<]+</strong>', price_html)
+        price_html = offer.replace("</p>", "<br>" + badge.group() + "</p>") if badge else offer
     # Для новогодней подборки показываем тариф на праздники, а не минимум месяца.
     if collection_slug == "novyy-god-2027" and href_slug(card.href) == "gega-otel-s-basseynom-i-zavtrakami-5510":
         price_html = '<p class="catalog-card__price">Цена от <strong>6 000 ₽</strong>/сутки с 26 декабря по 10 января</p>'
@@ -503,7 +569,8 @@ def render_card(card: Card, rank: int, collection_slug: str = "") -> str:
     )
 
 
-def render_page(selection: Selection, cards: list[Card], meta: dict[str, dict[str, str]], version: str) -> str:
+def render_page(selection: Selection, cards: list[Card], meta: dict[str, dict[str, str]], version: str, today: date | None = None) -> str:
+    today = today or datetime.now(timezone(timedelta(hours=3))).date()
     page_meta = meta.get(selection.slug, {})
     h1 = page_meta.get("h1") or selection.title
     page_title = page_meta.get("page_title") or f"{h1} — подборка | АБХАЗБЕРЕГ"
@@ -516,7 +583,7 @@ def render_page(selection: Selection, cards: list[Card], meta: dict[str, dict[st
             parts.append('        <div class="catalog-grid podborki-catalog-grid">')
             for card in group_cards:
                 rank += 1
-                parts.append(render_card(card, rank, selection.slug))
+                parts.append(render_card(card, rank, selection.slug, today))
             parts.append("        </div>")
     elif selection.group_by_city:
         grouped: dict[str, list[Card]] = {}
@@ -530,13 +597,13 @@ def render_page(selection: Selection, cards: list[Card], meta: dict[str, dict[st
             parts.append('        <div class="catalog-grid podborki-catalog-grid">')
             for card in group_cards:
                 rank += 1
-                parts.append(render_card(card, rank, selection.slug))
+                parts.append(render_card(card, rank, selection.slug, today))
             parts.append("        </div>")
     else:
         parts.append('        <div class="catalog-grid podborki-catalog-grid">')
         for card in cards:
             rank += 1
-            parts.append(render_card(card, rank, selection.slug))
+            parts.append(render_card(card, rank, selection.slug, today))
         parts.append("        </div>")
     body_html = "\n".join(parts)
     # Картинка для превью в поиске и мессенджерах: фото первого объекта
