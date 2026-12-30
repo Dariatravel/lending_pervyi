@@ -327,6 +327,9 @@ def facts(card):
         elif i not in (1172, 1175):
             food = [conditions["Питание"]]
             tags.difference_update({"meal", "cafe", "own_cafe", "breakfast"})
+            # Наличие кафе не подтверждает его принадлежность отелю или включённое питание.
+            if "cafe" in codes and conditions["Питание"].strip().casefold() == "кафе на территории":
+                tags.add("cafe")
     if "kitchen" in room and "meal" not in tags and i != 1038:
         food.append("Кухня в отдельных вариантах")
     if re.search(r"питание не (?:предоставляется|предусмотрено)|нет питания|кафе (?:закрыто|не работает)|кафе нет", text, re.I):
