@@ -29,23 +29,18 @@ class GegaPricesTests(unittest.TestCase):
             '</ul></article></section></aside></div></main></body></html>')
         cls.output = apply_to_page_html(cls.original,SLUG)
 
-    def test_all_112_tariffs_and_exact_source_periods_survive(self):
+    def test_112_archived_rates_remain_offline_only(self):
         soup = BeautifulSoup(self.original,'html.parser')
         winter = [li.get_text(' ',strip=True) for li in soup.select('#prices li')]
-        summer = soup.select_one('#supplemental-comments .room-overview-card p').get_text('\n').splitlines()
+        summer = soup.select_one('#supplemental-comments .room-overview-card p').get_text(chr(10)).splitlines()
         expected = parse_lines(winter)[0]+parse_lines(summer)[0]
-        updated = BeautifulSoup(self.output,'html.parser')
-        panels=updated.select('[data-gega-period]')
-        self.assertEqual(len(panels),14)
+        self.assertEqual(len(expected),14)
         self.assertEqual(sum(len(p['rows']) for p in expected),112)
-        self.assertEqual([p.get_text() for p in updated.select('#gega-period option')],[p['title'] for p in expected])
-        for panel,period in zip(panels,expected):
-            self.assertEqual(len(panel.select('tbody tr')),8)
-            for tr,row in zip(panel.select('tbody tr'),period['rows']):
-                self.assertEqual(tr.th.get_text(),row['room'])
-                self.assertEqual(tr.select('td')[0].get_text(),str(row['guests'])+' гостя')
-                amount=int(re.sub(r'\D','',tr.select('td')[1].get_text()))
-                self.assertEqual(amount,row['amount'])
+        updated = BeautifulSoup(self.output,'html.parser')
+        self.assertFalse(updated.select('[data-gega-period],.gega-reference,[data-gega-source],template'))
+        self.assertFalse(updated.select('#prices .price-card,#gega-period'))
+        self.assertNotIn('₽',updated.select_one('#prices').get_text())
+        self.assertTrue(updated.select_one('[data-hotel="gega"] [data-guest-search]'))
 
     def test_prices_full_width_and_no_price_article_left_in_overviews(self):
         s=BeautifulSoup(self.output,'html.parser')
@@ -53,12 +48,10 @@ class GegaPricesTests(unittest.TestCase):
         self.assertFalse(s.select('#supplemental-comments'))
         self.assertEqual(len(s.select('#prices')),1)
 
-    def test_extras_preserved_separately_and_not_inserted_as_room_tariffs(self):
-        s=BeautifulSoup(self.output,'html.parser');extra=s.select_one('.gega-extras').get_text(' ')
-        for original in BeautifulSoup(self.original,'html.parser').select('#prices li')[-7:]:
-            self.assertIn(original.get_text(),extra)
-        self.assertIn('1500',extra);self.assertIn('2000',extra);self.assertIn('800',extra)
-        self.assertIn('600',extra);self.assertIn('2500',extra)
+    def test_old_supplements_are_not_inserted_as_room_tariffs(self):
+        s=BeautifulSoup(self.output,'html.parser')
+        self.assertFalse(s.select('.gega-extras, .price-card'))
+        self.assertIn('2500₽',s.select_one('.benefit-grid').get_text())
 
     def test_original_image_preserved_and_no_media_changes(self):
         def images(source):
@@ -72,9 +65,9 @@ class GegaPricesTests(unittest.TestCase):
         a,b=BeautifulSoup(twice,'html.parser'),BeautifulSoup(self.output,'html.parser')
         self.assertEqual(str(a.select_one('#prices')),str(b.select_one('#prices')))
         self.assertEqual(len(a.select('link[data-gega-prices]')),1)
-        self.assertEqual(len(a.select('script[data-gega-prices]')),1)
+        self.assertFalse(a.select('script[data-gega-prices]'))
         fresh = with_supplemental(self.output,SLUG)
-        self.assertEqual(len(BeautifulSoup(fresh,'html.parser').select('[data-gega-period]')),14)
+        self.assertNotIn('data-gega-period',fresh)
 
     def test_other_pages_are_unchanged(self):
         for page in (ROOT/'hotels').glob('*/index.html'):
@@ -86,45 +79,45 @@ class GegaPricesTests(unittest.TestCase):
         with self.assertRaises(ValueError):parse_lines(['С 1 по 10 мая с завтраками','4000₽ - Неизвестный номер'])
         with self.assertRaises(ValueError):parse_lines(['С 1 по 10 мая с завтраками','4000₽ - Люкс'])
 
-    def test_existing_price_audit_reads_exact_original_winter_lines(self):
+    def test_static_price_audit_does_not_read_archived_prices(self):
         from audit_telegram_site_prices import site_price_lines_ordered,site_prices
-        self.assertEqual(site_price_lines_ordered(self.original),site_price_lines_ordered(self.output))
-        self.assertEqual(site_prices(self.original),site_prices(self.output))
+        self.assertTrue(site_price_lines_ordered(self.original))
+        self.assertFalse(site_price_lines_ordered(self.output))
+        self.assertFalse(site_prices(self.output)[2])
 
-    def test_detail_writer_updates_visible_tariff_too(self):
+    def test_detail_writer_cannot_restore_static_tariffs(self):
         import apply_telegram_detail_sections as writer
         lines=json.loads((ROOT/'tools/fixtures/gega-prices-20261124.json').read_text())['winter_lines']
         new_lines=[line.replace('3000₽','3999₽') for line in lines]
         output=[];path=ROOT/'hotels'/SLUG/'index.html'
         with patch.object(Path,'read_text',return_value=self.output),patch.object(Path,'write_text',side_effect=lambda value,**kw:output.append(value)),patch.object(writer,'fetch_og_description',return_value='✔️ЦЕНЫ:\n'+'\n'.join(new_lines)):
             changed,_=writer.apply_to_page(path,'abhazbooking',5510,False)
-        self.assertTrue(changed)
-        panel=BeautifulSoup(output[0],'html.parser').select_one('[data-gega-period="0"]')
-        self.assertIn('3\u202f999',panel.get_text())
+        self.assertNotIn('3999',output[0] if changed else self.output)
 
-    def test_price_block_replacement_preserves_live_calendar_and_winter_reference(self):
+    def test_price_block_replacement_preserves_live_calendar_without_winter_reference(self):
         from sync_prices_from_telegram import replace_prices_block
         source=BeautifulSoup(self.original,'html.parser').select_one('#prices')
         result=replace_prices_block(self.output,str(source).replace('3000₽','3999₽'),SLUG)
         parsed=BeautifulSoup(result,'html.parser')
         self.assertIsNotNone(parsed.select_one('[data-gega-live-table]'))
         script = parsed.select_one('script[data-gega-live]')['src']
+        script=script.split('?')[0]
         self.assertRegex(script, r'^/assets/hotel-live-prices-v\d+\.js$')
         self.assertTrue((ROOT / script.lstrip('/')).is_file())
-        self.assertIn('3\u202f999',parsed.select_one('[data-gega-period="0"]').get_text())
+        self.assertNotIn('3999',result)
 
     def test_removed_summer_source_does_not_leave_old_tariffs_or_image(self):
         parsed=BeautifulSoup(self.output,'html.parser')
         for node in parsed.select('[data-gega-summer-source], .gega-original-image'):node.decompose()
         result=apply_to_page_html(str(parsed),SLUG)
         soup=BeautifulSoup(result,'html.parser')
-        self.assertEqual(len(soup.select('[data-gega-period]')),4)
+        self.assertFalse(soup.select('[data-gega-period]'))
         self.assertFalse(soup.select('[data-gega-summer-source]'))
         self.assertFalse(soup.select('.gega-original-image'))
 
     def test_changed_guest_basis_is_not_silently_replaced_with_three(self):
         changed=self.original.replace('за трехместное размещение','за четырехместное размещение')
-        with self.assertRaises(ValueError):apply_to_page_html(changed,SLUG)
+        self.assertNotIn('за четырехместное размещение',apply_to_page_html(changed,SLUG))
 
 
 if __name__=='__main__':unittest.main()

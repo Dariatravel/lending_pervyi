@@ -545,7 +545,11 @@ def apply_snapshot(page, data, slug=SLUG):
     if not general_layout:
         page = re.sub(r'href="../../assets/hotel-guest-layout-v1\.css(?:\?v=[\w-]+)?"',
                       'href="../../assets/hotel-guest-layout-v1.css?v=kira-layout-5"', page)
-    return page
+    if __package__:
+        from .shambala_prices import apply_to_page_html
+    else:
+        from shambala_prices import apply_to_page_html
+    return apply_to_page_html(page, slug)
 
 
 def bind_live_card(page, slug):

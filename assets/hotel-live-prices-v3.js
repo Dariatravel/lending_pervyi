@@ -63,12 +63,15 @@
     }
     agesBox.hidden=Number(children.value)===0;
   }
+  function fresh(data) {
+    const age = Date.now() - Date.parse(data?.checked_at);
+    return Number.isFinite(age) && age >= -60000 && age <= 7200000;
+  }
   function render() {
     output.replaceChildren();
     if (!result || resultKey !== key(query())) return;
-    const age=Date.now()-Date.parse(result.checked_at);
-    if (!Number.isFinite(age) || age < -60000 || age > 7200000 || night.value < today()) {
-      message('Цены устарели. Нажмите «Показать цены» для нового расчёта.');return;
+    if (!fresh(result) || night.value < today()) {
+      message('Цены устарели. Уточните стоимость у менеджера.');return;
     }
     const table=element('table','');table.className='gega-price-table';
     const q=query();table.setAttribute('aria-label',`Стоимость за ночь: взрослых ${q.adults}, детей ${q.ages.length}`);
@@ -115,6 +118,15 @@
     }
     render();
   }
+  async function loadNight(q,signal) {
+    const response=await fetch(`https://storage.yandexcloud.net/abhazbereg-media/media/${hotel}-live-prices/v1.json`,{signal,cache:'no-store',credentials:'omit'});
+    if (!response.ok) throw Error('Нет подтверждённых тарифов.');
+    const saved=await response.json();
+    if (saved.hotel!==hotel || saved.adults!==2 || saved.children!==0 || saved.version!==1) throw Error('Неизвестный состав сохранённого расчёта.');
+    const data=saved.nights?.[q.night];
+    if (!data || !Array.isArray(data.categories) || !fresh(data)) throw Error('Нет свежих данных на выбранную ночь.');
+    return data;
+  }
   async function calculate(snapshot=false) {
     const q=query();
     try {source.validateQuery(q);} catch (error) {invalidate();message(error.message);return;}
@@ -126,22 +138,24 @@
     try {
       const mealsRequest = hotel === 'gega' ? loadGegaMeals(current.signal) : null;
       let data;
-      if (hasSnapshot && (snapshot || hotel === 'stolitsa') && q.adults===2 && q.ages.length===0) {
-        const response=await fetch(`https://storage.yandexcloud.net/abhazbereg-media/media/${hotel}-live-prices/v1.json`,{signal:current.signal,cache:'no-store',credentials:'omit'});
-        if (!response.ok) throw Error('Не удалось загрузить цены. Нажмите «Показать цены».');
-        const saved=await response.json();
-        if (saved.hotel!==hotel || saved.adults!==2 || saved.children!==0 || saved.version!==1) throw Error('Неизвестный состав сохранённого расчёта.');
-        data=saved.nights[q.night];
-        if (!data) throw Error('Нет сохранённой цены. Нажмите «Показать цены».');
+      // BookOnline24 is unreachable from some guest networks. The server
+      // already collects every night for two adults, including repeat searches.
+      if (hasSnapshot && (snapshot || hotel !== 'shambala') && q.adults===2 && q.ages.length===0) {
+        try {
+          data=await loadNight(q,current.signal);
+        } catch (error) {
+          if (current.signal.aborted || hotel === 'stolitsa') throw error;
+          data=await source.getPrices(hotel,q,current.signal);
+        }
       } else data=await source.getPrices(hotel,q,current.signal);
       const periods = await mealsRequest;
       if (token === revision && periods) mealPeriods = periods;
       accept(data,q,token);
     } catch (error) {
       if (token===revision) {
-        output.replaceChildren();
+        result=null;resultKey='';output.replaceChildren();
         const explanation=/[А-Яа-яЁё]/.test(error.message || '')?error.message:'Не удалось получить расчёт отеля. Попробуйте ещё раз.';
-        message(current.signal.aborted?'Отель не ответил вовремя. Попробуйте ещё раз.':explanation);
+        message((current.signal.aborted?'Отель не ответил вовремя.':explanation)+' Уточните стоимость у менеджера.');
       }
     } finally {
       clearTimeout(timeout);if (token===revision) button.disabled=false;
@@ -154,6 +168,7 @@
   night.min=today();night.max=new Date(Date.parse(today()+'T00:00:00Z')+364*86400000).toISOString().slice(0,10);night.value=today();
   if (meal) meal.disabled=false;
   childFields();calculate(true);
+  document.addEventListener?.('visibilitychange', () => {if (!document.hidden) render();});
   setInterval(render,60000);
   setInterval(() => {if (result && !document.hidden && resultKey===key(query())) calculate();},300000);
 })();

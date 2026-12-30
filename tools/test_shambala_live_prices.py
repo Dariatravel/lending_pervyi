@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from export_shambala_live_prices import build_snapshot, ROOMS, MEALS
-from shambala_prices import apply_to_page_html, SLUG
+from shambala_prices import apply_to_page_html, SLUG, LIVE_HOTELS
 from supplemental_store import apply_to_page_html as supplemental
 from sync_prices_from_telegram import replace_prices_block
 
@@ -84,16 +84,16 @@ class ShambalaTests(unittest.TestCase):
         self.assertEqual(b.select_one('#prices').parent,b.select_one('.hotel-site-concept__detail-grid'))
         self.assertEqual(len(BeautifulSoup(supplemental(result,SLUG),'html.parser').select('.gega-live')),1)
 
-    def test_price_writer_preserves_live_and_fresh_source(self):
+    def test_price_writer_preserves_only_live_source(self):
         original = (ROOT/'hotels'/SLUG/'index.html').read_text()
         result = replace_prices_block(original,'<section id="prices" class="hotel-price-section"><article class="price-card"><ul class="price-card__seasons"><li>Свежие условия</li></ul></article></section>',SLUG)
         soup = BeautifulSoup(result,'html.parser')
         self.assertEqual(len(soup.select('.gega-live')),1)
-        self.assertEqual(soup.select_one('[data-shambala-source] li').get_text(),'Свежие условия')
+        self.assertNotIn('Свежие условия',result)
 
     def test_other_pages_unchanged(self):
         for page in (ROOT/'hotels').glob('*/index.html'):
-            if page.parent.name != SLUG:
+            if page.parent.name not in LIVE_HOTELS:
                 value = page.read_text()
                 self.assertEqual(apply_to_page_html(value,page.parent.name),value)
 

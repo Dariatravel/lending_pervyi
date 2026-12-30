@@ -14,6 +14,7 @@ from typing import Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from external_rates import LIVE_HOTELS
 from listing_visibility import load_hidden_slugs  # noqa: E402
 from media_urls import yandex_photo_url  # noqa: E402
 PODBORKI_DIR = ROOT / "podborki"
@@ -483,11 +484,11 @@ def pick_cover_card(selected: list[Card], used_images: set[str]) -> Card | None:
 
 def render_card(card: Card, rank: int, collection_slug: str = "") -> str:
     price_html = card.price_html
-    if not re.search(r"<strong>[\d ]+ ₽</strong>", price_html):
-        price_html = offseason_offer_html(collection_slug, href_slug(card.href)) + price_html
-    # Для новогодней подборки показываем тариф на праздники, а не минимум месяца.
-    if collection_slug == "novyy-god-2027" and href_slug(card.href) == "gega-otel-s-basseynom-i-zavtrakami-5510":
-        price_html = '<p class="catalog-card__price">Цена от <strong>6 000 ₽</strong>/сутки с 26 декабря по 10 января</p>'
+    slug = href_slug(card.href)
+    if slug in LIVE_HOTELS:
+        price_html = '<p class="catalog-card__price">Уточнить стоимость</p>'
+    elif not re.search(r"<strong>[\d ]+ ₽</strong>", price_html):
+        price_html = offseason_offer_html(collection_slug, slug) + price_html
     if card.image:
         srcset = responsive_srcset(card.image)
         srcset_attr = f' srcset="{html.escape(srcset)}" sizes="(max-width: 520px) 104px, (max-width: 1180px) 45vw, 320px"' if srcset else ""
