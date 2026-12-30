@@ -2428,11 +2428,16 @@
    * Kvartira covers in Storage often use `slug-cover.jpg`, sometimes `slug.jpg` only.
    * DB may point at a missing variant — try both after media/cover_url.
    */
-  function kvartiraCoverCandidates(row) {
+  function coverMedia(row) {
     const media = Array.isArray(row.listing_media) ? [...row.listing_media] : [];
     media.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
     const card = media.find((item) => item.media_role === "card" && normalizeMediaUrl(item.public_url));
     const image = media.find((item) => normalizeMediaUrl(item.public_url) && (item.mime_type || "").startsWith("image/"));
+    return { card, image };
+  }
+
+  function kvartiraCoverCandidates(row) {
+    const { card, image } = coverMedia(row);
     const urls = [];
     const push = (u) => {
       const n = normalizeMediaUrl(u);
@@ -2442,8 +2447,8 @@
     };
     /* Главное фото страницы объекта — то же, что в карточке на сайте (галерея photo-01…). */
     if (row.slug) {
-      push(`https://media.xn--80aacbklan7f0b.xn--p1ai/media/kvartira/${row.slug}/photo-01.jpg`);
-      push(`https://media.xn--80aacbklan7f0b.xn--p1ai/media/kvartira/${row.slug}/photo-02.jpg`);
+      push(`${CDN_MEDIA_BASE}/kvartira/${row.slug}/photo-01.jpg`);
+      push(`${CDN_MEDIA_BASE}/kvartira/${row.slug}/photo-02.jpg`);
     }
     push(card?.public_url);
     push(image?.public_url);
@@ -2455,8 +2460,8 @@
     const genericCover = isBrandingCoverUrl(row.cover_url);
     if (!genericCover) push(row.cover_url);
     if (row.slug) {
-      push(`https://media.xn--80aacbklan7f0b.xn--p1ai/media/kvartira-cards/${row.slug}-cover.jpg`);
-      push(`https://media.xn--80aacbklan7f0b.xn--p1ai/media/kvartira-cards/${row.slug}.jpg`);
+      push(`${CDN_MEDIA_BASE}/kvartira-cards/${row.slug}-cover.jpg`);
+      push(`${CDN_MEDIA_BASE}/kvartira-cards/${row.slug}.jpg`);
     }
     if (genericCover) push(row.cover_url);
     return urls;
@@ -2468,10 +2473,7 @@
       return urls[0] || "";
     }
 
-    const media = Array.isArray(row.listing_media) ? [...row.listing_media] : [];
-    media.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    const card = media.find((item) => item.media_role === "card" && normalizeMediaUrl(item.public_url));
-    const image = media.find((item) => normalizeMediaUrl(item.public_url) && (item.mime_type || "").startsWith("image/"));
+    const { card, image } = coverMedia(row);
     /* Как и у квартир: собственная карточка отеля важнее общей заставки сайта. */
     const genericCover = isBrandingCoverUrl(row.cover_url);
     const raw =
