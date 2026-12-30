@@ -77,6 +77,12 @@ PROJECTS = {
                   "https://abhazbereg.online/api/public/villa-leona-layout"),
     "laym": ("laym-mini-otel-s-basseynom-u-zapovednika-3554", "56d37565-7f2f-4bf2-b1cb-02af98f2d1e3",
                   "https://abhazbereg.online/api/public/laym-layout"),
+    "tis-cottages": ("tis-kottedzhi-u-zapovednika-3372", "873e4c9d-bff6-5a8b-9ea1-a36db9c495e9",
+                  "https://abhazbereg.online/api/public/tis-cottages-layout"),
+    "tis-mini": ("tis-mini-otel-u-zapovednika-3381", "49df89db-d9fe-410c-a029-e1b166197763",
+                  "https://abhazbereg.online/api/public/tis-mini-layout"),
+    "pegas": ("pegas-otel-na-pervoy-linii-vid-na-more-2574", "41a8f1bc-92e0-4056-a0b1-cdb540673cca",
+                  "https://abhazbereg.online/api/public/pegas-layout"),
 }
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 

@@ -1,0 +1,188 @@
+{
+  "beach_text": "️ сосновый пляж в минуте",
+  "capacity_text": "размещение 3-4 человека",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Мангальная зона, общей кухни нет",
+    "Место для курения": null,
+    "Минимум ночей": 7,
+    "Парковка": "на территории",
+    "Питание": "Кафе на территории",
+    "С питомцами": "Без животных",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "Фото и видео",
+      "title": ""
+    },
+    {
+      "badge": "Обзор окрестностей",
+      "title": "Территория и окрестности"
+    },
+    {
+      "badge": "Обзор меню",
+      "title": "Меню кафе \"Тис\""
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️НОМЕРА:\n\nВосемь номеров с трехместным размещением: двуспальная кровать и односпальная. Качественное постельное белье и полотенца, новые матрасы. Номер площадью 16 кв.м., однако при необходимости могут доставить четвертое место - раскладную кровать.\nВ каждом номере: большой холодильник, чайник и кружки, кондиционер, тв, места хранения. Саузел с душем, фен, чистая вода - своя скважина.\nВыход из  номеров на террасы с мебелью для отдыха - столик и стулья.\nЕсть услуги стирки за доп. плату.\n\n✔️ТЕРРИТОРИЯ:\n\nУютный и просторный зеленый двор с зонами отдыха. Есть мангал. Парковка на территории. \nСобственное кафе с отличными отзывами, работает с 1 мая до конца октября. Можно заказывать еду в номер.",
+  "guest_highlights": "Уютный и просторный зеленый двор с зонами отдыха. Есть мангал. Парковка на территории.\nСобственное кафе с отличными отзывами, работает с 1 мая до конца октября. Можно заказывать еду в номер. Меню посмотреть тут\nВыход из номеров на террасы с мебелью для отдыха - столик и стулья.",
+  "guest_nearby": "Выход с территории прямо в сосновый заповедник. Прогулочные дорожки, качели, спортивная мини-площадка.\nВ шаговой доступности кафе, экскурсионные, сувенирные точки, магазины.\nНа пляже есть шезлонги в аренду, раздевалки, душ, туалет, водные развлечения.",
+  "guest_summary": null,
+  "guest_title": "\"ТИС\" мини-отель у заповедника",
+  "hotel_id": "49df89db-d9fe-410c-a029-e1b166197763",
+  "media": [
+    {
+      "group": "",
+      "id": "c16ca949-f549-464b-a9d2-b6e2ed831507",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/large/a2b0e127c6fb8be7fac56b4cd980aae6e43bdbc82e9818a6048d783713e03d97.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "96ef67e5-cf68-4424-a363-e5a35623124e",
+      "key": "media/videos/hotels/tis-mini-otel-u-zapovednika-3381/video-01.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "",
+      "id": "34cc3594-7b22-4099-99cc-b8120b3e7a31",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/large/2acb789f3fea4cb9043d7b3f1dcbf53ccfa7c89c9cad14b8d865af37d3ebd2e8.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "091e1d31-55b6-4e02-981f-b20fc6356abc",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/large/c97e86181d8b216a6b26682fbec13d236efd1a3eb9ab29f434235001b98feae7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "4a6804ea-104c-4790-8af9-07f08ac4fc28",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/large/cd41c6e4d878d618251df63d3276536dd38e786686a1558a4ae81cb205a00223.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "7479ab58-2962-4491-9171-8ba35b19c013",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/large/14087f87bb4903a353cbbf50fad2033ebad7ebab868ac82c27648909c6ff6935.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "b43bb516-6fcc-465d-8dba-27821ed0d9ed",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/large/1b508a0d7b01ac100839cb8470b13a49aa1377c9bc412bab7a28089ac65165ea.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "3e0de00b-aee8-4c38-aaa6-d4334ab66924",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/large/bf2ed03d9c1ebe2d32530fb706877136ffe9ee059aa847f6b89b5caf0b40854b.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "6b32f1bd-7b6d-4654-8b27-4b4161dcf9a3",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/large/25b590d283f2f13c0cd5f770512a0795bae66c93a9d9068d8f3e9f1249a83dad.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Меню кафе \"Тис\"",
+      "id": "93323def-9d66-4685-bd7b-b95e6bd04866",
+      "key": "media/hotels/tis-mini-otel-u-zapovednika-3381/supplemental/block-01/photo-01.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Меню кафе \"Тис\"",
+      "id": "a7da36da-c605-466b-a572-39d274873767",
+      "key": "media/hotels/tis-mini-otel-u-zapovednika-3381/supplemental/block-01/photo-02.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Меню кафе \"Тис\"",
+      "id": "465d4cb0-3833-42be-8855-27afacff2c68",
+      "key": "media/hotels/tis-mini-otel-u-zapovednika-3381/supplemental/block-01/photo-03.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Меню кафе \"Тис\"",
+      "id": "ad2e7f54-6e10-4cbe-9fe2-0d61246a95bb",
+      "key": "media/hotels/tis-mini-otel-u-zapovednika-3381/supplemental/block-01/photo-04.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория и окрестности",
+      "id": "f3ce436f-9ad5-4512-998c-650ba8134a5e",
+      "key": "media/photobank/49df89db-d9fe-410c-a029-e1b166197763/video/890c4e71-603c-4578-be47-ba820a523cf3.mov",
+      "kind": "video"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "2500₽ - май\n3500₽ - июнь до 15го\n4000₽ - июнь с 15го\n4500₽ - июль\n5000₽ - август\n4500₽ - сентябрь\n2500₽ - октябрь",
+        "mode": "rows",
+        "note": "(за размещение до 3 человек)",
+        "rows": [
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "3500",
+            "extra": false,
+            "note": "",
+            "period": "июнь до 15го"
+          },
+          {
+            "amount": "4000",
+            "extra": false,
+            "note": "",
+            "period": "июнь с 15го"
+          },
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "5000",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "4500",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "2500",
+            "extra": false,
+            "note": "",
+            "period": "октябрь"
+          },
+          {
+            "amount": "500",
+            "extra": true,
+            "note": "",
+            "period": "доп место"
+          }
+        ],
+        "title": "ЦЕНЫ (РАННЕЕ БРОНИРОВАНИЕ 2027):"
+      }
+    ]
+  },
+  "slug": "tis-mini-otel-u-zapovednika-3381"
+}
