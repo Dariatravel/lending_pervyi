@@ -1,0 +1,228 @@
+{
+  "beach_text": "сосновый пляж в минуте",
+  "capacity_text": "размещение до 7 человек",
+  "conditions": {
+    "Выезд до": "12:00",
+    "Депозит": null,
+    "Дети": null,
+    "Заезд с": "14:00",
+    "Курортный сбор": null,
+    "Кухня": "Своя кухня в коттедже, мангал на территории",
+    "Место для курения": null,
+    "Минимум ночей": 7,
+    "Парковка": "на территории",
+    "Питание": "Кафе на территории",
+    "С питомцами": "Без животных",
+    "Уборка": null,
+    "Удобства": ""
+  },
+  "groups": [
+    {
+      "badge": "",
+      "title": ""
+    },
+    {
+      "badge": "Обзор территории",
+      "title": "Территория"
+    },
+    {
+      "badge": "Обзор окрестностей",
+      "title": "Территория и окрестности"
+    },
+    {
+      "badge": "Обзор меню",
+      "title": "Меню кафе \"Тис\""
+    }
+  ],
+  "guest_address": null,
+  "guest_description": "✔️КОТТЕДЖИ:\n\nТри новых дома, а-фрейм - современная планировка с характерным треугольным силуэтом. Два этажа, размещение до 6 человек. Доп место для 7 человека - раскладная кровать.\nНа первом этаже гостиная с раскладным диваном (160*200), тв.\nОбеденный стол со стульями и кухонная зона со всем необходимым для готовки.\nПросторный санузел, душ, стиральная машинка, фен.\nНа второй этаж ведет деревянная лестница. Здесь расположены две спальни. \nОдна комната с отдельным входом с двуспальной кровать и на другой стороне отделенная шторкой комната с двумя односпальными кроватями. \nКондиционеры в каждом помещении, wi-fi.\nСнаружи коттеджа веранда с уличной мебелью - столик и стулья. Выход из домика на территорию комплекса \"Тис\": зеленый газончик, деревья, зоны отдыха для своих гостей. \n\n✔️ТЕРРИТОРИЯ:\n\nТерритория комплекса скрыта от посторонних глаз и проходящих мимо людей. Уютный и просторный зеленый двор. Мангальная зона. Скамейки и качели.\nЕсть парковка на территории. \nСобственное кафе с самыми лучшими отзывами, работает с 1 мая до конца октября. Можно заказывать доставку прямо домой.",
+  "guest_highlights": "Территория комплекса скрыта от посторонних глаз и проходящих мимо людей. Уютный и просторный зеленый двор. Мангальная зона. Скамейки и качели.\nЕсть парковка на территории.\nСобственное кафе с самыми лучшими отзывами, работает с 1 мая до конца октября. Можно заказывать доставку прямо домой.",
+  "guest_nearby": "Выход с территории прямо в Пицундский сосновый заповедник. Прогулочные дорожки, качели, спортивная мини-площадка.\nВ шаговой доступности экскурсионные, сувенирные точки, магазины.\nМоре в бухте спокойное, волнений практически нет, вода теплая и чистая. На пляже есть шезлонги в аренду, раздевалки, душ, туалет, кафе, водные аттракционы (бананы, гидроциклы, парашюты, лодки).",
+  "guest_summary": null,
+  "guest_title": "\"ТИС\" коттеджи у заповедника",
+  "hotel_id": "873e4c9d-bff6-5a8b-9ea1-a36db9c495e9",
+  "media": [
+    {
+      "group": "",
+      "id": "6411f7db-4313-4b2e-aefd-966b1be61074",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/54209349b0fd5602d880a37ea5b4a403d903312b80f6d88dd77c2e295550cc72.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "81fc6d41-813b-4859-8d89-c8f0c5bada65",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/1f1c042224814749c84d0b0a66728b1ab2f17fddfb04c261a0ce4398694a9a7c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f71e66a2-2cdf-4f16-bafc-d3ff82e7da2d",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/7d459fbb9e02f56f5ab36ebe2f6ff55a68ae51146e216dd82efcc179884d1952.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "97c1db4d-a04a-4f9c-89a7-15e450bf1f56",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/8972f434e2b76e7983b9a02889efad9ee119b7baadf75c4f18fc78f4ac20dda7.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "0f4cebae-ae3b-491b-901f-1d4cac32090a",
+      "key": "media/hotels/tis-kottedzhi-u-zapovednika-3372/photo-05.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "0b601dbe-d3de-4784-b028-2e1eddce3fb6",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/8e52d8f4726ebb7319db77f7606ac351cdd880e6e88871aafe522540402816ec.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "a0dc4dcc-cabe-4c74-939e-abf70fc2ed5a",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/3a0f3cf627dd4d97a33196eded174779434d693a13cda13f17633bb30e0aed1e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "f15d68ea-8156-4dcc-955e-d9ccd6a4edd8",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/a14f25d86921cd034e03a6cc7a00194a3728f841bb0c6cb23be0f48fe36f14dc.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "",
+      "id": "ef8bde8b-e5cb-4eb2-8eab-f71147991932",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/video/da7d547a-b420-4f34-99fe-b7f3ae39691b.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Территория",
+      "id": "137a3489-271c-4d31-9553-d6c73a3c54d5",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/47c05cd8bc36ac279156e57f17785ded7baa0c260f97afd8cfdb4295fe8ce60e.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "6e714da6-c0cf-4a8a-b2bd-9d01bc61f8be",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/video/ed4f2eb2-898d-4f00-8df8-3863e0bd7b0c.mp4",
+      "kind": "video"
+    },
+    {
+      "group": "Территория",
+      "id": "129adb3a-665d-4bc8-8b1d-f290cdd0957a",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/1e9fde9d1e553ee9335cd49f93fe8a2264eceae779619975cf2dbcb53c91b30a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "171095fe-8b4d-4407-b8e3-ccad0c8536ab",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/bc25d10d0d22f85c468d856f40e2e11746f991f28536ca6d267dd0f472fa66d9.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "5a902f88-021c-4ed2-bacc-0fffaed31f8c",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/885b0317f2d5ed8a7f136eb2c79bdcc02cce3f28ffca5233cb0075dc43b6789c.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория",
+      "id": "4f5e096c-8988-4bee-8209-9ec01f47c831",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/0fce9c0400a6934f7c713c66a15641204362f5e7c3a39ccea169d4a5364980da.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Территория и окрестности",
+      "id": "0d482736-06da-45f0-b945-7cf82e2a3869",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/video/c8a8b40b-7f88-48df-8c9e-2b3ab55d75ad.mov",
+      "kind": "video"
+    },
+    {
+      "group": "Меню кафе \"Тис\"",
+      "id": "706aa26f-dd0d-4bc6-b3f8-37101c37fc6e",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/f2ffbf5b15d171f053f7af6e3803573c2e94f4e32febc466863ab1359370bc06.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Меню кафе \"Тис\"",
+      "id": "6fd8f2dc-53b8-4389-9935-779aeb3f5d40",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/1163e799eeae2e31840b0002cbfa354512ba118eae45d4e4544969836c86797a.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Меню кафе \"Тис\"",
+      "id": "63270b50-14f9-4ac3-a343-82a93a67d394",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/5a732a0cc385c04108e02bbedffd0ccd88a38c9090f43ef26dd1fac5832e9bb0.jpg",
+      "kind": "photo"
+    },
+    {
+      "group": "Меню кафе \"Тис\"",
+      "id": "1b5163d1-b520-4f74-a22f-899b40f65db2",
+      "key": "media/photobank/873e4c9d-bff6-5a8b-9ea1-a36db9c495e9/large/92373ba32cdf9d9bbe4c243cffd34748e3528814cd471ed176e896ee4e7659c6.jpg",
+      "kind": "photo"
+    }
+  ],
+  "prices": {
+    "description": "",
+    "groups": [
+      {
+        "freeText": "8000₽ - с 31 декабря по 15 января\n6000₽ - май\n11000₽ - июнь\n14000₽ - июль\n15000₽ - август\n11000₽ - сентябрь\n6000₽ - октябрь, ноябрь, декабрь",
+        "mode": "rows",
+        "note": "(за размещение до 6 человек)",
+        "rows": [
+          {
+            "amount": "8000",
+            "extra": false,
+            "note": "",
+            "period": "с 31 декабря по 15 января"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "май"
+          },
+          {
+            "amount": "11000",
+            "extra": false,
+            "note": "",
+            "period": "июнь"
+          },
+          {
+            "amount": "14000",
+            "extra": false,
+            "note": "",
+            "period": "июль"
+          },
+          {
+            "amount": "15000",
+            "extra": false,
+            "note": "",
+            "period": "август"
+          },
+          {
+            "amount": "11000",
+            "extra": false,
+            "note": "",
+            "period": "сентябрь"
+          },
+          {
+            "amount": "6000",
+            "extra": false,
+            "note": "",
+            "period": "октябрь, ноябрь, декабрь"
+          },
+          {
+            "amount": "500",
+            "extra": true,
+            "note": "",
+            "period": "доп место за 7 человека"
+          }
+        ],
+        "title": "ЦЕНЫ:"
+      }
+    ]
+  },
+  "slug": "tis-kottedzhi-u-zapovednika-3372"
+}
