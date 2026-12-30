@@ -278,7 +278,7 @@
   initDeferredAnalytics();
 
   const CDN_MEDIA_BASE = "https://media.xn--80aacbklan7f0b.xn--p1ai/media";
-  const ASSET_VERSION = "202612291841";
+  const ASSET_VERSION = "202612300033";
   const CATALOG_INDEX_URL = `/data/catalog-index.json?v=${ASSET_VERSION}`;
   const SCREENSHOT_REVIEW_GLOBAL_URL = `${CDN_MEDIA_BASE}/reviews/global.json?v=${ASSET_VERSION}`;
   /** Контракт `data-filter-*` и порядок URL не меняем; здесь описание групп для UI и поддержки. */
@@ -1815,7 +1815,7 @@
     const globalPromise = fetchReviewBankJson(SCREENSHOT_REVIEW_GLOBAL_URL);
     const objectPromise = slug
       ? fetchReviewBankJson(reviewObjectBankUrl(slug), { optional: true }).catch((error) => {
-          console.warn("Не удалось загрузить OCR-отзывы объекта", slug, error);
+          console.warn("OCR объекта", slug, error);
           return null;
         })
       : Promise.resolve(null);
@@ -1826,7 +1826,7 @@
         return screenshotReviewBank;
       })
       .catch((error) => {
-        console.error("Не удалось загрузить OCR-базу отзывов", error);
+        console.error("База OCR", error);
         screenshotReviewBank = { global: [], by_object: {} };
         return screenshotReviewBank;
       })
@@ -3428,7 +3428,7 @@
       grid.replaceChildren(fragment);
       section.hidden = false;
     } catch (error) {
-      console.warn("Не удалось показать похожие статьи блога", error);
+      console.warn("Похожие статьи", error);
     }
   }
 
@@ -3485,7 +3485,7 @@
       initLocalVideoPosters(grid);
       section.hidden = false;
     } catch (error) {
-      console.warn("Не удалось показать похожие объекты", error);
+      console.warn("Похожие объекты", error);
     }
   }
 
@@ -5384,7 +5384,7 @@
       addHotelVideoBadges(grid);
       filtersController.refresh();
     } catch (error) {
-      console.error("Не удалось загрузить каталог отелей из Supabase", error);
+      console.error("Каталог Supabase", error);
       filtersController.refresh();
     }
   }
@@ -5478,7 +5478,7 @@
 
       renderHotelReviews(row);
     } catch (error) {
-      console.error("Не удалось обновить страницу объекта из Supabase", error);
+      console.error("Карточка Supabase", error);
       renderHotelReviews();
     }
   }
@@ -5736,7 +5736,7 @@
     try {
       list = await loadGuestReviewsJson();
     } catch (error) {
-      console.warn("Не удалось загрузить отзывы гостей", error);
+      console.warn("Отзывы гостей", error);
       return;
     }
     list = uniqueGuestReviews(list);
@@ -5864,7 +5864,7 @@
       if (anchor.classList.contains("hotel-site-concept__detail-main")) anchor.prepend(section);
       else anchor.after(section);
     } catch (error) {
-      console.warn("Не удалось загрузить дополнительные фото и видео", error);
+      console.warn("Доп. медиа", error);
     }
   }
 
@@ -6283,7 +6283,7 @@
           .catch(() => null),
       ]);
     } catch (error) {
-      console.warn("Полный каталог не догрузился", error);
+      console.warn("Догрузка каталога", error);
       return;
     }
 
@@ -6328,7 +6328,7 @@
     try {
       controller?.refresh?.();
     } catch (error) {
-      console.warn("refresh каталога после дорендера не удался", error);
+      console.warn("Обновление каталога", error);
     }
   }
 
