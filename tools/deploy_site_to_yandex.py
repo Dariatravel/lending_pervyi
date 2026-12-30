@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import mimetypes
 import os
 import sys
@@ -186,7 +187,8 @@ def local_md5(path: Path) -> str:
     return digest.hexdigest()
 
 
-def upload(client, bucket: str, files: list[Path], dry_run: bool, remote: dict[str, str] | None = None) -> int:
+def upload(client, bucket: str, files: list[Path], dry_run: bool, remote: dict[str, str] | None = None,
+           *, overlay: dict[str, bytes] | None = None) -> int:
     """Заливает только изменённые файлы (MD5 ≠ ETag в бакете).
 
     Раньше каждая выкладка отправляла все ~1100 файлов сайта: за сентябрь
@@ -198,6 +200,8 @@ def upload(client, bucket: str, files: list[Path], dry_run: bool, remote: dict[s
     sent = 0
     skipped = 0
     remote = remote or {}
+    overlay = overlay or {}
+    files = sorted(set(files) | {ROOT / key for key in overlay})
     for step in (0, 1, 2):
         batch = [p for p in files if wave(p) == step]
         label = {0: "оформление и данные", 1: "страницы", 2: "service worker"}[step]
@@ -205,15 +209,19 @@ def upload(client, bucket: str, files: list[Path], dry_run: bool, remote: dict[s
         for path in batch:
             key = str(path.relative_to(ROOT))
             etag = remote.get(key, "")
-            if etag and "-" not in etag and etag == local_md5(path):
+            payload = overlay.get(key)
+            if etag and "-" not in etag and etag == (
+                hashlib.md5(payload).hexdigest() if payload is not None else local_md5(path)
+            ):
                 skipped += 1
                 continue
             if dry_run:
                 print(f"  [пробный прогон] {key} ({content_type(path)})")
                 sent += 1
                 continue
-            client.upload_file(
-                str(path), bucket, key,
+            send = client.upload_fileobj if payload is not None else client.upload_file
+            send(
+                io.BytesIO(payload) if payload is not None else str(path), bucket, key,
                 ExtraArgs={
                     "ContentType": content_type(path),
                     "CacheControl": cache_control(path),
@@ -356,7 +364,13 @@ def main() -> int:
             # Не смогли прочитать список — безопасный путь: залить всё, как раньше.
             print(f"Список бакета не получен ({error}) — заливаю все файлы.")
             remote = {}
-    sent = upload(client, args.bucket, files, dry_run=False, remote=remote)
+    # Apply public CRM materials last, in memory. Never edit generated source pages.
+    from site_editorial_pages import publish
+
+    sent = publish(
+        ROOT, client, args.bucket, files,
+        lambda pages: upload(client, args.bucket, files, dry_run=False, remote=remote, overlay=pages),
+    )
     print(f"\nЗалито файлов: {sent}")
     print("Домен не переключался — сайт по-прежнему открывается с GitHub Pages.")
     return verify(args.bucket)
