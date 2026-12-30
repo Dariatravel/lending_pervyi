@@ -691,10 +691,6 @@ PODBORKI_INDEX_COVER_OVERRIDES: dict[str, tuple[str, str]] = {
         f"{CDN_MEDIA_BASE}/hotels/nikopsiya-domiki-3015/photo-01.jpg",
         "Новый Афон — домики «Никопсия» в цветах",
     ),
-    "suhum-vse-varianty": (
-        f"{CDN_MEDIA_BASE}/kvartira/akirtava-kvartira-3k-suhum-931/photo-01.jpg",
-        "Сухум — вид на город и море",
-    ),
     "varianty-5-12-tr-srednyak": (
         f"{CDN_MEDIA_BASE}/hotels/rivera-gostinitsa-vidovaya-2706/photo-01.jpg",
         "От 5 до 12 тыс. — балкон с видом на море, «Ривера»",

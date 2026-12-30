@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:38:03.094910+00:00",
+  "generated_at": "2026-12-29T21:37:58.616420+00:00",
   "constructor_id": "47a048a54a4e4cf37fe78f17d5eda329d8c2953f90ff0882671cd20baa5dac33",
   "points": [
     {
@@ -1395,14 +1395,6 @@
       "cityKey": "pitsunda"
     },
     {
-      "title": "\"ЛАЙМ\" мини-отель с бассейном у заповедника",
-      "address": "Пицунда, ул. Гочуа 11В",
-      "lat": 43.15873321540144,
-      "lon": 40.32887076158341,
-      "url": "/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/",
-      "cityKey": "pitsunda"
-    },
-    {
       "title": "\"ЛК-ОТЕЛЬ\" с бассейном",
       "address": "Пицунда, ул. Агрба, 3А",
       "lat": 43.162193817606315,
@@ -1579,6 +1571,14 @@
       "cityKey": "pitsunda"
     },
     {
+      "title": "“ЛАЙМ” мини-отель с бассейном у заповедника",
+      "address": "Пицунда, ул. Гочуа 11В",
+      "lat": 43.15873321540144,
+      "lon": 40.32887076158341,
+      "url": "/hotels/laym-mini-otel-s-basseynom-u-zapovednika-3554/",
+      "cityKey": "pitsunda"
+    },
+    {
       "title": "\"АИНЛАН\" отель с бассейном и сауной",
       "address": "Сухум, ул. Агумава, 44",
       "lat": 43.0013,
@@ -1592,14 +1592,6 @@
       "lat": 43.00042062454251,
       "lon": 41.037686813491824,
       "url": "/kvartira/akira-2k-kvartira-1623/",
-      "cityKey": "sukhum"
-    },
-    {
-      "title": "\"АКИРТАВА\" КВАРТИРА 3К",
-      "address": "Сухум, улица Акиртава, 38",
-      "lat": 42.997337,
-      "lon": 41.043522,
-      "url": "/kvartira/akirtava-kvartira-3k-suhum-931/",
       "cityKey": "sukhum"
     },
     {
@@ -2022,16 +2014,16 @@
   "stats": {
     "placemarks_total": 500,
     "placemarks_unique": 250,
-    "pages_total": 508,
+    "pages_total": 499,
     "pages_on_disk": 575,
-    "pages_excluded": 67,
-    "from_constructor": 274,
+    "pages_excluded": 76,
+    "from_constructor": 269,
     "from_page_coords": 0,
     "from_manual": 0,
-    "skipped_without_constructor": 234,
-    "skipped_without_coords": 234,
-    "shared_coordinate_groups": 36,
-    "deduped_redirect_points": 19,
-    "points_total": 252
+    "skipped_without_constructor": 230,
+    "skipped_without_coords": 230,
+    "shared_coordinate_groups": 35,
+    "deduped_redirect_points": 18,
+    "points_total": 251
   }
 }

@@ -69,6 +69,14 @@ PROJECTS = {
                   "https://abhazbereg.online/api/public/yuzhnoe-schaste-layout"),
     "aleksandriya": ("aleksandriya-domiki-4743", "521fc7d9-8d43-482f-b9fe-5415388f0a81",
                   "https://abhazbereg.online/api/public/aleksandriya-layout"),
+    "royal-riviera": ("royal-rivera-otel-s-basseynom-i-pitaniem-5296", "4e1e5eb5-b96e-47f2-bf8f-c00db25637b4",
+                  "https://abhazbereg.online/api/public/royal-riviera-layout"),
+    "dzhanat": ("dzhanat-otel-s-basseynom-i-zavtrakom-5436", "7f71e306-fe33-4d1b-a9f1-950bbc158e39",
+                  "https://abhazbereg.online/api/public/dzhanat-layout"),
+    "villa-leona": ("villa-leona-otel-s-basseynom-pitaniem-i-sobstvennym-plyazhem-2755", "a0e2a6d9-e2b1-44d2-9ae3-268272ec6988",
+                  "https://abhazbereg.online/api/public/villa-leona-layout"),
+    "laym": ("laym-mini-otel-s-basseynom-u-zapovednika-3554", "56d37565-7f2f-4bf2-b1cb-02af98f2d1e3",
+                  "https://abhazbereg.online/api/public/laym-layout"),
 }
 HOTELS_BY_SLUG = {slug: hotel_id for slug, hotel_id, _ in PROJECTS.values()}
 
@@ -139,9 +147,13 @@ def validate(data, slug=SLUG):
             raise ValueError("Неверные версии медиа")
         for media_id, key in variants.items():
             row = rows.get(media_id)
-            extension = "webp" if row and row["kind"] == "photo" else "webm"
+            if row and row["kind"] == "photo":
+                pattern = r"web-v1/[0-9a-f]{64}\.webp"
+            else:
+                # Read old snapshots, but never render unmeasured WebM copies.
+                pattern = r"(?:web-v1/[0-9a-f]{64}\.webm|web-video-v2/[0-9a-f]{64}\.(?:mp4|webm))"
             if not row or not isinstance(key, str) or not re.fullmatch(
-                f"media/photobank/{hotel}/web-v1/[0-9a-f]{{64}}\\.{extension}", key
+                f"media/photobank/{hotel}/" + pattern, key
             ):
                 raise ValueError("Неверный ключ версии медиа")
     prices = data["prices"]
@@ -223,7 +235,7 @@ def crm_gallery(frame, data):
                 node[attribute] = url
                 node.attrs.pop("srcset", None)
                 node.attrs.pop("data-gallery-srcset", None)
-            else:
+            elif "/web-video-v2/" in optimized:
                 node["data-web-video-src"] = url
             item = str(node)
         groups.setdefault(record["group"], []).append(item)

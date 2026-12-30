@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-29T08:39:43.719672+00:00",
+  "generated_at": "2026-12-29T14:03:00.470101+00:00",
   "schema_version": 1,
   "source": "local-sync",
-  "listings_total": 256,
+  "listings_total": 255,
   "listings_hotels": 204,
-  "listings_kvartira": 52,
+  "listings_kvartira": 51,
   "listings": [
     {
       "source_kind": "kvartira",
@@ -41324,7 +41324,7 @@
       "published_at": "2026-02-01",
       "has_video": false,
       "cover_url": "https://media.xn--80aacbklan7f0b.xn--p1ai/media/kvartira-cards/akirtava-kvartira-3k-suhum-931-cover.jpg",
-      "is_active": true,
+      "is_active": false,
       "details": {
         "lead": "Сухум. ️ ближайший пляж 8 минут пешком, размещение до 6 человек.",
         "sections": [
@@ -53159,6 +53159,7 @@
             "pool",
             "heated-pool",
             "balcony",
+            "tv",
             "five-plus",
             "two-room-plus"
           ],
@@ -71797,6 +71798,7 @@
             "pool",
             "heated-pool",
             "balcony",
+            "tv",
             "five-plus",
             "two-room-plus"
           ],
