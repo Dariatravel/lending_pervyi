@@ -278,7 +278,7 @@
   initDeferredAnalytics();
 
   const CDN_MEDIA_BASE = "https://media.xn--80aacbklan7f0b.xn--p1ai/media";
-  const ASSET_VERSION = "202612301349";
+  const ASSET_VERSION = "202612301750";
   const CATALOG_INDEX_URL = `/data/catalog-index.json?v=${ASSET_VERSION}`;
   const SCREENSHOT_REVIEW_GLOBAL_URL = `${CDN_MEDIA_BASE}/reviews/global.json?v=${ASSET_VERSION}`;
   /** Контракт `data-filter-*` и порядок URL не меняем; здесь описание групп для UI и поддержки. */
@@ -3336,7 +3336,8 @@
       image.decoding = "async";
       image.alt = post.title || "";
       image.src = imageSrc;
-      image.srcset = blogCardImageSrcset(imageSrc);
+      // Uploaded CRM images have their own sizes, without the blog's WebP siblings.
+      if (!post.direct_image) image.srcset = blogCardImageSrcset(imageSrc);
       image.sizes = "(max-width: 760px) 100vw, 220px";
       image.width = 480;
       image.height = 330;
