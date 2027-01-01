@@ -127,7 +127,7 @@ def extract_price(text: str) -> int | None:
     return value
 
 
-def promo_deadline(text: str) -> date | None:
+def promo_deadline(text: str, year: int) -> date | None:
     """Крайний срок ограниченной цены: «до 4 июля», «до 15.09», «Акция до 15 июля»,
     «с 13 по 24 июля» (конец окна — 24 июля).
 
@@ -137,7 +137,6 @@ def promo_deadline(text: str) -> date | None:
     Строки «июль… до 15.09» тоже дают дату, но в БУДУЩЕМ — они остаются.
     """
     low = text.lower()
-    year = datetime.now(MSK).year
     found: list[date] = []
     for day_s, mon_s in re.findall(r"\b(?:до|по)\s+(\d{1,2})\s*[.\-/]\s*(\d{1,2})", low):
         day, mon = int(day_s), int(mon_s)  # «до 15.09» → 15 сентября
@@ -203,7 +202,7 @@ def monthly_min_prices(price_rows: list, today: date | None = None) -> dict[int,
         # Ограниченная сроком цена («2000₽ до 4 июля», «Акция до 15 июля»),
         # срок которой уже прошёл — не действует, в «Цену от …» не берём.
         if today is not None:
-            deadline = promo_deadline(text)
+            deadline = promo_deadline(text, today.year)
             if deadline is not None and deadline < today:
                 continue
         target = line_months or context_months

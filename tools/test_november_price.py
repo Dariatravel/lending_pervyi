@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, datetime
+from unittest.mock import patch
 import json
 import unittest
 from pathlib import Path
@@ -22,3 +23,15 @@ class NovemberPriceTests(unittest.TestCase):
             with self.subTest(slug=slug):
                 prices = prices_by_slug[slug]
                 self.assertEqual(monthly_min_prices(prices, date(2026, 11, 25)).get(11), value)
+
+    def test_review_year_is_independent_of_system_clock(self):
+        rows = json.loads(NOVEMBER_FIXTURE.read_text(encoding="utf-8"))[
+            "morskaya-laguna-gostinitsa-s-zavtrakami-3418"
+        ]
+        for year in (2025, 2026, 2027):
+            with self.subTest(year=year), patch("build_min_prices.datetime") as clock:
+                clock.now.return_value = datetime(year, 1, 1)
+                self.assertNotIn(11, monthly_min_prices(rows, date(2026, 11, 25)))
+                offer = [{"kind": "price", "text": "3500 ₽ с 1 по 10 ноября"}]
+                self.assertEqual(monthly_min_prices(offer, date(2026, 11, 10))[11], 3500)
+                self.assertNotIn(11, monthly_min_prices(offer, date(2026, 11, 11)))
