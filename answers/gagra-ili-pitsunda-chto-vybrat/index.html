@@ -28,8 +28,40 @@
       .answers-promo__button { width: 100%; }
     }
   </style>
+  <style>
+    .answers-compare { margin-top: 12px; }
+    .answers-compare__table { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.84); font-size: 14px; line-height: 1.45; }
+    .answers-compare__table th, .answers-compare__table td { border: 1px solid rgba(100, 121, 107, 0.2); padding: 8px 10px; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: break-word; hyphens: auto; }
+    .answers-compare__table thead th { background: rgba(41, 74, 61, 0.1); font-weight: 800; }
+    .answers-compare__table tbody th { font-weight: 800; }
+    .blog-article__content--md { max-width: none; }
+    .blog-article__content--md .blog-section ul { margin: 8px 0; padding-left: 20px; }
+    .blog-article__content--md .blog-section p + p { margin-top: 10px; }
+    .blog-article__updated { color: rgba(41, 74, 61, 0.72); font-size: 14px; }
+    .answers-photos { margin: 26px 0 32px; }
+    .answers-photos__grid { display: grid; grid-template-columns: minmax(0, 820px); justify-content: center; gap: 24px; }
+    .answers-photos__item { margin: 0; min-width: 0; }
+    .answers-photos__item img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: cover; border-radius: 18px; box-shadow: 0 12px 28px rgba(41, 74, 61, 0.12); }
+    .answers-photos__item figcaption { margin-top: 6px; font-size: 14px; line-height: 1.35; }
+    .answers-photos__item figcaption a { color: inherit; text-decoration: none; }
+    @media (max-width: 600px) {
+      .answers-photos__grid { grid-template-columns: 1fr; }
+      .answers-photos { margin: 22px 0 26px; }
+      .answers-photos__grid { gap: 20px; }
+      .answers-photos__item img { border-radius: 14px; }
+    }
+    @media (max-width: 1100px) {
+      .answers-compare__table, .answers-compare__table tbody, .answers-compare__table tr, .answers-compare__table th, .answers-compare__table td { display: block; width: auto; }
+      .answers-compare__table thead { display: none; }
+      .answers-compare__table { background: transparent; }
+      .answers-compare__table tr { margin: 0 0 12px; border: 1px solid rgba(100, 121, 107, 0.2); border-radius: 14px; background: rgba(255, 255, 255, 0.9); overflow: hidden; }
+      .answers-compare__table tbody th { background: rgba(41, 74, 61, 0.1); border: 0; font-size: 15px; }
+      .answers-compare__table td { border: 0; border-top: 1px solid rgba(100, 121, 107, 0.14); }
+      .answers-compare__table td::before { content: attr(data-label); display: block; font-weight: 700; font-size: 12px; color: rgba(41, 74, 61, 0.72); margin-bottom: 2px; }
+    }
+  </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Гагра или Пицунда: что выбрать для отдыха","description":"Сравнение Гагры и Пицунды для отдыха в Абхазии: море, пляжи, цены, инфраструктура, дети, жилье и кому какой курорт подходит.","url":"https://абхазберег.рф/answers/gagra-ili-pitsunda-chto-vybrat/","inLanguage":"ru","author":{"@type":"Organization","name":"АБХАЗБЕРЕГ","url":"https://абхазберег.рф/"},"publisher":{"@type":"Organization","name":"АБХАЗБЕРЕГ","url":"https://абхазберег.рф/"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Где море чище?","acceptedAnswer":{"@type":"Answer","text":"За спокойным и чистым морем часто едут в Пицунду и Лдзаа, особенно в семейном формате."}},{"@type":"Question","name":"Где веселее?","acceptedAnswer":{"@type":"Answer","text":"В Гагре больше городской и курортной активности."}},{"@type":"Question","name":"Что выбрать впервые?","acceptedAnswer":{"@type":"Answer","text":"Если хочется универсальный вариант с инфраструктурой — Гагра. Если нужен спокойный пляжный отдых — Пицунда или Лдзаа."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как выбрать пляж?","acceptedAnswer":{"@type":"Answer","text":"Сравните покрытие берега, вход в воду и доступный проход от дома. Условия меняются в зависимости от погоды."}},{"@type":"Question","name":"Где веселее?","acceptedAnswer":{"@type":"Answer","text":"В Гагре больше городской и курортной активности."}},{"@type":"Question","name":"Что выбрать впервые?","acceptedAnswer":{"@type":"Answer","text":"Если хочется универсальный вариант с инфраструктурой — Гагра. Если нужен спокойный пляжный отдых — Пицунда или Лдзаа."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://абхазберег.рф/"},{"@type":"ListItem","position":2,"name":"Ответы","item":"https://абхазберег.рф/answers/"},{"@type":"ListItem","position":3,"name":"Гагра или Пицунда: что выбрать","item":"https://абхазберег.рф/answers/gagra-ili-pitsunda-chto-vybrat/"}]}</script>
 </head>
 <body>
@@ -52,37 +84,56 @@
       <header class="blog-article__hero">
         <p class="site-concept__eyebrow">Ответ для поездки в Абхазию</p>
         <h1>Гагра или Пицунда: что выбрать</h1>
-        <p class="blog-article__lead">Гагра и Пицунда закрывают разные сценарии отдыха. Гагра активнее и удобнее по инфраструктуре, Пицунда спокойнее и сильнее по морю, соснам и семейному формату.</p>
+        <p class="blog-article__lead">Для вечерних прогулок, кафе и отдыха без машины начните с Гагры. Если хочется проводить день на пляже и гулять среди сосен, присмотритесь к Пицунде. С коляской или пожилыми родителями сначала проверьте путь от дома до воды.</p>
       </header>
       <div class="blog-article__layout">
         <div class="blog-article__content blog-article__content--sections blog-article__content--guide">
+<section class="blog-section"><h2>Чем отличаются курорты?</h2>          <div class="answers-compare">
+            <table class="answers-compare__table">
+              <thead><tr><th scope="col">Что сравнить</th><th scope="col">Гагра</th><th scope="col">Пицунда</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Пляж</th><td data-label="Гагра">Сравните участки у набережной и вход в воду.</td><td data-label="Пицунда">Уточните, выходит ли пляж в бухту и есть ли тень.</td></tr>
+              <tr><th scope="row">Подход к морю</th><td data-label="Гагра">Проверьте переход через дорогу и лестницы.</td><td data-label="Пицунда">Найдите открытый проход к пляжу, учитывая ограды.</td></tr>
+              <tr><th scope="row">С маленьким ребёнком</th><td data-label="Гагра">Ищите рядом столовую и возможность вернуться на дневной сон.</td><td data-label="Пицунда">Проверьте расстояние от пляжа до номера и место в тени.</td></tr>
+              <tr><th scope="row">С коляской</th><td data-label="Гагра">Запросите видео спуска и бордюров.</td><td data-label="Пицунда">Проверьте покрытие дорожки до самого пляжа.</td></tr>
+              <tr><th scope="row">Рельеф</th><td data-label="Гагра">Для дома на склоне оцените обратный подъём.</td><td data-label="Пицунда">Уточните перепады высоты у входа и на пути к воде.</td></tr>
+              <tr><th scope="row">Инфраструктура</th><td data-label="Гагра">В Новой Гагре сравните адреса возле магазинов и аптек.</td><td data-label="Пицунда">Проверьте расстояние до центра от выбранного дома.</td></tr>
+              <tr><th scope="row">Кафе и магазины</th><td data-label="Гагра">Сравните заведения на набережной и у дома.</td><td data-label="Пицунда">Уточните, где купить продукты по пути с пляжа.</td></tr>
+              <tr><th scope="row">Вечером</th><td data-label="Гагра">Больше вариантов для прогулок и кафе.</td><td data-label="Пицунда">Для тихого вечера проверьте соседство с музыкой и кафе.</td></tr>
+              <tr><th scope="row">Транспорт</th><td data-label="Гагра">Найдите ближайшую остановку и переход к ней.</td><td data-label="Пицунда">Уточните время обратной поездки из центра.</td></tr>
+              <tr><th scope="row">Без автомобиля</th><td data-label="Гагра">Удобно совместить пляж, покупки и прогулку в одном районе.</td><td data-label="Пицунда">Подойдёт, если пляж, питание и магазин рядом с домом.</td></tr>
+              <tr><th scope="row">Стоимость</th><td data-label="Гагра">Сравните цену с питанием и без него.</td><td data-label="Пицунда">Прибавьте к проживанию расходы на поездки и питание.</td></tr>
+              <tr><th scope="row">Межсезонье</th><td data-label="Гагра">Уточните отопление и часы работы кафе.</td><td data-label="Пицунда">Проверьте, какие заведения открыты рядом на ваши даты.</td></tr>
+              </tbody>
+            </table>
+          </div></section>
         <section class="blog-section">
-          <h2>Если важна инфраструктура</h2>
-          <p>Выбирайте Гагру: здесь больше кафе, магазинов, прогулок, экскурсий и жилья разных форматов.</p>
+          <h2>Куда поехать с ребёнком трёх лет?</h2>
+          <p>Для пляжного отдыха рассмотрите Пицунду. Пройдите мысленно весь день от завтрака до тихого часа. Если нужны короткие прогулки с остановками в кафе, сравните с Новой Гагрой.</p>
         </section>
         <section class="blog-section">
-          <h2>Если важно спокойное море</h2>
-          <p>Чаще выбирают Пицунду и Лдзаа. В бухте море спокойнее, а сосновые зоны дают более курортное ощущение.</p>
+          <h2>Что выбрать пожилым людям?</h2>
+          <p>В обоих городах начните с нижних этажей и ровного маршрута. В Гагре особенно важно увидеть обратную дорогу от пляжа, когда придётся подниматься.</p>
         </section>
         <section class="blog-section">
-          <h2>Если едете с детьми</h2>
-          <p>Пицунда и Лдзаа часто удобнее из-за спокойного пляжного отдыха. Гагра подойдет, если детям и взрослым нужны кафе, прогулки и активность.</p>
+          <h2>Где искать тишину, а где развлечения?</h2>
+          <p>Для спокойного отдыха начните с Пицунды, для оживлённых вечеров без машины — с Гагры. Уточните, куда выходят окна и работает ли рядом кафе с музыкой.</p>
         </section>
         <section class="blog-section">
-          <h2>Если важен бюджет</h2>
-          <p>В обоих районах есть разные цены, но итог зависит от удаленности от моря, питания, бассейна и уровня объекта.</p>
+          <h2>Где разместиться большой семьёй?</h2>
+          <p>Сравните квартиру в Гагре и дом в Пицунде на одни даты. Посчитайте отдельные спальни, санузлы и полную стоимость для всех гостей.</p>
         </section>
         <aside class="answers-promo" id="podbor-zhilya" aria-label="Подбор проверенного жилья">
-          <p>Доверьтесь нам с выбором жилья в Абхазии. Мы сами знакомимся с каждым объектом, прежде чем добавить его на сайт, и собираем всё важное в одном месте: фото, видео, цены и условия проживания.</p>
-          <p>Загляните в каталог - посмотрите, как у нас всё устроено. Можно сравнить варианты и выбрать тот, где хочется провести отпуск. А если нужна помощь, менеджер подскажет и поможет забронировать, по цене напрямую от отеля.</p>
+          <p>В каталоге АБХАЗБЕРЕГ можно посмотреть фотографии, описания и условия размещения. Если нужна помощь с выбором, расскажите менеджеру о датах, составе гостей и пожеланиях к отдыху.</p>
+          <p>Менеджер поможет сравнить варианты и уточнить наличие и условия выбранного размещения перед бронированием. Итоговую стоимость и порядок предоплаты согласуйте до оплаты.</p>
           <a class="answers-promo__button" href="/#catalog">Посмотреть проверенное жильё</a>
         </aside>
         <section class="blog-section">
           <h2>Частые вопросы</h2>
         </section>
         <article class="blog-section">
-          <h2>Где море чище?</h2>
-          <p>За спокойным и чистым морем часто едут в Пицунду и Лдзаа, особенно в семейном формате.</p>
+          <h2>Как выбрать пляж?</h2>
+          <p>Сравните покрытие берега, вход в воду и доступный проход от дома. Условия меняются в зависимости от погоды.</p>
         </article>
         <article class="blog-section">
           <h2>Где веселее?</h2>
@@ -97,6 +148,8 @@
           <article class="blog-note-card">
             <h2>Полезные ссылки</h2>
             <nav class="blog-note-card__nav" aria-label="Связанные разделы">
+          <a class="blog-note-card__nav-link" href="/hotels/villa-leona-otel-s-basseynom-pitaniem-i-sobstvennym-plyazhem-2755/">Гагра — Вилла Леона</a>
+          <a class="blog-note-card__nav-link" href="/hotels/ptichka-eko-domiki-s-basseynom-5089/">Пицунда — домики Птичка</a>
           <a class="blog-note-card__nav-link" href="/podborki/gagra-vse-varianty/">Все варианты в Гагре</a>
           <a class="blog-note-card__nav-link" href="/podborki/pitsunda-vse-varianty/">Все варианты в Пицунде</a>
           <a class="blog-note-card__nav-link" href="/podborki/ldzaa-vse-varianty/">Все варианты в Лдзаа</a>

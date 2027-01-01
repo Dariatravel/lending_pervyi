@@ -869,7 +869,7 @@ def render_article_page(art: BuiltArticle, body_html: str) -> str:
         separators=(",", ":"),
     ).replace("<", "\\u003c")
     image_src = f"{YANDEX_MEDIA_BASE}/media/blog/{art.image_name}"
-    return PAGE_TEMPLATE.format(
+    rendered = PAGE_TEMPLATE.format(
         html_title=html.escape(f"{art.title_short} — АБХАЗБЕРЕГ"),
         meta_desc=html.escape(meta_desc),
         slug=art.slug,
@@ -897,6 +897,11 @@ def render_article_page(art: BuiltArticle, body_html: str) -> str:
         aside_esc=html.escape(art.aside_about),
         yandex_media_base=YANDEX_MEDIA_BASE,
     )
+    if art.slug == "znakomstvo-darya-bronirovanie-abhaziya":
+        rendered = rendered.replace("Все объекты в каталоге проверены лично мной. ", "")
+        navigation = '<nav aria-label="Выбор жилья и бронирование"><p><a href="/answers/sravnenie-servisov-bronirovaniya-abhazii/">Сравнить способы бронирования</a> · <a href="/about/">О компании</a> · <a href="/#reviews">Отзывы гостей</a> · <a href="/answers/chto-takoe-vaucher-na-prozhivanie/">Что проверить в ваучере</a> · <a href="/#contacts">Задать вопрос менеджеру</a></p></nav>'
+        rendered = rendered.replace("</main>", navigation + "\n</main>")
+    return rendered
 
 
 # Тематические разделы блога: статьи группируются по card_tag, а не свалены

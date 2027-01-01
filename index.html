@@ -27,6 +27,24 @@
       .site-concept__masthead-photo{width:100%;height:100%;object-fit:cover;object-position:center center}
       img,video{max-width:100%;height:auto}
       a{color:inherit}
+    .catalog-open-favorites{display:none}
+    @media(max-width:760px){
+      html:has(.fav-overlay),body:has(.fav-overlay){overflow:hidden}
+      .fav-panel{overscroll-behavior:contain}
+      body.podborka-mode #catalog-grid > .catalog-card:not(.podborka-hit) + .catalog-open-favorites{display:none!important}
+      #catalog-grid > .catalog-card:not([hidden]):has(.fav-heart.is-active) + .catalog-open-favorites{
+        display:block;grid-column:1/-1;min-height:44px;border:1px solid currentColor;
+        border-radius:14px;background:white;color:#215847;font:inherit;cursor:pointer
+      }
+    }
+    @media(max-width:760px){html:root{scroll-behavior:auto;scroll-padding-bottom:12px}html body{padding-bottom:env(safe-area-inset-bottom,0px)}}
+    @media(max-width:760px){
+        body .mobile-app-dock{grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))}
+        body .fav-fab, body .back-to-top{position:static;display:inline-flex;margin:12px}
+      }
+      @media(max-width:480px){
+        body .mobile-app-dock{grid-template-columns:repeat(2,minmax(0,1fr))}
+      }
     </style>
 <link rel="preconnect" href="https://media.xn--80aacbklan7f0b.xn--p1ai" />
 <link rel="preconnect" href="https://media.xn--80aacbklan7f0b.xn--p1ai" crossorigin />
@@ -215,6 +233,20 @@
 </label>
 <button class="btn-book site-concept__search-submit" type="submit">Найти варианты</button>
 </form>
+<nav aria-label="Быстрые действия" class="mobile-app-dock" style="position:static;margin-block:12px;box-shadow:none">
+<a class="mobile-app-dock__item mobile-app-dock__item--primary" href="#search">
+<span>Подобрать</span>
+</a>
+<button class="mobile-app-dock__item" data-mobile-open-filters="" type="button">
+<span>Фильтры</span>
+</button>
+<a class="mobile-app-dock__item" href="/karta/">
+<span>Карта</span>
+</a>
+<a class="mobile-app-dock__item" href="#contacts">
+<span>Написать</span>
+</a>
+</nav>
 <div class="site-concept__search-tags">
 <span>Проверенные хозяева</span>
 <span>Поддержка от брони до выезда</span>
@@ -257,6 +289,23 @@
 </div>
 </article>
 </section>
+</section>
+<section class="site-concept__section-block" id="where-to-book">
+<div class="site-concept__section-head"><h2>Где забронировать жильё в Абхазии</h2></div>
+<p>АБХАЗБЕРЕГ помогает подобрать и забронировать жильё в Абхазии: отели, гостевые дома, домики, квартиры и дома под ключ. Можно начать с каталога или написать менеджеру с датами, составом гостей и пожеланиями. Менеджер предложит варианты и уточнит условия выбранного размещения перед бронированием.</p>
+<nav aria-label="Жильё по курортам и формату отдыха">
+<ul>
+<li><a href="/podborki/gagra-vse-varianty/">Жильё в Гагре</a> · <a href="/answers/kak-snyat-kvartiru-v-gagre-u-hozyaev/">Как выбрать квартиру в Гагре</a></li>
+<li><a href="/podborki/pitsunda-vse-varianty/">Жильё в Пицунде</a></li>
+<li><a href="/podborki/ldzaa-vse-varianty/">Жильё в Лдзаа</a></li>
+<li><a href="/podborki/novyy-afon-vse-varianty/">Жильё в Новом Афоне</a></li>
+<li><a href="/podborki/suhum-vse-varianty/">Жильё в Сухуме</a> · <a href="/podborki/kvartiry-vse-varianty/">Квартиры всех курортов</a></li>
+<li><a href="/podborki/domiki-vse-varianty/">Домики</a> · <a href="/podborki/bereg-morya-oteli-na-beregu/">Жильё на берегу моря</a></li>
+<li><a href="/podborki/basseyn-vse-varianty/">Жильё с бассейном</a></li>
+<li><a href="/answers/zhile-v-abhazii-u-morya-dlya-semi/">Как выбрать жильё для отдыха с детьми</a></li>
+</ul>
+</nav>
+<p>Подборки по курортам включают разные форматы размещения. Перед бронированием проверьте условия конкретного объекта и подтвердите наличие на ваши даты. <a href="#contacts">Обратиться к менеджеру за подбором</a>.</p>
 </section>
 <section class="site-concept__section-block" id="faq">
 <div class="site-concept__section-head">
@@ -576,20 +625,47 @@
 </div>
 <script defer="" src="pwa.js?v=202612301349"></script>
 <script defer="" src="scripts.min.js?v=202612301349"></script>
-<nav aria-label="Быстрые действия" class="mobile-app-dock">
-<a class="mobile-app-dock__item mobile-app-dock__item--primary" href="#search">
-<span>Подобрать</span>
-</a>
-<button class="mobile-app-dock__item" data-mobile-open-filters="" type="button">
-<span>Фильтры</span>
-</button>
-<a class="mobile-app-dock__item" href="/karta/">
-<span>Карта</span>
-</a>
-<a class="mobile-app-dock__item" href="#contacts">
-<span>Написать</span>
-</a>
-</nav>
 <a aria-label="Наверх" class="back-to-top" href="#top"><span aria-hidden="true" class="back-to-top__icon">↑</span></a>
+<script>
+(() => {
+  const grid = document.getElementById('catalog-grid');
+  if (!grid) return;
+  const update = heart => {
+    const card = heart.closest('.catalog-card');
+    if (!card || card.parentElement !== grid) return;
+    const next = card.nextElementSibling;
+    const exists = next?.matches('.catalog-open-favorites');
+    if (heart.getAttribute('aria-pressed') !== 'true') {
+      if (exists) next.remove();
+      return;
+    }
+    if (exists) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'catalog-open-favorites';
+    button.textContent = 'Открыть избранное';
+    button.onclick = () => {
+      const top = card.getBoundingClientRect().top;
+      document.querySelector('.fav-fab')?.click();
+      if (!document.querySelector('.fav-overlay')) return;
+      const closed = new MutationObserver(() => {
+        if (document.querySelector('.fav-overlay')) return;
+        closed.disconnect();
+        if (!card.getClientRects().length) return;
+        (button.isConnected ? button : heart).focus({preventScroll:true});
+        window.scrollBy({top:card.getBoundingClientRect().top - top, behavior:'instant'});
+      });
+      closed.observe(document.body, {childList:true});
+    };
+    card.after(button);
+  };
+  new MutationObserver(records => {
+    for (const {target} of records) {
+      if (target.matches('.fav-heart')) update(target);
+    }
+  }).observe(grid, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+  grid.querySelectorAll('.fav-heart').forEach(update);
+})();
+</script>
 </body>
 </html>
