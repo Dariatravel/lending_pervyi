@@ -101,7 +101,10 @@ def main() -> int:
 
     lines = ["Здоровье важных страниц (топ Яндекс.Вебмастера)", ""]
     problems = 0
-    for path in load_paths():
+    paths = load_paths()
+    unreachable = checked = 0
+    for path in paths:
+        checked += 1
         row = check(path)
         # 10.10.2026 05:53: /blog/ldzaa-shtil-pitsunda-volny/ ответила 504 за 5,5 с,
         # а через минуту — 200: единичная икота Yandex CDN. Ошибки 5xx и обрывы
@@ -153,14 +156,19 @@ def main() -> int:
         if row["title"]:
             lines.append(f"         title: {row['title'][:90]}")
 
+        unreachable = unreachable + 1 if not row["status"] and "[Errno 101]" in row["error"] else 0
+        if unreachable == 3:
+            lines.append(f"Сеть недоступна после повторов. Не проверено страниц: {len(paths) - checked}")
+            break
+
     lines.append("")
-    lines.append(f"ИТОГО: страниц {len(load_paths())}, с проблемами {problems}")
+    lines.append(f"ИТОГО: страниц {checked}, с проблемами {problems}")
     text = "\n".join(lines)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(text + "\n", encoding="utf-8")
     print(text)
     print(f"\nОтчёт: {OUT_PATH.relative_to(ROOT)}")
-    return 1 if (args.strict and problems) else 0
+    return 1 if not paths or checked != len(paths) or (args.strict and problems) else 0
 
 
 if __name__ == "__main__":

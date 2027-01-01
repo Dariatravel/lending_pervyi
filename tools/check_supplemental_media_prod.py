@@ -190,7 +190,7 @@ def main() -> int:
     pairs = collect_urls(args.slug)
     if not pairs:
         print("Нечего проверять: подходящих блоков не нашлось.")
-        return 0
+        return 1
 
     print(f"Проверяю {len(pairs)} файлов из блоков «Дополнительные материалы»…\n")
 
@@ -200,7 +200,17 @@ def main() -> int:
         return slug, url, status, ctype, length, head_bytes
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        results = list(pool.map(probe, pairs))
+        results = []
+        # Ограничиваем очередь при массовом ENETUNREACH даже после успешного начала.
+        for start in range(0, len(pairs), 16):
+            batch = list(pool.map(probe, pairs[start:start + 16]))
+            results.extend(batch)
+            if len(batch) == 16 and all(
+                status == 0 and "[Errno 101]" in detail
+                for _, _, status, detail, _, _ in batch
+            ):
+                print(f"Сеть недоступна после повторов. Не проверено файлов: {len(pairs) - len(results)}")
+                break
 
     failures: list[str] = []
     notes: list[str] = []
@@ -212,7 +222,7 @@ def main() -> int:
         reasons: list[str] = []
         # 206 — нормальный ответ на запрос куска файла, 200 — если сервер отдал целиком.
         if status not in (200, 206):
-            reasons.append(f"код {status}")
+            reasons.append(f"код {status}" if status else "нет HTTP-ответа")
         if not ctype.startswith(kind + "/"):
             reasons.append(f"тип {ctype or '—'}")
         if not length:
@@ -240,7 +250,7 @@ def main() -> int:
         print(f"  ! {line}")
     for line in notes:
         print(f"  ~ {line}")
-    return 1 if failures else 0
+    return 1 if failures or len(results) != len(pairs) else 0
 
 
 if __name__ == "__main__":
